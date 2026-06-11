@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { getPayload } from 'payload'
 import React from 'react'
 import { fileURLToPath } from 'url'
+import { Button } from '@/components/ui/button'
 
 import config from '@/payload.config'
 import './styles.css'
@@ -18,6 +19,10 @@ export default async function HomePage() {
   return (
     <div className="home">
       <div className="content">
+        <Button variant="default">Button</Button>
+        <Button variant="secondary" aria-label="Submit">
+          Test
+        </Button>
         <picture>
           <source srcSet="https://raw.githubusercontent.com/payloadcms/payload/3.x/packages/ui/src/assets/payload-favicon.svg" />
           <Image
