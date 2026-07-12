@@ -9,9 +9,12 @@ export async function POST(request: Request) {
     const { customerName, phone, comment, items } = body as Record<string, unknown>
 
     if (
-      typeof customerName !== 'string' || !customerName.trim() ||
-      typeof phone !== 'string' || !phone.trim() ||
-      !Array.isArray(items) || items.length === 0
+      typeof customerName !== 'string' ||
+      !customerName.trim() ||
+      typeof phone !== 'string' ||
+      !phone.trim() ||
+      !Array.isArray(items) ||
+      items.length === 0
     ) {
       return NextResponse.json({ error: "Не всі обов'язкові поля заповнені" }, { status: 400 })
     }
@@ -27,7 +30,7 @@ export async function POST(request: Request) {
       data: {
         customerName,
         phone,
-        comment: comment || '',
+        comment: typeof comment === 'string' ? comment : '',
         items,
         status: 'new',
       },
