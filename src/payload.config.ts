@@ -49,6 +49,9 @@ export default buildConfig({
       enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
       collections: { media: true },
       token: process.env.BLOB_READ_WRITE_TOKEN,
+      // Upload straight from the browser to Blob, bypassing Vercel's 4.5 MB
+      // serverless request-body limit (which otherwise fails larger images).
+      clientUploads: true,
     }),
   ],
 })
