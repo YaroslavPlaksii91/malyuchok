@@ -7,6 +7,16 @@ import sharp from 'sharp'
 
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
+import { Categories } from './collections/Categories'
+import { Brands } from './collections/Brands'
+import { Products } from './collections/Products'
+import { Reviews } from './collections/Reviews'
+import { Orders } from './collections/Orders'
+import { Messages } from './collections/Messages'
+import { SiteSettings } from './globals/SiteSettings'
+import { HeroSection } from './globals/HeroSection'
+import { GallerySettings } from './globals/GallerySettings'
+import { AboutSettings } from './globals/AboutSettings'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -18,7 +28,8 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media],
+  collections: [Users, Media, Categories, Brands, Products, Reviews, Orders, Messages],
+  globals: [SiteSettings, HeroSection, GallerySettings, AboutSettings],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

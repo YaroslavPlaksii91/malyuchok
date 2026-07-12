@@ -10,6 +10,7 @@ export const Media: CollectionConfig = {
       name: 'alt',
       type: 'text',
       required: true,
+      label: 'Альтернативний текст',
     },
   ],
   upload: true,
