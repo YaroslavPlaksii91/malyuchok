@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 export const Categories: CollectionConfig = {
   slug: 'categories',
+  labels: { singular: 'Категорія', plural: 'Категорії' },
   admin: { useAsTitle: 'name', defaultColumns: ['name', 'slug', 'order'] },
   access: {
     read: () => true,

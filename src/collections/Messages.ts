@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 export const Messages: CollectionConfig = {
   slug: 'messages',
+  labels: { singular: 'Заявка', plural: 'Заявки' },
   admin: {
     useAsTitle: 'name',
     defaultColumns: ['name', 'phone', 'email', 'createdAt'],

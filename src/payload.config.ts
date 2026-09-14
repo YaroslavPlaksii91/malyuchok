@@ -1,6 +1,7 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
+import { uk } from '@payloadcms/translations/languages/uk'
 import path from 'path'
 import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
@@ -32,6 +33,10 @@ export default buildConfig({
   collections: [Users, Media, Categories, Brands, Products, Reviews, Orders, Messages],
   globals: [SiteSettings, HeroSection, GallerySettings, AboutSettings],
   editor: lexicalEditor(),
+  i18n: {
+    supportedLanguages: { uk },
+    fallbackLanguage: 'uk',
+  },
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),

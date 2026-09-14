@@ -12,6 +12,7 @@ export const PRODUCT_CATEGORIES = [
 
 export const Products: CollectionConfig = {
   slug: 'products',
+  labels: { singular: 'Товар', plural: 'Товари' },
   admin: {
     useAsTitle: 'title',
     defaultColumns: ['title', 'category', 'brand', 'price', 'condition', 'isPopular', 'inStock'],

@@ -208,7 +208,6 @@ export interface Brand {
   id: number;
   name: string;
   slug: string;
-  logo?: (number | null) | Media;
   /**
    * Відображати у стрічці брендів на головній сторінці
    */
@@ -453,7 +452,6 @@ export interface CategoriesSelect<T extends boolean = true> {
 export interface BrandsSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
-  logo?: T;
   featured?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -594,11 +592,20 @@ export interface SiteSetting {
  */
 export interface HeroSection {
   id: number;
+  badge?: string | null;
   heading: string;
   subheading?: string | null;
-  ctaText?: string | null;
-  ctaHref?: string | null;
   backgroundImage?: (number | null) | Media;
+  /**
+   * Наприклад: «500+» / «Клієнтів»
+   */
+  stats?:
+    | {
+        value: string;
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -647,11 +654,17 @@ export interface SiteSettingsSelect<T extends boolean = true> {
  * via the `definition` "hero-section_select".
  */
 export interface HeroSectionSelect<T extends boolean = true> {
+  badge?: T;
   heading?: T;
   subheading?: T;
-  ctaText?: T;
-  ctaHref?: T;
   backgroundImage?: T;
+  stats?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
