@@ -92,7 +92,7 @@ export default async function AboutPage() {
             {image?.url ? (
               <Image
                 src={image.url}
-                alt={image.alt}
+                alt={image.alt || ''}
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"

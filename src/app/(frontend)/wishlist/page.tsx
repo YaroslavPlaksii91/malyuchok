@@ -45,6 +45,7 @@ export default function WishlistPage() {
               price={item.price}
               brand={item.brand}
               imageUrl={item.image}
+              imageAlt={item.title}
             />
           ))}
         </div>

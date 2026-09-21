@@ -11,7 +11,7 @@ export function toProductCardProps(p: Product) {
     price: p.price,
     brand: brandName,
     imageUrl: media?.url ?? undefined,
-    imageAlt: media?.alt ?? p.title,
+    imageAlt: p.title,
     inStock: p.inStock ?? true,
     isPopular: p.isPopular ?? false,
     condition: p.condition,

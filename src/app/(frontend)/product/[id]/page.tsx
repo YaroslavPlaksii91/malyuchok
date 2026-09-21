@@ -8,6 +8,7 @@ import { AddToCartButton } from '@/components/AddToCartButton'
 import { WishlistButton } from '@/components/WishlistButton'
 import type { Media, Category, Brand } from '@/payload-types'
 import type { Metadata } from 'next'
+import { productImageAlt } from '@/lib/alt'
 import { Package, Clock, RotateCcw } from 'lucide-react'
 
 interface Props {
@@ -50,7 +51,7 @@ export default async function ProductPage({ params }: Props) {
   const images = (product.images ?? [])
     .map((item) => (typeof item === 'object' ? (item as Media) : null))
     .filter((img): img is Media => img !== null)
-    .map((img) => ({ url: img.url!, alt: img.alt || product.title }))
+    .map((img, i) => ({ url: img.url!, alt: productImageAlt(product.title, i) }))
 
   const brandName =
     typeof product.brand === 'object' && product.brand ? (product.brand as Brand).name : ''

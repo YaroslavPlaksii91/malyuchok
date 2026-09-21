@@ -55,7 +55,7 @@ export function ProductGallery({ images, title }: { images: GalleryImage[]; titl
               <div className="relative aspect-square rounded-2xl overflow-hidden bg-peach">
                 <Image
                   src={img.url}
-                  alt={img.alt || title}
+                  alt={img.alt}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
@@ -112,7 +112,7 @@ export function ProductGallery({ images, title }: { images: GalleryImage[]; titl
             >
               <Image
                 src={img.url}
-                alt={img.alt || title}
+                alt={img.alt}
                 fill
                 sizes="64px"
                 className="object-cover"
