@@ -191,11 +191,11 @@ export interface Media {
  */
 export interface Category {
   id: number;
+  _order?: string | null;
   name: string;
   slug?: string | null;
   description?: string | null;
   image?: (number | null) | Media;
-  order?: number | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -436,11 +436,11 @@ export interface MediaSelect<T extends boolean = true> {
  * via the `definition` "categories_select".
  */
 export interface CategoriesSelect<T extends boolean = true> {
+  _order?: T;
   name?: T;
   slug?: T;
   description?: T;
   image?: T;
-  order?: T;
   updatedAt?: T;
   createdAt?: T;
 }
