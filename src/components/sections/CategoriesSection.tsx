@@ -17,7 +17,7 @@ const BG_COLORS = [
 export async function CategoriesSection() {
   const { docs: dbCategories } = await cachedFind({
     collection: 'categories',
-    sort: '_order',
+    sort: 'order',
     limit: 100,
     depth: 1,
   })

@@ -6,8 +6,7 @@ export const Categories: CollectionConfig = {
   slug: 'categories',
   hooks: revalidateCollection('categories'),
   labels: { singular: 'Категорія', plural: 'Категорії' },
-  orderable: true,
-  admin: { useAsTitle: 'name', defaultColumns: ['name', 'slug'] },
+  admin: { useAsTitle: 'name', defaultColumns: ['name', 'slug', 'order'] },
   access: {
     read: () => true,
     create: ({ req }) => !!req.user,
@@ -19,5 +18,6 @@ export const Categories: CollectionConfig = {
     slugField('name'),
     { name: 'description', type: 'textarea', label: 'Опис' },
     { name: 'image', type: 'upload', relationTo: 'media' as const, label: 'Зображення' },
+    { name: 'order', type: 'number', defaultValue: 0, label: 'Порядок сортування' },
   ],
 }
