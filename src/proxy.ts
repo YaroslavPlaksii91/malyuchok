@@ -62,8 +62,9 @@ export function proxy(req: NextRequest) {
   }
 
   if (path.startsWith('/admin') || path.startsWith('/api')) {
+    const isDocument = path.startsWith('/admin') || path === '/api/graphql-playground'
     const res = NextResponse.next()
-    res.headers.set('Content-Security-Policy', path.startsWith('/admin') ? adminCsp() : apiCsp())
+    res.headers.set('Content-Security-Policy', isDocument ? adminCsp() : apiCsp())
     return res
   }
 
@@ -82,7 +83,7 @@ export function proxy(req: NextRequest) {
 export const config = {
   matcher: [
     {
-      source: '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:png|jpg|jpeg|webp|avif|gif|svg|ico|woff2?|css|js|map|json|txt|xml)$).*)',
+      source: '/((?!_next/static|_next/image|favicon.ico|icon.png|logo.png|api/media/file/).*)',
       missing: [
         { type: 'header', key: 'next-router-prefetch' },
         { type: 'header', key: 'purpose', value: 'prefetch' },

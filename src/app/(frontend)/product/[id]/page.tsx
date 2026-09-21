@@ -14,11 +14,17 @@ interface Props {
   params: Promise<{ id: string }>
 }
 
+function parseId(id: string): number | null {
+  return /^\d+$/.test(id) ? Number(id) : null
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params
+  const numericId = parseId(id)
+  if (numericId === null) return {}
   const { docs } = await cachedFind({
     collection: 'products',
-    where: { id: { equals: Number(id) } },
+    where: { id: { equals: numericId } },
     depth: 0,
     limit: 1,
   })
@@ -29,10 +35,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProductPage({ params }: Props) {
   const { id } = await params
+  const numericId = parseId(id)
+  if (numericId === null) notFound()
 
   const { docs } = await cachedFind({
     collection: 'products',
-    where: { id: { equals: Number(id) } },
+    where: { id: { equals: numericId } },
     depth: 2,
     limit: 1,
   })
