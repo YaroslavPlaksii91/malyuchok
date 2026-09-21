@@ -22,7 +22,7 @@ const ICONS: Record<ValueItem['icon'], LucideIcon> = {
 
 const COLLAGE_SLOTS = [
   'col-span-3 row-span-2 rounded-2xl bg-muted overflow-hidden relative',
-  'col-span-2 rounded-2xl bg-muted/70 overflow-hidden mt-8 relative',
+  'col-span-2 rounded-2xl bg-muted/70 overflow-hidden relative',
   'col-span-2 rounded-2xl bg-muted/50 overflow-hidden relative',
 ]
 
