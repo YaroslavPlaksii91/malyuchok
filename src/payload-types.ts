@@ -104,12 +104,14 @@ export interface Config {
     'hero-section': HeroSection;
     'gallery-settings': GallerySetting;
     'about-settings': AboutSetting;
+    'why-us-section': WhyUsSection;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     'hero-section': HeroSectionSelect<false> | HeroSectionSelect<true>;
     'gallery-settings': GallerySettingsSelect<false> | GallerySettingsSelect<true>;
     'about-settings': AboutSettingsSelect<false> | AboutSettingsSelect<true>;
+    'why-us-section': WhyUsSectionSelect<false> | WhyUsSectionSelect<true>;
   };
   locale: null;
   widgets: {
@@ -152,6 +154,7 @@ export interface User {
   resetPasswordExpiration?: string | null;
   salt?: string | null;
   hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
   loginAttempts?: number | null;
   lockUntil?: string | null;
   sessions?:
@@ -404,6 +407,7 @@ export interface UsersSelect<T extends boolean = true> {
   resetPasswordExpiration?: T;
   salt?: T;
   hash?: T;
+  resetPasswordRequestedAt?: T;
   loginAttempts?: T;
   lockUntil?: T;
   sessions?:
@@ -636,6 +640,26 @@ export interface AboutSetting {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "why-us-section".
+ */
+export interface WhyUsSection {
+  id: number;
+  label?: string | null;
+  heading?: string | null;
+  items?:
+    | {
+        icon: 'shield' | 'badge' | 'truck' | 'award' | 'heart' | 'star' | 'gift' | 'phone';
+        color: 'green' | 'blue' | 'peach' | 'pink';
+        title: string;
+        description: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings_select".
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
@@ -690,6 +714,26 @@ export interface GallerySettingsSelect<T extends boolean = true> {
  */
 export interface AboutSettingsSelect<T extends boolean = true> {
   image?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "why-us-section_select".
+ */
+export interface WhyUsSectionSelect<T extends boolean = true> {
+  label?: T;
+  heading?: T;
+  items?:
+    | T
+    | {
+        icon?: T;
+        color?: T;
+        title?: T;
+        description?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

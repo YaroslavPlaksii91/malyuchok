@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props) {
   const { docs } = await payload.find({ collection: 'products', where: { slug: { equals: slug } }, limit: 1, depth: 0 })
   const p = docs[0]
   if (!p) return {}
-  return { title: `${p.title} — Малючок` }
+  return { title: p.title }
 }
 
 export default async function ProductPage({ params }: Props) {

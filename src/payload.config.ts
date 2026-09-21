@@ -19,6 +19,7 @@ import { SiteSettings } from './globals/SiteSettings'
 import { HeroSection } from './globals/HeroSection'
 import { GallerySettings } from './globals/GallerySettings'
 import { AboutSettings } from './globals/AboutSettings'
+import { WhyUsSection } from './globals/WhyUsSection'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -31,7 +32,7 @@ export default buildConfig({
     },
   },
   collections: [Users, Media, Categories, Brands, Products, Reviews, Orders, Messages],
-  globals: [SiteSettings, HeroSection, GallerySettings, AboutSettings],
+  globals: [SiteSettings, HeroSection, GallerySettings, AboutSettings, WhyUsSection],
   editor: lexicalEditor(),
   i18n: {
     supportedLanguages: { uk },
