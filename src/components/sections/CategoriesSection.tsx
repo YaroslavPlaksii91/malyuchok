@@ -18,7 +18,7 @@ export async function CategoriesSection() {
   const { docs: dbCategories } = await cachedFind({
     collection: 'categories',
     sort: '_order',
-    limit: 100,
+    limit: 6,
     depth: 1,
   })
 
@@ -47,7 +47,7 @@ export async function CategoriesSection() {
             href="/catalog"
             className="text-sm font-bold text-text-tertiary hover:text-foreground transition-colors duration-200"
           >
-            Всі товари →
+            Всі категорії →
           </Link>
         </div>
 
