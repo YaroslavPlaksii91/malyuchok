@@ -46,7 +46,7 @@ export async function RelatedProducts({ categoryId, excludeProductId }: Props) {
   return (
     <section className="py-16 border-t border-border">
       <div className="max-w-7xl mx-auto px-6">
-        <p className="text-[11px] font-extrabold text-primary uppercase tracking-[0.18em] mb-2">
+        <p className="text-[11px] font-extrabold text-primary-text uppercase tracking-[0.18em] mb-2">
           Схожі товари
         </p>
         <h2 className="text-2xl font-black text-foreground mb-6">Вам також може сподобатись</h2>

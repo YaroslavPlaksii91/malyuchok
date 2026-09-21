@@ -6,11 +6,11 @@ import type { Media } from '@/payload-types'
 
 const BG_COLORS = [
   'bg-peach-deep',
-  'bg-[#DCEAFB]',
-  'bg-[#FDE8C8]',
+  'bg-tint-blue-soft',
+  'bg-tint-amber-soft',
   'bg-[#D7EFE3]',
-  'bg-[#F5DCEC]',
-  'bg-[#DCEAFB]',
+  'bg-tint-pink-soft',
+  'bg-tint-blue-soft',
   'bg-[#D7EFE3]',
 ]
 
@@ -40,7 +40,7 @@ export async function CategoriesSection() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-end justify-between mb-8">
           <div>
-            <p className="text-[11px] font-extrabold text-primary uppercase tracking-[0.18em] mb-2">Каталог</p>
+            <p className="text-[11px] font-extrabold text-primary-text uppercase tracking-[0.18em] mb-2">Каталог</p>
             <h2 className="text-3xl font-black text-foreground">Оберіть категорію</h2>
           </div>
           <Link
@@ -77,16 +77,16 @@ export async function CategoriesSection() {
                   <div className="absolute inset-0" />
                 )}
 
-                <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/40 to-transparent" />
 
                 <div className="absolute bottom-0 left-0 right-0 p-5">
                   <div className={`text-white font-black leading-tight ${isBig ? 'text-2xl' : 'text-base'}`}>
                     {cat.name}
                   </div>
                   {isBig && cat.desc && (
-                    <div className="text-white/70 text-sm mt-1 leading-snug line-clamp-2">{cat.desc}</div>
+                    <div className="text-white text-sm mt-1 leading-snug line-clamp-2">{cat.desc}</div>
                   )}
-                  <div className="mt-2 inline-flex items-center gap-1.5 text-white/60 group-hover:text-white text-xs font-semibold transition-colors duration-200">
+                  <div className="mt-2 inline-flex items-center gap-1.5 text-white text-xs font-semibold transition-colors duration-200">
                     Дивитись <ArrowRight className="w-3 h-3" />
                   </div>
                 </div>

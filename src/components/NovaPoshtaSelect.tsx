@@ -123,7 +123,7 @@ export function NovaPoshtaSelect({ onSelect, error }: Props) {
               aria-invalid={cityInvalid || undefined}
               className={triggerClass}
             >
-              <span className={selectedCity ? 'truncate text-foreground' : 'text-muted-foreground/50'}>
+              <span className={selectedCity ? 'truncate text-foreground' : 'text-muted-foreground'}>
                 {selectedCity ? selectedCity.label : 'Почніть вводити місто...'}
               </span>
               <ChevronDown className="text-muted-foreground" />
@@ -185,7 +185,7 @@ export function NovaPoshtaSelect({ onSelect, error }: Props) {
                 disabled={warehouseLoading}
                 className={triggerClass}
               >
-                <span className={selectedWarehouse ? 'truncate text-foreground' : 'text-muted-foreground/50'}>
+                <span className={selectedWarehouse ? 'truncate text-foreground' : 'text-muted-foreground'}>
                   {warehouseLoading
                     ? 'Завантаження відділень...'
                     : selectedWarehouse

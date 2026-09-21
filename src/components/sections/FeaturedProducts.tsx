@@ -19,7 +19,7 @@ export async function FeaturedProducts() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-end justify-between mb-8">
           <div>
-            <p className="text-[11px] font-extrabold text-primary uppercase tracking-[0.18em] mb-2">Популярне</p>
+            <p className="text-[11px] font-extrabold text-primary-text uppercase tracking-[0.18em] mb-2">Популярне</p>
             <h2 className="text-3xl font-black text-foreground">Хіти продажів</h2>
           </div>
           <Link

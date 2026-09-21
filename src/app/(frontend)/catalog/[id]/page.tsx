@@ -95,7 +95,7 @@ export default async function ProductPage({ params }: Props) {
           <div>
             <div className="flex flex-wrap gap-2 mb-4">
               {catName && (
-                <span className="text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">
+                <span className="text-xs font-semibold text-primary-text bg-primary/10 px-3 py-1 rounded-full">
                   {catName}
                 </span>
               )}

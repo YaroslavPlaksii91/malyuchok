@@ -99,7 +99,7 @@ export default function PrivacyPage() {
       <nav className="flex items-center gap-1 text-sm mb-8 text-muted-foreground">
         <Link href="/" className="hover:text-foreground transition-colors">Головна</Link>
         <ChevronRight className="w-4 h-4" />
-        <span className="text-primary font-semibold">Політика конфіденційності</span>
+        <span className="text-primary-text font-semibold">Політика конфіденційності</span>
       </nav>
 
       <div className="mb-12">
@@ -123,9 +123,9 @@ export default function PrivacyPage() {
       <div className="mt-12 p-6 rounded-2xl bg-muted/40 border border-border">
         <p className="text-sm text-muted-foreground">
           Маєте запитання? Зверніться до нас через{' '}
-          <Link href="/contact" className="text-primary font-semibold hover:underline">сторінку контактів</Link>
+          <Link href="/contact" className="text-primary-text font-semibold hover:underline">сторінку контактів</Link>
           {' '}або ознайомтесь з{' '}
-          <Link href="/offer" className="text-primary font-semibold hover:underline">Публічною офертою</Link>.
+          <Link href="/offer" className="text-primary-text font-semibold hover:underline">Публічною офертою</Link>.
         </p>
       </div>
     </div>

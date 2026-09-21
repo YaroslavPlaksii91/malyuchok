@@ -23,7 +23,7 @@ export async function BrandsStrip() {
               key={brand.id}
               className="flex items-center justify-center h-[84px] px-6 rounded-[18px] bg-[#FDF8F2] hover:bg-peach/70 transition-all duration-200"
             >
-              <span className="font-heading text-[19px] font-black tracking-[0.02em] text-[#B99C7F] text-center">
+              <span className="font-heading text-[19px] font-black tracking-[0.02em] text-[#93795A] text-center">
                 {brand.name}
               </span>
             </div>

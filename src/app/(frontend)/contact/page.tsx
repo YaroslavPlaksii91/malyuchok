@@ -40,19 +40,19 @@ export default async function ContactPage() {
       label: 'Телефон',
       value: phone,
       href: `tel:+${phoneDigits}`,
-      color: 'bg-[#D7F3E3] text-[#3F9F6E]',
+      color: 'bg-tint-green-soft text-tint-green',
       actions: [
         {
           label: 'Telegram',
           href: `https://t.me/+${phoneDigits}`,
           icon: TelegramIcon,
-          className: 'bg-[#DCEAFB] text-[#2AABEE] hover:bg-[#c9defa]',
+          className: 'bg-tint-blue-soft text-tint-blue hover:bg-tint-blue-soft/80',
         },
         {
           label: 'Viber',
           href: `viber://chat?number=%2B${phoneDigits}`,
           icon: ViberIcon,
-          className: 'bg-[#EDE4F7] text-[#7360F2] hover:bg-[#e2d5f3]',
+          className: 'bg-tint-violet-soft text-tint-violet hover:bg-tint-violet-soft/80',
         },
       ],
     })
@@ -63,7 +63,7 @@ export default async function ContactPage() {
       icon: MapPin,
       label: 'Адреса',
       value: address,
-      color: 'bg-[#F5DCEC] text-[#D9539B]',
+      color: 'bg-tint-pink-soft text-tint-pink',
     })
   }
 
@@ -72,14 +72,14 @@ export default async function ContactPage() {
       icon: Clock,
       label: 'Графік роботи',
       value: workingHours,
-      color: 'bg-[#FDE8C8] text-[#C98A2E]',
+      color: 'bg-tint-amber-soft text-tint-amber',
     })
   }
 
   return (
     <div className="max-w-7xl mx-auto px-6 py-16">
       <div className="mb-14">
-        <p className="text-[11px] font-bold text-primary uppercase tracking-[0.22em] mb-3">Контакти</p>
+        <p className="text-[11px] font-bold text-primary-text uppercase tracking-[0.22em] mb-3">Контакти</p>
         <h1 className="text-4xl font-black text-foreground">Зв&apos;яжіться з нами</h1>
         <p className="mt-3 text-muted-foreground max-w-md">
           Раді допомогти підібрати ідеальний товар для вашої дитини
@@ -106,9 +106,9 @@ export default async function ContactPage() {
                     <Icon className="w-4.5 h-4.5" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{label}</p>
+                    <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">{label}</p>
                     {href ? (
-                      <a href={href} className="text-sm font-semibold text-foreground hover:text-primary transition-colors">
+                      <a href={href} className="text-sm font-semibold text-foreground hover:text-primary-text transition-colors">
                         {value}
                       </a>
                     ) : (

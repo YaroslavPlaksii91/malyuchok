@@ -13,27 +13,29 @@
   --popover: #FFFFFF;
   --popover-foreground: #3A2A1D;
 
-  /* Brand — warm coral (CTA, prices, "Хіт") */
+  /* Brand — warm coral. --primary is a FILL only; text on it must be dark */
   --primary: #FF6B45;
-  --primary-foreground: #ffffff;
+  --primary-foreground: #3A2A1D;
+  --primary-text: #B04522;
+  --primary-graphic: #E04A22;
 
   /* Neutrals — peach tints */
   --secondary: #FDEFDF;
   --secondary-foreground: #3A2A1D;
   --muted: #FFF1E6;
-  --muted-foreground: #8A6E58;
+  --muted-foreground: #6E5A47;
   --accent: #FFE3CF;
-  --accent-foreground: #C1502A;
+  --accent-foreground: #B04522;
 
   /* Semantic */
-  --destructive: #E5484D;
-  --success: #3F9F6E;
+  --destructive: #C9363B;
+  --success: #26744C;
   --warning: #FFB020;
 
   /* Structure */
   --border: #F0DFCF;
   --input: #E3CDB6;
-  --ring: #FF6B45;
+  --ring: #E04A22;
   --radius: 0.75rem;
 
   /* Brand extras */
@@ -47,9 +49,24 @@
   --peach: #FFEEE1;
   --peach-deep: #FFE3CF;
   --cream-accent: #FDEFDF;
-  --text-tertiary: #A48870;
-  --text-quaternary: #C7A98D;
-  --star: #FFB020;
+  --text-tertiary: #7E6350;
+  --star: #B27A05;
+
+  /* Tinted icon chips: solid color ≥3:1 on its soft fill */
+  --tint-green: #26744C;
+  --tint-green-soft: #D7F3E3;
+  --tint-blue: #2A6399;
+  --tint-blue-soft: #DCEAFB;
+  --tint-pink: #B8397F;
+  --tint-pink-soft: #F5DCEC;
+  --tint-amber: #9C6A1E;
+  --tint-amber-soft: #FDE8C8;
+  --tint-violet: #5A48C9;
+  --tint-violet-soft: #EDE4F7;
+
+  /* Text on dark (ink) surfaces */
+  --on-ink: #FAFAF7;
+  --on-ink-muted: #C4B4A5;
 }
 
 * {
@@ -88,6 +105,8 @@ svg {
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+  --color-primary-text: var(--primary-text);
+  --color-primary-graphic: var(--primary-graphic);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -113,8 +132,19 @@ svg {
   --color-peach-deep: var(--peach-deep);
   --color-cream-accent: var(--cream-accent);
   --color-text-tertiary: var(--text-tertiary);
-  --color-text-quaternary: var(--text-quaternary);
   --color-star: var(--star);
+  --color-tint-green: var(--tint-green);
+  --color-tint-green-soft: var(--tint-green-soft);
+  --color-tint-blue: var(--tint-blue);
+  --color-tint-blue-soft: var(--tint-blue-soft);
+  --color-tint-pink: var(--tint-pink);
+  --color-tint-pink-soft: var(--tint-pink-soft);
+  --color-tint-amber: var(--tint-amber);
+  --color-tint-amber-soft: var(--tint-amber-soft);
+  --color-tint-violet: var(--tint-violet);
+  --color-tint-violet-soft: var(--tint-violet-soft);
+  --color-on-ink: var(--on-ink);
+  --color-on-ink-muted: var(--on-ink-muted);
 }
 
 @layer base {
@@ -132,6 +162,18 @@ svg {
     max-width: 100%;
     height: auto;
     display: block;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  ::placeholder {
+    color: var(--muted-foreground);
+    opacity: 1;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
   }
 }
 

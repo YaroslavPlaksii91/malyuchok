@@ -100,7 +100,7 @@ export default async function ProductPage({ params }: Props) {
               )}
               {product.condition === 'used' && (
                 <>
-                  <span className="text-muted-foreground/40">·</span>
+                  <span className="text-muted-foreground">·</span>
                   <span className="text-xs font-medium text-amber-600 uppercase tracking-wider">Вживаний</span>
                 </>
               )}
@@ -146,12 +146,12 @@ export default async function ProductPage({ params }: Props) {
               <div className="mb-8">
                 <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-4">Опис</h3>
                 {product.description && (
-                  <p className="text-sm text-foreground/80 leading-relaxed mb-4">{product.description}</p>
+                  <p className="text-sm text-ink-soft leading-relaxed mb-4">{product.description}</p>
                 )}
                 {product.features && product.features.length > 0 && (
                   <ul className="flex flex-col gap-2">
                     {product.features.map((f, i) => (
-                      <li key={i} className="flex items-start gap-2.5 text-sm text-foreground/80">
+                      <li key={i} className="flex items-start gap-2.5 text-sm text-ink-soft">
                         <span className="mt-1 w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
                         {f.text}
                       </li>

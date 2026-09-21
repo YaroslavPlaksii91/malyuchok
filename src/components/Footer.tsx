@@ -43,12 +43,12 @@ export async function Footer() {
   const tiktok = settings?.tiktok || null
 
   return (
-    <footer className="bg-ink text-white">
+    <footer className="bg-ink text-on-ink">
       <div className="max-w-7xl mx-auto px-6 py-16">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-10 pb-12 border-b border-white/8">
           {/* Categories */}
           <div>
-            <p className="text-[11px] font-bold text-white/30 uppercase tracking-[0.18em] mb-5">
+            <p className="text-[11px] font-bold text-on-ink-muted uppercase tracking-[0.18em] mb-5">
               Категорії
             </p>
             <nav className="flex flex-col gap-3">
@@ -62,7 +62,7 @@ export async function Footer() {
                 <Link
                   key={l.href}
                   href={l.href}
-                  className="text-sm text-white/45 hover:text-white transition-colors duration-200"
+                  className="text-sm text-on-ink-muted hover:text-on-ink transition-colors duration-200"
                 >
                   {l.label}
                 </Link>
@@ -72,7 +72,7 @@ export async function Footer() {
 
           {/* Help */}
           <div>
-            <p className="text-[11px] font-bold text-white/30 uppercase tracking-[0.18em] mb-5">
+            <p className="text-[11px] font-bold text-on-ink-muted uppercase tracking-[0.18em] mb-5">
               Допомога
             </p>
             <nav className="flex flex-col gap-3">
@@ -84,7 +84,7 @@ export async function Footer() {
                 <Link
                   key={l.label}
                   href={l.href}
-                  className="text-sm text-white/45 hover:text-white transition-colors duration-200"
+                  className="text-sm text-on-ink-muted hover:text-on-ink transition-colors duration-200"
                 >
                   {l.label}
                 </Link>
@@ -94,7 +94,7 @@ export async function Footer() {
 
           {/* Company */}
           <div>
-            <p className="text-[11px] font-bold text-white/30 uppercase tracking-[0.18em] mb-5">
+            <p className="text-[11px] font-bold text-on-ink-muted uppercase tracking-[0.18em] mb-5">
               Компанія
             </p>
             <nav className="flex flex-col gap-3">
@@ -108,7 +108,7 @@ export async function Footer() {
                 <Link
                   key={l.href}
                   href={l.href}
-                  className="text-sm text-white/45 hover:text-white transition-colors duration-200"
+                  className="text-sm text-on-ink-muted hover:text-on-ink transition-colors duration-200"
                 >
                   {l.label}
                 </Link>
@@ -118,20 +118,20 @@ export async function Footer() {
 
           {/* Contacts */}
           <div>
-            <p className="text-[11px] font-bold text-white/30 uppercase tracking-[0.18em] mb-5">
+            <p className="text-[11px] font-bold text-on-ink-muted uppercase tracking-[0.18em] mb-5">
               Контакти
             </p>
             <div className="flex flex-col gap-3">
-              {address && <p className="text-sm text-white/45">📍 {address}</p>}
+              {address && <p className="text-sm text-on-ink-muted">📍 {address}</p>}
               {phone && (
                 <a
                   href={`tel:${phone.replace(/\s/g, '')}`}
-                  className="text-sm text-white/45 hover:text-white transition-colors duration-200"
+                  className="text-sm text-on-ink-muted hover:text-on-ink transition-colors duration-200"
                 >
                   📞 {phone}
                 </a>
               )}
-              {workingHours && <p className="text-sm text-white/45">⏰ {workingHours}</p>}
+              {workingHours && <p className="text-sm text-on-ink-muted">⏰ {workingHours}</p>}
 
               {(instagram || facebook || tiktok) && (
                 <div className="flex gap-3 mt-2">
@@ -141,7 +141,7 @@ export async function Footer() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="Instagram"
-                      className="w-9 h-9 rounded-xl bg-white/8 hover:bg-white/15 flex items-center justify-center text-white/60 hover:text-white transition-all duration-200"
+                      className="w-9 h-9 rounded-xl bg-white/8 hover:bg-white/15 flex items-center justify-center text-on-ink-muted hover:text-on-ink transition-all duration-200"
                     >
                       <InstagramIcon className="w-4 h-4" />
                     </a>
@@ -152,7 +152,7 @@ export async function Footer() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="TikTok"
-                      className="w-9 h-9 rounded-xl bg-white/8 hover:bg-white/15 flex items-center justify-center text-white/60 hover:text-white transition-all duration-200"
+                      className="w-9 h-9 rounded-xl bg-white/8 hover:bg-white/15 flex items-center justify-center text-on-ink-muted hover:text-on-ink transition-all duration-200"
                     >
                       <TikTokIcon className="w-4 h-4" />
                     </a>
@@ -163,7 +163,7 @@ export async function Footer() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="Facebook"
-                      className="w-9 h-9 rounded-xl bg-white/8 hover:bg-white/15 flex items-center justify-center text-white/60 hover:text-white transition-all duration-200"
+                      className="w-9 h-9 rounded-xl bg-white/8 hover:bg-white/15 flex items-center justify-center text-on-ink-muted hover:text-on-ink transition-all duration-200"
                     >
                       <FacebookIcon className="w-4 h-4" />
                     </a>
@@ -174,7 +174,7 @@ export async function Footer() {
           </div>
         </div>
 
-        <p className="mt-8 text-xs text-white/25">© {new Date().getFullYear()} Всі права захищені.</p>
+        <p className="mt-8 text-xs text-on-ink-muted">© {new Date().getFullYear()} Всі права захищені.</p>
       </div>
     </footer>
   )

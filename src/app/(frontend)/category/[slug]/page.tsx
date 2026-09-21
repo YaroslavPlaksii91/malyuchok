@@ -96,7 +96,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
             <span>/</span>
             <span className="text-foreground">{category.name}</span>
           </nav>
-          <p className="text-[11px] font-bold text-primary uppercase tracking-[0.22em] mb-2">
+          <p className="text-[11px] font-bold text-primary-text uppercase tracking-[0.22em] mb-2">
             Категорія
           </p>
           <h1 className="text-3xl sm:text-4xl font-black text-foreground leading-tight">
@@ -141,7 +141,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
                 </p>
                 <Link
                   href={basePath}
-                  className="text-sm font-semibold text-primary hover:underline"
+                  className="text-sm font-semibold text-primary-text hover:underline"
                 >
                   Скинути фільтри
                 </Link>

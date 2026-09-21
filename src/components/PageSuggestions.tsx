@@ -17,7 +17,7 @@ export function PageSuggestions({ heading = 'Більше на сайті', sugg
   return (
     <section className="border-t border-border bg-background">
       <div className="max-w-7xl mx-auto px-6 py-16">
-        <p className="text-[11px] font-bold text-primary uppercase tracking-[0.22em] mb-2">
+        <p className="text-[11px] font-bold text-primary-text uppercase tracking-[0.22em] mb-2">
           Навігація
         </p>
         <h2 className="text-2xl font-black text-foreground mb-10">{heading}</h2>
@@ -30,7 +30,7 @@ export function PageSuggestions({ heading = 'Більше на сайті', sugg
               className="group flex flex-col justify-between bg-card border border-border rounded-2xl p-6 hover:border-primary/40 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
             >
               <div>
-                <h3 className="font-black text-foreground text-lg mb-2 group-hover:text-primary transition-colors duration-200">
+                <h3 className="font-black text-foreground text-lg mb-2 group-hover:text-primary-text transition-colors duration-200">
                   {s.title}
                 </h3>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-5">
@@ -48,7 +48,7 @@ export function PageSuggestions({ heading = 'Більше на сайті', sugg
                 </div>
               </div>
 
-              <div className="flex items-center gap-1.5 mt-6 text-sm font-semibold text-muted-foreground group-hover:text-primary transition-colors duration-200">
+              <div className="flex items-center gap-1.5 mt-6 text-sm font-semibold text-muted-foreground group-hover:text-primary-text transition-colors duration-200">
                 Перейти
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-200" />
               </div>

@@ -43,7 +43,7 @@ function Quote({ text, highlight }: { text: string; highlight: string | null }) 
   return (
     <>
       {before}
-      <span className="text-primary font-bold italic">{highlight}</span>
+      <span className="text-primary-text font-bold italic">{highlight}</span>
       {rest.join(highlight)}
     </>
   )
@@ -77,7 +77,7 @@ export default async function AboutPage() {
           <nav className="flex items-center gap-1 text-sm mb-8 text-muted-foreground">
             <Link href="/" className="hover:text-foreground transition-colors">Головна</Link>
             <ChevronRight className="w-4 h-4" />
-            <span className="text-primary font-semibold">Про нас</span>
+            <span className="text-primary-text font-semibold">Про нас</span>
           </nav>
           {heading && (
             <h1 className="text-5xl sm:text-6xl font-black text-foreground leading-[1.05] mb-6">{heading}</h1>
@@ -148,7 +148,7 @@ export default async function AboutPage() {
                     />
                   ) : (
                     <div className="w-full h-full bg-gradient-to-br from-muted to-muted/40 flex items-center justify-center">
-                      <span className="text-muted-foreground/40 text-3xl select-none">🧸</span>
+                      <span className="text-muted-foreground text-3xl select-none">🧸</span>
                     </div>
                   )}
                 </div>
@@ -157,14 +157,14 @@ export default async function AboutPage() {
           </div>
 
           <div>
-            <p className="text-[11px] font-bold text-primary uppercase tracking-[0.22em] mb-3">Місія</p>
+            <p className="text-[11px] font-bold text-primary-text uppercase tracking-[0.22em] mb-3">Місія</p>
             {missionHeading && <h2 className="text-4xl font-black text-foreground mb-6">{missionHeading}</h2>}
             {missionText && <p className="text-muted-foreground leading-relaxed mb-8">{missionText}</p>}
             {missionPoints.length > 0 && (
               <ul className="flex flex-col gap-4">
                 {missionPoints.map((point) => (
                   <li key={point.id ?? point.text} className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-5 h-5 text-primary-graphic shrink-0 mt-0.5" />
                     <span className="text-foreground text-sm leading-relaxed">{point.text}</span>
                   </li>
                 ))}
@@ -177,7 +177,7 @@ export default async function AboutPage() {
       {showValues && (
         <section className="py-16 border-t border-border">
           <div className="mb-12">
-            <p className="text-[11px] font-bold text-primary uppercase tracking-[0.22em] mb-3">Принципи</p>
+            <p className="text-[11px] font-bold text-primary-text uppercase tracking-[0.22em] mb-3">Принципи</p>
             {valuesHeading && <h2 className="text-3xl font-black text-foreground">{valuesHeading}</h2>}
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -189,7 +189,7 @@ export default async function AboutPage() {
                   className="p-6 rounded-2xl border border-border bg-card hover:border-primary/30 hover:shadow-sm transition-all duration-200"
                 >
                   <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center mb-5">
-                    <Icon className="w-5 h-5 text-primary" />
+                    <Icon className="w-5 h-5 text-primary-graphic" />
                   </div>
                   <h3 className="font-black text-foreground text-lg mb-3">{item.title}</h3>
                   <p className="text-muted-foreground text-sm leading-relaxed">{item.description}</p>

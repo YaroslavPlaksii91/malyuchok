@@ -40,7 +40,7 @@ export default function InfoPage() {
         <nav className="flex items-center gap-1 text-sm mb-6 text-muted-foreground">
           <Link href="/" className="hover:text-foreground transition-colors">Головна</Link>
           <ChevronRight className="w-4 h-4" />
-          <span className="text-primary font-semibold">Інформація</span>
+          <span className="text-primary-text font-semibold">Інформація</span>
         </nav>
         <h1 className="text-4xl font-black text-foreground mb-3">Доставка, оплата та повернення</h1>
         <p className="text-muted-foreground max-w-lg">Вся необхідна інформація про замовлення, доставку та умови повернення товарів.</p>
@@ -67,7 +67,7 @@ export default function InfoPage() {
       <section id="delivery" className="scroll-mt-24 mb-20">
         <div className="flex items-center gap-3 mb-8">
           <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-            <Truck className="w-5 h-5 text-primary" />
+            <Truck className="w-5 h-5 text-primary-graphic" />
           </div>
           <h2 className="text-2xl font-black text-foreground">Доставка та оплата</h2>
         </div>
@@ -95,18 +95,18 @@ export default function InfoPage() {
           ].map(({ icon: Icon, title, desc, note }) => (
             <div key={title} className="p-6 rounded-2xl border border-border bg-card">
               <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
-                <Icon className="w-4 h-4 text-primary" />
+                <Icon className="w-4 h-4 text-primary-graphic" />
               </div>
               <h3 className="font-black text-foreground mb-2">{title}</h3>
               <p className="text-sm text-muted-foreground leading-relaxed mb-3">{desc}</p>
-              <span className="text-xs font-bold text-primary bg-primary/8 px-3 py-1 rounded-full">{note}</span>
+              <span className="text-xs font-bold text-primary-text bg-primary/8 px-3 py-1 rounded-full">{note}</span>
             </div>
           ))}
         </div>
 
         <div className="rounded-2xl border border-border bg-card p-6">
           <div className="flex items-center gap-3 mb-5">
-            <CreditCard className="w-5 h-5 text-primary" />
+            <CreditCard className="w-5 h-5 text-primary-graphic" />
             <h3 className="font-black text-foreground">Способи оплати</h3>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -117,7 +117,7 @@ export default function InfoPage() {
               'Переказ на карту (ПриватБанк / Monobank)',
             ].map((item) => (
               <div key={item} className="flex items-center gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-primary-graphic shrink-0" />
                 <span className="text-sm text-foreground">{item}</span>
               </div>
             ))}
@@ -129,7 +129,7 @@ export default function InfoPage() {
       <section id="returns" className="scroll-mt-24 mb-20 pt-8 border-t border-border">
         <div className="flex items-center gap-3 mb-8">
           <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-            <RotateCcw className="w-5 h-5 text-primary" />
+            <RotateCcw className="w-5 h-5 text-primary-graphic" />
           </div>
           <h2 className="text-2xl font-black text-foreground">Обмін та повернення</h2>
         </div>
@@ -145,7 +145,7 @@ export default function InfoPage() {
                 'Наявний касовий чек або накладна',
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-primary-graphic shrink-0 mt-0.5" />
                   <span className="text-sm text-foreground">{item}</span>
                 </li>
               ))}
@@ -161,7 +161,7 @@ export default function InfoPage() {
                 'Після перевірки повертаємо кошти протягом 3–5 днів',
               ].map((item, i) => (
                 <li key={item} className="flex items-start gap-3">
-                  <span className="w-6 h-6 rounded-full bg-primary/10 text-primary text-xs font-black flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-6 h-6 rounded-full bg-primary/10 text-primary-text text-xs font-black flex items-center justify-center shrink-0 mt-0.5">
                     {i + 1}
                   </span>
                   <span className="text-sm text-foreground">{item}</span>
@@ -172,7 +172,7 @@ export default function InfoPage() {
         </div>
 
         <div className="flex items-start gap-3 p-4 rounded-2xl bg-amber-50 border border-amber-200">
-          <AlertCircle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
+          <AlertCircle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
           <p className="text-sm text-amber-800">
             <span className="font-bold">Зверніть увагу:</span> товари, що були у використанні, мають сліди монтажу або відсутнє пакування — поверненню не підлягають. За гарантійними випадками звертайтесь окремо.
           </p>
@@ -183,7 +183,7 @@ export default function InfoPage() {
       <section id="faq" className="scroll-mt-24 pt-8 border-t border-border">
         <div className="flex items-center gap-3 mb-8">
           <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-            <HelpCircle className="w-5 h-5 text-primary" />
+            <HelpCircle className="w-5 h-5 text-primary-graphic" />
           </div>
           <h2 className="text-2xl font-black text-foreground">Часті запитання</h2>
         </div>
@@ -200,10 +200,10 @@ export default function InfoPage() {
         {/* Still have questions */}
         <div className="mt-8 p-8 rounded-2xl bg-ink text-white text-center">
           <h3 className="text-xl font-black mb-2">Не знайшли відповідь?</h3>
-          <p className="text-white/60 text-sm mb-6">Напишіть нам — відповімо протягом кількох годин</p>
+          <p className="text-on-ink-muted text-sm mb-6">Напишіть нам — відповімо протягом кількох годин</p>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 bg-primary text-white font-bold px-8 py-3.5 rounded-xl hover:bg-primary/90 transition-colors duration-200 text-sm"
+            className="inline-flex items-center gap-2 bg-primary text-primary-foreground font-bold px-8 py-3.5 rounded-xl hover:bg-primary/90 transition-colors duration-200 text-sm"
           >
             Написати нам →
           </Link>

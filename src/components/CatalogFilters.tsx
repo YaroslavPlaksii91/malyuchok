@@ -13,7 +13,7 @@ import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { Button } from '@/components/ui/button'
-import { SlidersHorizontal, X } from 'lucide-react'
+import { SlidersHorizontal, X, Check } from 'lucide-react'
 
 const CATEGORIES = [
   { label: 'Коляски', value: 'strollers' },
@@ -296,8 +296,8 @@ export function FilterSidebar(props: FilterSidebarProps) {
               <SlidersHorizontal className="w-4 h-4" />
               Фільтри
               {hasFilters && (
-                <span className="bg-foreground text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center leading-none">
-                  ✓
+                <span className="bg-foreground text-white w-4 h-4 rounded-full flex items-center justify-center" aria-label="Фільтри застосовано">
+                  <Check className="size-3" aria-hidden="true" />
                 </span>
               )}
             </Button>

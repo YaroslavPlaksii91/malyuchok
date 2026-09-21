@@ -54,7 +54,7 @@ export async function HeroSection() {
           <div className="mt-8 flex flex-col sm:flex-row gap-3">
             <Link
               href="/catalog"
-              className="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white font-extrabold text-[15px] px-7 py-4 rounded-2xl transition-all duration-200 hover:scale-[1.02] shadow-[0_10px_24px_-8px_rgba(255,107,69,0.55)]"
+              className="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold text-[15px] px-7 py-4 rounded-2xl transition-all duration-200 hover:scale-[1.02] shadow-[0_10px_24px_-8px_rgba(255,107,69,0.55)]"
             >
               Дивитись каталог
               <ArrowRight className="w-4 h-4" />

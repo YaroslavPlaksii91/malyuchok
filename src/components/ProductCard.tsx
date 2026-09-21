@@ -68,17 +68,17 @@ export function ProductCard({
         {/* Badges */}
         <div className="absolute top-3 left-3 z-10 flex gap-1.5">
           {isPopular && (
-            <span className="text-[10px] font-black bg-primary text-white px-2.5 py-1 rounded-full">
+            <span className="text-[11px] font-black bg-primary text-primary-foreground px-2.5 py-1 rounded-full">
               Хіт
             </span>
           )}
           {!inStock && (
-            <span className="text-[10px] font-black bg-muted text-muted-foreground px-2.5 py-1 rounded-full">
+            <span className="text-[11px] font-black bg-muted text-muted-foreground px-2.5 py-1 rounded-full">
               Немає
             </span>
           )}
           {condition === 'used' && (
-            <span className="text-[10px] font-black bg-amber-100 text-amber-700 px-2.5 py-1 rounded-full">
+            <span className="text-[11px] font-black bg-amber-100 text-amber-700 px-2.5 py-1 rounded-full">
               Вживаний
             </span>
           )}
@@ -118,7 +118,7 @@ export function ProductCard({
           <div className="absolute inset-x-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
             <Button
               onClick={handleAddToCart}
-              className="w-full h-auto py-3 rounded-none bg-ink text-white text-sm font-bold gap-2 hover:bg-primary"
+              className="w-full h-auto py-3 rounded-none bg-ink text-white text-sm font-bold gap-2 hover:bg-primary hover:text-primary-foreground"
             >
               <ShoppingCart className="size-4" />
               В кошик
@@ -133,12 +133,12 @@ export function ProductCard({
         {/* Brand + age */}
         <div className="flex items-center justify-between gap-2">
           {brand && (
-            <span className="text-[10px] font-extrabold uppercase tracking-[0.1em] text-text-quaternary">
+            <span className="text-[11px] font-extrabold uppercase tracking-[0.1em] text-text-tertiary">
               {brand}
             </span>
           )}
           {ageRecommendation && (
-            <span className="text-[10px] font-bold text-text-quaternary shrink-0">
+            <span className="text-[11px] font-bold text-text-tertiary shrink-0">
               {ageRecommendation} р.
             </span>
           )}
@@ -146,7 +146,7 @@ export function ProductCard({
 
         {/* Title */}
         <Link href={`/product/${id}`}>
-          <h3 className="text-sm font-bold text-foreground line-clamp-2 leading-snug hover:text-primary transition-colors duration-150 mt-0.5">
+          <h3 className="text-sm font-bold text-foreground line-clamp-2 leading-snug hover:text-primary-text transition-colors duration-150 mt-0.5">
             {title}
           </h3>
         </Link>
@@ -185,7 +185,7 @@ export function ProductCard({
               onClick={handleAddToCart}
               disabled={!inStock}
               aria-label="В кошик"
-              className="rounded-xl bg-ink text-white hover:bg-primary disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100"
+              className="rounded-xl bg-ink text-white hover:bg-primary hover:text-primary-foreground disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100"
             >
               <ShoppingCart className="size-4" />
             </Button>

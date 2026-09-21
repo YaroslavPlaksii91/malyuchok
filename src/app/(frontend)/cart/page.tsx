@@ -35,7 +35,7 @@ export default function CartPage() {
       <div className="max-w-7xl mx-auto px-6 py-10 pb-40 lg:pb-10">
         {/* Header */}
         <div className="flex items-center gap-3 mb-8">
-          <ShoppingBag className="w-6 h-6 text-primary" />
+          <ShoppingBag className="w-6 h-6 text-primary-graphic" />
           <h1 className="text-2xl font-black text-foreground">Кошик</h1>
           <span className="text-sm text-muted-foreground">({items.length})</span>
         </div>
@@ -68,14 +68,14 @@ export default function CartPage() {
                 {/* Info */}
                 <div className="flex-1 min-w-0">
                   {item.brand && (
-                    <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-[0.1em] mb-0.5">
+                    <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-[0.1em] mb-0.5">
                       {item.brand}
                     </p>
                   )}
                   <p className="font-semibold text-foreground text-sm line-clamp-2 leading-snug">
                     {item.title}
                   </p>
-                  <p className="text-primary font-black mt-1.5 text-base">
+                  <p className="text-primary-text font-black mt-1.5 text-base">
                     {(item.price * item.quantity).toLocaleString('uk-UA')} ₴
                   </p>
                 </div>
@@ -140,7 +140,7 @@ export default function CartPage() {
                     <span className="text-muted-foreground truncate">
                       {item.title}
                       {item.quantity > 1 && (
-                        <span className="text-muted-foreground/60"> × {item.quantity}</span>
+                        <span className="text-muted-foreground"> × {item.quantity}</span>
                       )}
                     </span>
                     <span className="font-semibold text-foreground shrink-0">
@@ -165,7 +165,7 @@ export default function CartPage() {
 
               <div className="flex items-center justify-between mb-6">
                 <span className="font-black text-foreground">Разом</span>
-                <span className="text-2xl font-black text-primary">
+                <span className="text-2xl font-black text-primary-text">
                   {total.toLocaleString('uk-UA')} ₴
                 </span>
               </div>

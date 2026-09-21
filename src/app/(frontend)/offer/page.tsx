@@ -100,7 +100,7 @@ export default function OfferPage() {
       <nav className="flex items-center gap-1 text-sm mb-8 text-muted-foreground">
         <Link href="/" className="hover:text-foreground transition-colors">Головна</Link>
         <ChevronRight className="w-4 h-4" />
-        <span className="text-primary font-semibold">Публічна оферта</span>
+        <span className="text-primary-text font-semibold">Публічна оферта</span>
       </nav>
 
       <div className="mb-12">
@@ -124,7 +124,7 @@ export default function OfferPage() {
       <div className="mt-12 p-6 rounded-2xl bg-muted/40 border border-border">
         <p className="text-sm text-muted-foreground">
           Якщо у вас є запитання щодо умов договору — зверніться до нас через{' '}
-          <Link href="/contact" className="text-primary font-semibold hover:underline">сторінку контактів</Link>.
+          <Link href="/contact" className="text-primary-text font-semibold hover:underline">сторінку контактів</Link>.
         </p>
       </div>
     </div>

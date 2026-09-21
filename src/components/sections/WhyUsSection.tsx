@@ -17,10 +17,10 @@ const ICONS: Record<Item['icon'], LucideIcon> = {
 }
 
 const COLORS: Record<Item['color'], { icon: string; bg: string }> = {
-  green: { icon: 'text-[#3F9F6E]', bg: 'bg-[#D7F3E3]' },
-  blue: { icon: 'text-[#3B82C4]', bg: 'bg-[#DCEAFB]' },
-  peach: { icon: 'text-primary', bg: 'bg-peach-deep' },
-  pink: { icon: 'text-[#D9539B]', bg: 'bg-[#F5DCEC]' },
+  green: { icon: 'text-tint-green', bg: 'bg-tint-green-soft' },
+  blue: { icon: 'text-tint-blue', bg: 'bg-tint-blue-soft' },
+  peach: { icon: 'text-primary-graphic', bg: 'bg-peach-deep' },
+  pink: { icon: 'text-tint-pink', bg: 'bg-tint-pink-soft' },
 }
 
 async function fetchWhyUs(): Promise<WhyUsSectionData> {
@@ -39,7 +39,7 @@ export async function WhyUsSection() {
         {(data.label || data.heading) && (
           <div className="text-center mb-12">
             {data.label && (
-              <p className="text-[11px] font-extrabold text-primary uppercase tracking-[0.18em] mb-2">
+              <p className="text-[11px] font-extrabold text-primary-text uppercase tracking-[0.18em] mb-2">
                 {data.label}
               </p>
             )}

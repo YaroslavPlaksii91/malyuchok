@@ -20,7 +20,7 @@ export function CTASection() {
 
           <Link
             href="/contact"
-            className="shrink-0 inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-white font-extrabold px-8 py-4 rounded-2xl transition-all duration-200 hover:shadow-md hover:scale-[1.02] text-sm whitespace-nowrap shadow-[0_10px_24px_-8px_rgba(255,107,69,0.55)]"
+            className="shrink-0 inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold px-8 py-4 rounded-2xl transition-all duration-200 hover:shadow-md hover:scale-[1.02] text-sm whitespace-nowrap shadow-[0_10px_24px_-8px_rgba(255,107,69,0.55)]"
           >
             <MessageCircle className="w-4 h-4" />
             Отримати консультацію

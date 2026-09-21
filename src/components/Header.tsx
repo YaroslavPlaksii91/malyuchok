@@ -123,7 +123,7 @@ export function Header() {
             <Link href="/cart" className={`relative ${iconChip}`} aria-label="Кошик">
               <ShoppingBag className="w-[18px] h-[18px]" />
               {mounted && totalItems > 0 && (
-                <span className="absolute -top-1 -right-1 bg-primary text-white text-[9px] font-black rounded-full w-4 h-4 flex items-center justify-center leading-none">
+                <span className="absolute -top-1 -right-1 bg-primary text-primary-foreground text-[11px] font-black rounded-full min-w-[18px] h-[18px] px-1 flex items-center justify-center leading-none">
                   {totalItems > 9 ? '9+' : totalItems}
                 </span>
               )}
@@ -133,7 +133,7 @@ export function Header() {
             <Link href="/wishlist" className={`relative ${iconChip}`} aria-label="Обране">
               <Heart className="w-[18px] h-[18px]" />
               {mounted && wishlistCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-[#FF3D7A] text-white text-[9px] font-black rounded-full w-4 h-4 flex items-center justify-center leading-none">
+                <span className="absolute -top-1 -right-1 bg-[#FF3D7A] text-white text-[11px] font-black rounded-full min-w-[18px] h-[18px] px-1 flex items-center justify-center leading-none">
                   {wishlistCount > 9 ? '9+' : wishlistCount}
                 </span>
               )}
@@ -177,7 +177,7 @@ export function Header() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
-                  className="py-3 text-sm font-bold text-foreground/70 hover:text-foreground border-b border-border last:border-0 transition-colors duration-200"
+                  className="py-3 text-sm font-bold text-ink-soft hover:text-foreground border-b border-border last:border-0 transition-colors duration-200"
                 >
                   {link.label}
                 </Link>
@@ -185,7 +185,7 @@ export function Header() {
               <Link
                 href="/wishlist"
                 onClick={() => setMenuOpen(false)}
-                className="py-3 text-sm font-bold text-foreground/70 hover:text-foreground transition-colors duration-200 flex items-center gap-2"
+                className="py-3 text-sm font-bold text-ink-soft hover:text-foreground transition-colors duration-200 flex items-center gap-2"
               >
                 <Heart className="w-4 h-4" />
                 Обране {mounted && wishlistCount > 0 && `(${wishlistCount})`}
@@ -193,7 +193,7 @@ export function Header() {
               <Link
                 href="/cart"
                 onClick={() => setMenuOpen(false)}
-                className="py-3 text-sm font-bold text-foreground/70 hover:text-foreground transition-colors duration-200 flex items-center gap-2"
+                className="py-3 text-sm font-bold text-ink-soft hover:text-foreground transition-colors duration-200 flex items-center gap-2"
               >
                 <ShoppingBag className="w-4 h-4" />
                 Кошик {mounted && totalItems > 0 && `(${totalItems})`}

@@ -62,7 +62,7 @@ const defaultForm: FormData = {
 
 const labelClass = 'text-sm font-semibold text-foreground mb-1.5'
 const sectionClass = 'bg-card border border-border rounded-2xl p-6'
-const sectionTitleClass = 'text-[11px] font-bold text-primary uppercase tracking-[0.22em] mb-5'
+const sectionTitleClass = 'text-[11px] font-bold text-primary-text uppercase tracking-[0.22em] mb-5'
 const radioClass =
   'flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition-colors duration-200'
 
@@ -185,7 +185,7 @@ export default function CheckoutPage() {
         Назад до кошика
       </Link>
 
-      <p className="text-[11px] font-bold text-primary uppercase tracking-[0.22em] mb-2">
+      <p className="text-[11px] font-bold text-primary-text uppercase tracking-[0.22em] mb-2">
         Замовлення
       </p>
       <h1 className="text-3xl font-black text-foreground mb-10">Оформлення замовлення</h1>
@@ -423,7 +423,7 @@ export default function CheckoutPage() {
 
               <div className="flex items-center justify-between mb-6">
                 <span className="font-black text-foreground">Разом</span>
-                <span className="text-2xl font-black text-primary">
+                <span className="text-2xl font-black text-primary-text">
                   {total.toLocaleString('uk-UA')} ₴
                 </span>
               </div>
