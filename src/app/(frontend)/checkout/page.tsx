@@ -6,8 +6,14 @@ import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { useCart } from '@/store/cartStore'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
+import { Label } from '@/components/ui/label'
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { ChevronLeft } from 'lucide-react'
 import { NovaPoshtaSelect } from '@/components/NovaPoshtaSelect'
+import { normalizeUaPhone, PHONE_ERROR } from '@/lib/phone'
+import { PhoneInput } from '@/components/PhoneInput'
 
 type DeliveryMethod = 'nova-poshta' | 'courier' | 'pickup'
 type PaymentMethod = 'cash' | 'card' | 'online'
@@ -54,9 +60,7 @@ const defaultForm: FormData = {
   notes: '',
 }
 
-const inputClass =
-  'w-full rounded-xl border border-border bg-white px-4 py-2.5 text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary transition-all duration-200'
-const labelClass = 'block text-sm font-semibold text-foreground mb-1.5'
+const labelClass = 'text-sm font-semibold text-foreground mb-1.5'
 const sectionClass = 'bg-card border border-border rounded-2xl p-6'
 const sectionTitleClass = 'text-[11px] font-bold text-primary uppercase tracking-[0.22em] mb-5'
 const radioClass =
@@ -105,6 +109,7 @@ export default function CheckoutPage() {
     const errs: Partial<Record<keyof FormData, string>> = {}
     if (!form.name.trim()) errs.name = "Вкажіть ваше ім'я"
     if (!form.phone.trim()) errs.phone = 'Вкажіть номер телефону'
+    else if (!normalizeUaPhone(form.phone)) errs.phone = PHONE_ERROR
     if (form.delivery === 'nova-poshta' && (!npCity || !npWarehouse)) errs.city = 'Оберіть місто та відділення'
     if (form.delivery === 'courier' && !form.city.trim()) errs.city = 'Вкажіть місто'
     setErrors(errs)
@@ -136,7 +141,7 @@ export default function CheckoutPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           customerName: form.name,
-          phone: form.phone,
+          phone: normalizeUaPhone(form.phone),
           comment: commentParts,
           items: items.map((item) => ({ product: item.id, quantity: item.quantity })),
         }),
@@ -194,48 +199,45 @@ export default function CheckoutPage() {
               <p className={sectionTitleClass}>01 — Контактні дані</p>
               <div className="flex flex-col gap-4">
                 <div>
-                  <label className={labelClass} htmlFor="name">
+                  <Label className={labelClass} htmlFor="name">
                     Ваше ім&apos;я *
-                  </label>
-                  <input
+                  </Label>
+                  <Input
                     id="name"
                     type="text"
                     value={form.name}
                     onChange={(e) => set('name', e.target.value)}
                     placeholder="Олена Коваленко"
-                    className={`${inputClass} ${errors.name ? 'border-destructive focus:ring-destructive/25' : ''}`}
+                    aria-invalid={errors.name ? true : undefined}
                   />
                   {errors.name && (
                     <p className="text-xs text-destructive mt-1">{errors.name}</p>
                   )}
                 </div>
                 <div>
-                  <label className={labelClass} htmlFor="phone">
+                  <Label className={labelClass} htmlFor="phone">
                     Телефон *
-                  </label>
-                  <input
+                  </Label>
+                  <PhoneInput
                     id="phone"
-                    type="tel"
                     value={form.phone}
-                    onChange={(e) => set('phone', e.target.value)}
-                    placeholder="+380 00 000 00 00"
-                    className={`${inputClass} ${errors.phone ? 'border-destructive focus:ring-destructive/25' : ''}`}
+                    onChange={(v) => set('phone', v)}
+                    invalid={Boolean(errors.phone)}
                   />
                   {errors.phone && (
                     <p className="text-xs text-destructive mt-1">{errors.phone}</p>
                   )}
                 </div>
                 <div>
-                  <label className={labelClass} htmlFor="email">
+                  <Label className={labelClass} htmlFor="email">
                     Email
-                  </label>
-                  <input
+                  </Label>
+                  <Input
                     id="email"
                     type="email"
                     value={form.email}
                     onChange={(e) => set('email', e.target.value)}
                     placeholder="email@example.com"
-                    className={inputClass}
                   />
                 </div>
               </div>
@@ -263,50 +265,47 @@ export default function CheckoutPage() {
               {form.delivery === 'courier' && (
                 <div className="flex flex-col gap-4 mb-5">
                   <div>
-                    <label className={labelClass} htmlFor="city">Місто *</label>
-                    <input
+                    <Label className={labelClass} htmlFor="city">Місто *</Label>
+                    <Input
                       id="city"
                       type="text"
                       value={form.city}
                       onChange={(e) => set('city', e.target.value)}
                       placeholder="Київ"
-                      className={`${inputClass} ${errors.city ? 'border-destructive focus:ring-destructive/25' : ''}`}
+                      aria-invalid={errors.city ? true : undefined}
                     />
                     {errors.city && <p className="text-xs text-destructive mt-1">{errors.city}</p>}
                   </div>
                   <div>
-                    <label className={labelClass} htmlFor="address">Адреса</label>
-                    <input
+                    <Label className={labelClass} htmlFor="address">Адреса</Label>
+                    <Input
                       id="address"
                       type="text"
                       value={form.address}
                       onChange={(e) => set('address', e.target.value)}
                       placeholder="вул. Хрещатик, 1"
-                      className={inputClass}
                     />
                   </div>
                 </div>
               )}
 
               <p className={labelClass}>Спосіб доставки</p>
-              <div className="flex flex-col gap-2">
+              <RadioGroup
+                value={form.delivery}
+                onValueChange={(v) => set('delivery', v as FormData['delivery'])}
+                className="gap-2"
+              >
                 {DELIVERY_OPTIONS.map((opt) => (
-                  <label
+                  <Label
                     key={opt.value}
+                    htmlFor={`delivery-${opt.value}`}
                     className={`${radioClass} ${
                       form.delivery === opt.value
                         ? 'border-primary bg-primary/5'
                         : 'border-border hover:border-primary/40'
                     }`}
                   >
-                    <input
-                      type="radio"
-                      name="delivery"
-                      value={opt.value}
-                      checked={form.delivery === opt.value}
-                      onChange={() => set('delivery', opt.value)}
-                      className="accent-primary mt-0.5"
-                    />
+                    <RadioGroupItem id={`delivery-${opt.value}`} value={opt.value} className="mt-0.5" />
                     <span className="flex-1">
                       <span className="text-sm font-semibold text-foreground block">
                         {opt.label}
@@ -315,32 +314,30 @@ export default function CheckoutPage() {
                         <span className="text-xs text-muted-foreground">{opt.desc}</span>
                       )}
                     </span>
-                  </label>
+                  </Label>
                 ))}
-              </div>
+              </RadioGroup>
             </div>
 
             {/* Step 3: Payment */}
             <div className={sectionClass}>
               <p className={sectionTitleClass}>03 — Оплата</p>
-              <div className="flex flex-col gap-2">
+              <RadioGroup
+                value={form.payment}
+                onValueChange={(v) => set('payment', v as FormData['payment'])}
+                className="gap-2"
+              >
                 {PAYMENT_OPTIONS.map((opt) => (
-                  <label
+                  <Label
                     key={opt.value}
+                    htmlFor={`payment-${opt.value}`}
                     className={`${radioClass} ${
                       form.payment === opt.value
                         ? 'border-primary bg-primary/5'
                         : 'border-border hover:border-primary/40'
                     }`}
                   >
-                    <input
-                      type="radio"
-                      name="payment"
-                      value={opt.value}
-                      checked={form.payment === opt.value}
-                      onChange={() => set('payment', opt.value)}
-                      className="accent-primary mt-0.5"
-                    />
+                    <RadioGroupItem id={`payment-${opt.value}`} value={opt.value} className="mt-0.5" />
                     <span className="flex-1">
                       <span className="text-sm font-semibold text-foreground block">
                         {opt.label}
@@ -349,24 +346,24 @@ export default function CheckoutPage() {
                         <span className="text-xs text-muted-foreground">{opt.desc}</span>
                       )}
                     </span>
-                  </label>
+                  </Label>
                 ))}
-              </div>
+              </RadioGroup>
             </div>
 
             {/* Step 4: Notes */}
             <div className={sectionClass}>
               <p className={sectionTitleClass}>04 — Примітки</p>
-              <label className={labelClass} htmlFor="notes">
+              <Label className={labelClass} htmlFor="notes">
                 Коментар до замовлення
-              </label>
-              <textarea
+              </Label>
+              <Textarea
                 id="notes"
                 value={form.notes}
                 onChange={(e) => set('notes', e.target.value)}
                 placeholder="Будь-які уточнення чи побажання..."
                 rows={3}
-                className={`${inputClass} resize-none`}
+                className="min-h-28 resize-none"
               />
             </div>
           </div>

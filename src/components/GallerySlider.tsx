@@ -1,5 +1,6 @@
 'use client'
 
+import { Button } from '@/components/ui/button'
 import { useRef } from 'react'
 import Image from 'next/image'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
@@ -42,20 +43,24 @@ export function GallerySlider({ images }: { images: GalleryImage[] }) {
       </div>
 
       {/* Arrows */}
-      <button
+      <Button
+        variant="outline"
+        size="icon"
         onClick={() => scroll('prev')}
         aria-label="Попереднє фото"
-        className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm border border-border shadow-md flex items-center justify-center text-foreground opacity-0 group-hover/slider:opacity-100 hover:bg-white transition-all duration-200"
+        className="absolute left-3 top-1/2 -translate-y-1/2 z-10 size-10 rounded-full bg-white/90 backdrop-blur-sm shadow-md opacity-0 group-hover/slider:opacity-100 hover:bg-white"
       >
-        <ChevronLeft className="w-5 h-5" />
-      </button>
-      <button
+        <ChevronLeft className="size-5" />
+      </Button>
+      <Button
+        variant="outline"
+        size="icon"
         onClick={() => scroll('next')}
         aria-label="Наступне фото"
-        className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm border border-border shadow-md flex items-center justify-center text-foreground opacity-0 group-hover/slider:opacity-100 hover:bg-white transition-all duration-200"
+        className="absolute right-3 top-1/2 -translate-y-1/2 z-10 size-10 rounded-full bg-white/90 backdrop-blur-sm shadow-md opacity-0 group-hover/slider:opacity-100 hover:bg-white"
       >
-        <ChevronRight className="w-5 h-5" />
-      </button>
+        <ChevronRight className="size-5" />
+      </Button>
     </div>
   )
 }

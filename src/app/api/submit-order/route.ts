@@ -1,5 +1,6 @@
 import { getPayload } from 'payload'
 import config from '@payload-config'
+import { normalizeUaPhone, PHONE_ERROR } from '@/lib/phone'
 import { NextResponse } from 'next/server'
 
 export async function POST(request: Request) {
@@ -23,13 +24,18 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Невірні дані запиту' }, { status: 400 })
     }
 
+    const normalizedPhone = normalizeUaPhone(phone)
+    if (!normalizedPhone) {
+      return NextResponse.json({ error: PHONE_ERROR }, { status: 400 })
+    }
+
     const payload = await getPayload({ config })
 
     const order = await payload.create({
       collection: 'orders',
       data: {
         customerName,
-        phone,
+        phone: normalizedPhone,
         comment: typeof comment === 'string' ? comment : '',
         items,
         status: 'new',

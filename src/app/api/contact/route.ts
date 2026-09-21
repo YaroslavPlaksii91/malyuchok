@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getPayload } from 'payload'
 import config from '@payload-config'
+import { normalizeUaPhone, PHONE_ERROR } from '@/lib/phone'
 import { notifyTelegram, escapeHtml } from '@/lib/telegram'
 
 export async function POST(req: Request) {
@@ -26,13 +27,18 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'Перевищено допустиму довжину полів' }, { status: 400 })
   }
 
+  const normalizedPhone = normalizeUaPhone(phone)
+  if (!normalizedPhone) {
+    return NextResponse.json({ error: PHONE_ERROR }, { status: 400 })
+  }
+
   const safeEmail = typeof email === 'string' && email.trim() ? email.trim() : undefined
 
   const payload = await getPayload({ config })
 
   await payload.create({
     collection: 'messages',
-    data: { name, phone, email: safeEmail, message, status: 'new' },
+    data: { name, phone: normalizedPhone, email: safeEmail, message, status: 'new' },
   })
 
   try {
@@ -40,7 +46,7 @@ export async function POST(req: Request) {
       '📩 <b>Нове повідомлення з сайту</b>',
       '',
       `👤 ${escapeHtml(name)}`,
-      `📞 ${escapeHtml(phone)}`,
+      `📞 ${normalizedPhone}`,
       safeEmail ? `✉️ ${escapeHtml(safeEmail)}` : null,
       '',
       escapeHtml(message),

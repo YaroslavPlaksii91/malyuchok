@@ -2,12 +2,14 @@
 
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
+import { Label } from '@/components/ui/label'
 import { CheckCircle2 } from 'lucide-react'
+import { normalizeUaPhone, PHONE_ERROR } from '@/lib/phone'
+import { PhoneInput } from '@/components/PhoneInput'
 
-const inputClass =
-  'w-full rounded-xl border border-border bg-white px-4 py-3 text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200'
-
-const labelClass = 'block text-xs font-bold uppercase tracking-widest text-muted-foreground mb-2'
+const labelClass = 'text-xs font-bold uppercase tracking-widest text-muted-foreground mb-2'
 
 export function ContactForm() {
   const [name, setName] = useState('')
@@ -17,16 +19,22 @@ export function ContactForm() {
   const [submitting, setSubmitting] = useState(false)
   const [success, setSuccess] = useState(false)
   const [error, setError] = useState('')
+  const [phoneError, setPhoneError] = useState('')
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError('')
+    const normalizedPhone = normalizeUaPhone(phone)
+    if (!normalizedPhone) {
+      setPhoneError(PHONE_ERROR)
+      return
+    }
     setSubmitting(true)
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, phone, email, message }),
+        body: JSON.stringify({ name, phone: normalizedPhone, email, message }),
       })
       const data = await res.json()
       if (!res.ok) throw new Error(data.error || 'Помилка')
@@ -52,28 +60,56 @@ export function ContactForm() {
     <form onSubmit={handleSubmit} className="flex flex-col gap-5">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
-          <label className={labelClass}>Ваше ім&apos;я *</label>
-          <input type="text" required value={name} onChange={(e) => setName(e.target.value)}
-            placeholder="Олена Коваленко" className={inputClass} />
+          <Label htmlFor="contact-name" className={labelClass}>Ваше ім&apos;я *</Label>
+          <Input
+            id="contact-name"
+            type="text"
+            required
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Олена Коваленко"
+          />
         </div>
         <div>
-          <label className={labelClass}>Телефон *</label>
-          <input type="tel" required value={phone} onChange={(e) => setPhone(e.target.value)}
-            placeholder="+380 00 000 00 00" className={inputClass} />
+          <Label htmlFor="contact-phone" className={labelClass}>Телефон *</Label>
+          <PhoneInput
+            id="contact-phone"
+            value={phone}
+            onChange={(v) => {
+              setPhone(v)
+              if (phoneError) setPhoneError('')
+            }}
+            onBlur={() => {
+              if (phone.trim() && !normalizeUaPhone(phone)) setPhoneError(PHONE_ERROR)
+            }}
+            invalid={Boolean(phoneError)}
+          />
+          {phoneError && <p className="text-xs text-destructive mt-1">{phoneError}</p>}
         </div>
       </div>
 
       <div>
-        <label className={labelClass}>Email</label>
-        <input type="email" value={email} onChange={(e) => setEmail(e.target.value)}
-          placeholder="email@example.com" className={inputClass} />
+        <Label htmlFor="contact-email" className={labelClass}>Email</Label>
+        <Input
+          id="contact-email"
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="email@example.com"
+        />
       </div>
 
       <div>
-        <label className={labelClass}>Повідомлення *</label>
-        <textarea required value={message} onChange={(e) => setMessage(e.target.value)}
-          placeholder="Ваше запитання або коментар..." rows={5}
-          className={`${inputClass} resize-none`} />
+        <Label htmlFor="contact-message" className={labelClass}>Повідомлення *</Label>
+        <Textarea
+          id="contact-message"
+          required
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          placeholder="Ваше запитання або коментар..."
+          rows={5}
+          className="min-h-40 resize-none"
+        />
       </div>
 
       {error && <p className="text-sm text-destructive">{error}</p>}

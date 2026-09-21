@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { Heart, ShoppingCart, Minus, Plus } from 'lucide-react'
 import { useCart } from '@/store/cartStore'
 import { useWishlist } from '@/store/wishlistStore'
+import { Button } from '@/components/ui/button'
 
 interface ProductCardProps {
   id: string
@@ -84,17 +85,19 @@ export function ProductCard({
         </div>
 
         {/* Wishlist */}
-        <button
+        <Button
+          variant="ghost"
+          size="icon"
           onClick={handleWishlist}
           aria-label={wishlisted ? 'Прибрати з обраного' : 'Додати в обране'}
-          className={`absolute top-3 right-3 z-10 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200 ${
+          className={`absolute top-3 right-3 z-10 rounded-full ${
             wishlisted
-              ? 'bg-rose-500 text-white shadow-md'
+              ? 'bg-rose-500 text-white shadow-md hover:bg-rose-500 hover:text-white'
               : 'bg-white/70 backdrop-blur-sm text-muted-foreground opacity-0 group-hover:opacity-100 hover:text-rose-500 hover:bg-white'
           }`}
         >
-          <Heart className={`w-3.5 h-3.5 ${wishlisted ? 'fill-current' : ''}`} />
-        </button>
+          <Heart className={`size-3.5 ${wishlisted ? 'fill-current' : ''}`} />
+        </Button>
 
         {imageUrl ? (
           <Image
@@ -113,13 +116,13 @@ export function ProductCard({
         {/* Quick-add overlay on hover */}
         {inStock && qty === 0 && (
           <div className="absolute inset-x-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-            <button
+            <Button
               onClick={handleAddToCart}
-              className="w-full py-3 bg-ink text-white text-sm font-bold flex items-center justify-center gap-2 hover:bg-primary transition-colors duration-200"
+              className="w-full h-auto py-3 rounded-none bg-ink text-white text-sm font-bold gap-2 hover:bg-primary"
             >
-              <ShoppingCart className="w-4 h-4" />
+              <ShoppingCart className="size-4" />
               В кошик
-            </button>
+            </Button>
           </div>
         )}
       </Link>
@@ -156,35 +159,36 @@ export function ProductCard({
 
           {qty > 0 ? (
             <div className="flex items-center gap-0.5 bg-ink rounded-xl p-0.5 shrink-0">
-              <button
+              <Button
+                variant="ghost"
+                size="icon-sm"
                 onClick={handleDecrement}
-                className="w-7 h-7 flex items-center justify-center rounded-lg text-white hover:bg-white/10 transition-colors"
+                className="rounded-lg text-white hover:bg-white/10 hover:text-white"
                 aria-label="Зменшити"
               >
-                <Minus className="w-3 h-3" />
-              </button>
+                <Minus className="size-3" />
+              </Button>
               <span className="w-5 text-center text-sm font-black text-white">{qty}</span>
-              <button
+              <Button
+                variant="ghost"
+                size="icon-sm"
                 onClick={handleIncrement}
-                className="w-7 h-7 flex items-center justify-center rounded-lg text-white hover:bg-white/10 transition-colors"
+                className="rounded-lg text-white hover:bg-white/10 hover:text-white"
                 aria-label="Збільшити"
               >
-                <Plus className="w-3 h-3" />
-              </button>
+                <Plus className="size-3" />
+              </Button>
             </div>
           ) : (
-            <button
+            <Button
+              size="icon"
               onClick={handleAddToCart}
               disabled={!inStock}
               aria-label="В кошик"
-              className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-all duration-200 ${
-                inStock
-                  ? 'bg-ink text-white hover:bg-primary'
-                  : 'bg-muted text-muted-foreground cursor-not-allowed'
-              }`}
+              className="rounded-xl bg-ink text-white hover:bg-primary disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100"
             >
-              <ShoppingCart className="w-4 h-4" />
-            </button>
+              <ShoppingCart className="size-4" />
+            </Button>
           )}
         </div>
       </div>

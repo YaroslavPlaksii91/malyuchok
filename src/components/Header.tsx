@@ -5,6 +5,8 @@ import { ShoppingBag, Menu, X, Search, Heart } from 'lucide-react'
 import { useCart } from '@/store/cartStore'
 import { useWishlist } from '@/store/wishlistStore'
 import { Logo } from './Logo'
+import { Button } from '@/components/ui/button'
+import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
 import { useState, useRef, useEffect } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
 
@@ -67,17 +69,19 @@ export function Header() {
           {/* Nav or search */}
           {searchOpen ? (
             <form onSubmit={handleSearch} className="hidden md:flex">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
-                <input
+              <InputGroup className="w-64 h-[38px]">
+                <InputGroupAddon className="pl-3">
+                  <Search className="text-muted-foreground" />
+                </InputGroupAddon>
+                <InputGroupInput
                   ref={searchRef}
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Шукати товари…"
-                  className="w-64 bg-white border border-input rounded-xl pl-9 pr-4 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 transition-all duration-200"
+                  className="pl-1"
                 />
-              </div>
+              </InputGroup>
             </form>
           ) : (
             <nav className="hidden md:flex items-center gap-7 text-sm font-bold text-muted-foreground">
@@ -105,13 +109,15 @@ export function Header() {
           {/* Icons */}
           <div className="flex items-center gap-1.5">
             {/* Search toggle */}
-            <button
+            <Button
+              variant="ghost"
+              size="icon"
               onClick={() => { setSearchOpen((v) => !v); setQuery('') }}
               aria-label={searchOpen ? 'Закрити пошук' : 'Відкрити пошук'}
-              className="hidden md:flex w-[38px] h-[38px] items-center justify-center rounded-xl bg-peach text-foreground hover:bg-peach-deep transition-colors duration-200"
+              className={`hidden md:flex ${iconChip}`}
             >
-              {searchOpen ? <X className="w-[18px] h-[18px]" /> : <Search className="w-[18px] h-[18px]" />}
-            </button>
+              {searchOpen ? <X className="size-[18px]" /> : <Search className="size-[18px]" />}
+            </Button>
 
             {/* Cart */}
             <Link href="/cart" className={`relative ${iconChip}`} aria-label="Кошик">
@@ -134,13 +140,15 @@ export function Header() {
             </Link>
 
             {/* Mobile menu toggle */}
-            <button
-              className="md:hidden flex w-[38px] h-[38px] items-center justify-center rounded-xl bg-peach text-foreground hover:bg-peach-deep transition-colors duration-200"
+            <Button
+              variant="ghost"
+              size="icon"
+              className={`md:hidden ${iconChip}`}
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label="Меню"
             >
-              {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
+              {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+            </Button>
           </div>
         </div>
       </div>
@@ -149,15 +157,19 @@ export function Header() {
       {menuOpen && (
         <div className="md:hidden bg-background border-t border-border">
           <div className="max-w-7xl mx-auto px-4 py-3">
-            <form onSubmit={handleSearch} className="relative mb-3">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
-              <input
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Пошук…"
-                className="w-full bg-white border border-input rounded-xl pl-10 pr-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 transition-all duration-200"
-              />
+            <form onSubmit={handleSearch} className="mb-3">
+              <InputGroup>
+                <InputGroupAddon>
+                  <Search className="text-muted-foreground" />
+                </InputGroupAddon>
+                <InputGroupInput
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Пошук…"
+                  className="pl-1"
+                />
+              </InputGroup>
             </form>
             <nav className="flex flex-col gap-0.5">
               {NAV_LINKS.map((link) => (

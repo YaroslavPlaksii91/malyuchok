@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/accordion'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Label } from '@/components/ui/label'
+import { Input } from '@/components/ui/input'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { Button } from '@/components/ui/button'
 import { SlidersHorizontal, X } from 'lucide-react'
@@ -75,20 +76,20 @@ function PriceFilter({ currentMin, currentMax }: { currentMin?: number; currentM
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center gap-2">
-        <input
+        <Input
           type="number"
           placeholder="від"
           value={min}
           onChange={(e) => setMin(e.target.value)}
-          className="w-full border border-border rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:border-foreground/40 transition-colors"
+          className="h-8 rounded-lg px-3 text-sm"
         />
         <span className="text-muted-foreground text-sm">—</span>
-        <input
+        <Input
           type="number"
           placeholder="до"
           value={max}
           onChange={(e) => setMax(e.target.value)}
-          className="w-full border border-border rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:border-foreground/40 transition-colors"
+          className="h-8 rounded-lg px-3 text-sm"
         />
       </div>
       <Button size="sm" variant="outline" className="w-full rounded-lg text-xs" onClick={apply}>
@@ -120,13 +121,10 @@ function FilterPanel({
       <div className="flex items-center justify-between mb-5">
         <p className="text-sm font-bold text-foreground">Фільтри</p>
         {hasFilters && (
-          <button
-            onClick={onReset}
-            className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <X className="w-3 h-3" />
+          <Button variant="ghost" size="xs" onClick={onReset} className="text-muted-foreground hover:text-foreground">
+            <X />
             Скинути
-          </button>
+          </Button>
         )}
       </div>
 

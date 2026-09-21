@@ -82,33 +82,39 @@ export default function CartPage() {
 
                 {/* Quantity stepper */}
                 <div className="flex items-center gap-1.5 flex-shrink-0">
-                  <button
+                  <Button
+                    variant="outline"
+                    size="icon"
                     onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                    className="w-8 h-8 rounded-full border border-border flex items-center justify-center hover:bg-muted transition-colors duration-200 text-muted-foreground hover:text-foreground"
+                    className="rounded-full text-muted-foreground"
                     aria-label="Зменшити кількість"
                   >
-                    <Minus className="w-3.5 h-3.5" />
-                  </button>
+                    <Minus className="size-3.5" />
+                  </Button>
                   <span className="w-7 text-center font-bold text-sm tabular-nums">
                     {item.quantity}
                   </span>
-                  <button
+                  <Button
+                    variant="outline"
+                    size="icon"
                     onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                    className="w-8 h-8 rounded-full border border-border flex items-center justify-center hover:bg-muted transition-colors duration-200 text-muted-foreground hover:text-foreground"
+                    className="rounded-full text-muted-foreground"
                     aria-label="Збільшити кількість"
                   >
-                    <Plus className="w-3.5 h-3.5" />
-                  </button>
+                    <Plus className="size-3.5" />
+                  </Button>
                 </div>
 
                 {/* Remove */}
-                <button
+                <Button
+                  variant="ghost"
+                  size="icon"
                   onClick={() => removeItem(item.id)}
-                  className="text-border hover:text-destructive transition-colors duration-200 flex-shrink-0 ml-1"
+                  className="text-border hover:text-destructive hover:bg-destructive/10 flex-shrink-0 ml-1"
                   aria-label="Видалити товар"
                 >
-                  <Trash2 className="w-4.5 h-4.5" />
-                </button>
+                  <Trash2 className="size-4.5" />
+                </Button>
               </div>
             ))}
 

@@ -2,6 +2,7 @@
 
 import { useState, useCallback } from 'react'
 import Image from 'next/image'
+import { Button } from '@/components/ui/button'
 import {
   Carousel,
   CarouselContent,
@@ -77,13 +78,15 @@ export function ProductGallery({ images, title }: { images: GalleryImage[]; titl
       {images.length > 1 && (
         <div className="flex justify-center gap-1.5">
           {images.map((_, i) => (
-            <button
+            <Button
               key={i}
+              variant="ghost"
+              size="icon-xs"
               onClick={() => api?.scrollTo(i)}
-              className={`rounded-full transition-all duration-200 ${
+              className={`h-1.5 min-w-0 rounded-full p-0 ${
                 i === current
-                  ? 'w-5 h-1.5 bg-foreground'
-                  : 'w-1.5 h-1.5 bg-border hover:bg-muted-foreground'
+                  ? 'w-5 bg-foreground hover:bg-foreground'
+                  : 'w-1.5 bg-border hover:bg-muted-foreground'
               }`}
               aria-label={`Фото ${i + 1}`}
             />
@@ -95,10 +98,13 @@ export function ProductGallery({ images, title }: { images: GalleryImage[]; titl
       {images.length > 1 && (
         <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
           {images.map((img, i) => (
-            <button
+            <Button
               key={i}
+              variant="ghost"
+              size="icon"
               onClick={() => api?.scrollTo(i)}
-              className={`relative shrink-0 w-16 h-16 rounded-xl overflow-hidden bg-peach transition-all duration-150 ${
+              aria-label={`Фото ${i + 1}`}
+              className={`relative shrink-0 size-16 rounded-xl overflow-hidden bg-peach p-0 hover:bg-peach ${
                 i === current
                   ? 'ring-2 ring-foreground ring-offset-1'
                   : 'opacity-50 hover:opacity-80'
@@ -111,7 +117,7 @@ export function ProductGallery({ images, title }: { images: GalleryImage[]; titl
                 sizes="64px"
                 className="object-cover"
               />
-            </button>
+            </Button>
           ))}
         </div>
       )}

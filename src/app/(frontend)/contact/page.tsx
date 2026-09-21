@@ -3,7 +3,8 @@ import type { LucideIcon } from 'lucide-react'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import { ContactForm } from './ContactForm'
-import { Phone, MapPin, Send, Smartphone, Clock } from 'lucide-react'
+import { Phone, MapPin, Clock } from 'lucide-react'
+import { TelegramIcon, ViberIcon } from '@/components/icons/MessengerIcons'
 
 export const metadata: Metadata = { title: 'Контакти' }
 
@@ -13,6 +14,7 @@ type Contact = {
   value: string
   href?: string
   color: string
+  actions?: { label: string; href: string; icon: React.ComponentType<{ className?: string }>; className: string }[]
 }
 
 async function fetchSettings() {
@@ -35,29 +37,27 @@ export default async function ContactPage() {
   const contacts: Contact[] = []
 
   if (phone && phoneDigits) {
-    contacts.push(
-      {
-        icon: Phone,
-        label: 'Телефон',
-        value: phone,
-        href: `tel:+${phoneDigits}`,
-        color: 'bg-[#D7F3E3] text-[#3F9F6E]',
-      },
-      {
-        icon: Send,
-        label: 'Telegram',
-        value: phone,
-        href: `https://t.me/+${phoneDigits}`,
-        color: 'bg-[#DCEAFB] text-[#3B82C4]',
-      },
-      {
-        icon: Smartphone,
-        label: 'Viber',
-        value: phone,
-        href: `viber://chat?number=%2B${phoneDigits}`,
-        color: 'bg-[#EDE4F7] text-[#8B5CF6]',
-      },
-    )
+    contacts.push({
+      icon: Phone,
+      label: 'Телефон',
+      value: phone,
+      href: `tel:+${phoneDigits}`,
+      color: 'bg-[#D7F3E3] text-[#3F9F6E]',
+      actions: [
+        {
+          label: 'Telegram',
+          href: `https://t.me/+${phoneDigits}`,
+          icon: TelegramIcon,
+          className: 'bg-[#DCEAFB] text-[#2AABEE] hover:bg-[#c9defa]',
+        },
+        {
+          label: 'Viber',
+          href: `viber://chat?number=%2B${phoneDigits}`,
+          icon: ViberIcon,
+          className: 'bg-[#EDE4F7] text-[#7360F2] hover:bg-[#e2d5f3]',
+        },
+      ],
+    })
   }
 
   if (address) {
@@ -99,7 +99,7 @@ export default async function ContactPage() {
         {contacts.length > 0 && (
           <div className="flex flex-col gap-4">
             <div className="grid grid-cols-1 gap-3">
-              {contacts.map(({ icon: Icon, label, value, href, color }) => (
+              {contacts.map(({ icon: Icon, label, value, href, color, actions }) => (
                 <div
                   key={label}
                   className="flex items-center gap-4 p-4 rounded-2xl border border-border bg-card hover:border-primary/30 hover:shadow-sm transition-all duration-200"
@@ -107,7 +107,7 @@ export default async function ContactPage() {
                   <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${color}`}>
                     <Icon className="w-4.5 h-4.5" />
                   </div>
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{label}</p>
                     {href ? (
                       <a href={href} className="text-sm font-semibold text-foreground hover:text-primary transition-colors">
@@ -117,6 +117,22 @@ export default async function ContactPage() {
                       <p className="text-sm font-semibold text-foreground">{value}</p>
                     )}
                   </div>
+                  {actions && (
+                    <div className="flex gap-2 shrink-0">
+                      {actions.map(({ label: actionLabel, href: actionHref, icon: ActionIcon, className }) => (
+                        <a
+                          key={actionLabel}
+                          href={actionHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`inline-flex items-center gap-1.5 h-10 rounded-xl px-3 text-xs font-bold transition-colors ${className}`}
+                        >
+                          <ActionIcon className="w-4.5 h-4.5" />
+                          <span className="hidden sm:inline">{actionLabel}</span>
+                        </a>
+                      ))}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
