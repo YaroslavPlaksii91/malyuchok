@@ -1,67 +1,79 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
-import { ChevronRight, CheckCircle2, Shield, Star, Truck, HeartHandshake } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
+import { ChevronRight, CheckCircle2, Shield, Star, Truck, HeartHandshake, BadgeCheck, Award } from 'lucide-react'
 import { getPayload } from 'payload'
 import config from '@payload-config'
-import type { Media } from '@/payload-types'
+import type { AboutSetting, Media } from '@/payload-types'
 
 export const metadata: Metadata = { title: 'Про нас' }
 
-async function fetchAboutImage(): Promise<Media | null> {
+type ValueItem = NonNullable<AboutSetting['values']>[number]
+
+const ICONS: Record<ValueItem['icon'], LucideIcon> = {
+  shield: Shield,
+  star: Star,
+  truck: Truck,
+  heart: HeartHandshake,
+  badge: BadgeCheck,
+  award: Award,
+}
+
+const COLLAGE_SLOTS = [
+  'col-span-3 row-span-2 rounded-2xl bg-muted overflow-hidden relative',
+  'col-span-2 rounded-2xl bg-muted/70 overflow-hidden mt-8 relative',
+  'col-span-2 rounded-2xl bg-muted/50 overflow-hidden relative',
+]
+
+function toMedia(value: number | Media | null | undefined): Media | null {
+  return value && typeof value === 'object' ? value : null
+}
+
+async function fetchAbout(): Promise<AboutSetting | null> {
   try {
     const payload = await getPayload({ config })
-    const data = await payload.findGlobal({ slug: 'about-settings', depth: 1 })
-    return data.image && typeof data.image === 'object' ? (data.image as Media) : null
+    return await payload.findGlobal({ slug: 'about-settings', depth: 1 })
   } catch {
     return null
   }
 }
 
-const stats = [
-  { value: '500+', label: 'Задоволених сімей' },
-  { value: '5+', label: 'Років досвіду' },
-  { value: '100+', label: 'Товарів в асортименті' },
-  { value: '100%', label: 'Офіційна гарантія' },
-]
-
-const missionPoints = [
-  'Тільки сертифіковані товари зі стандартами безпеки ЄС',
-  'Ретельний відбір кожного бренду та продукту',
-  'Індивідуальний підхід до кожного покупця',
-  'Доставка по всій Україні від 1 до 3 робочих днів',
-]
-
-const values = [
-  {
-    icon: Shield,
-    title: 'Безпека',
-    desc: 'Усі товари в нашому магазині мають сертифікати відповідності стандартам безпеки ЄС. Ваша дитина заслуговує лише перевіреного.',
-  },
-  {
-    icon: Star,
-    title: 'Якість',
-    desc: 'Тільки перевірені виробники та надійні бренди зі всього світу. Ми ретельно тестуємо кожен продукт перед тим як додати до асортименту.',
-  },
-  {
-    icon: Truck,
-    title: 'Доставка',
-    desc: 'Доставляємо по всій Україні через Нову Пошту та кур\'єром. Термін доставки — від 1 до 3 робочих днів залежно від міста.',
-  },
-  {
-    icon: HeartHandshake,
-    title: 'Турбота',
-    desc: 'Підходимо до кожного замовлення з увагою та відповідальністю. Завжди готові допомогти підібрати ідеальний товар.',
-  },
-]
+function Quote({ text, highlight }: { text: string; highlight: string | null }) {
+  if (!highlight || !text.includes(highlight)) return <>{text}</>
+  const [before, ...rest] = text.split(highlight)
+  return (
+    <>
+      {before}
+      <span className="text-primary font-bold italic">{highlight}</span>
+      {rest.join(highlight)}
+    </>
+  )
+}
 
 export default async function AboutPage() {
-  const aboutImage = await fetchAboutImage()
+  const about = await fetchAbout()
+
+  const heading = about?.heading || null
+  const intro = about?.intro || null
+  const image = toMedia(about?.image)
+  const badgeValue = about?.badgeValue || null
+  const badgeLabel = about?.badgeLabel || null
+  const quote = about?.quote || null
+  const quoteHighlight = about?.quoteHighlight || null
+  const stats = about?.stats ?? []
+  const missionHeading = about?.missionHeading || null
+  const missionText = about?.missionText || null
+  const missionPoints = about?.missionPoints ?? []
+  const missionImages = (about?.missionImages ?? []).map((row) => toMedia(row.image))
+  const valuesHeading = about?.valuesHeading || null
+  const values = about?.values ?? []
+
+  const showMission = Boolean(missionText || missionPoints.length > 0)
+  const showValues = values.length > 0
 
   return (
     <div className="max-w-7xl mx-auto px-6">
-
-      {/* ── Hero ─────────────────────────────────────────────── */}
       <section className="py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
         <div>
           <nav className="flex items-center gap-1 text-sm mb-8 text-muted-foreground">
@@ -69,21 +81,20 @@ export default async function AboutPage() {
             <ChevronRight className="w-4 h-4" />
             <span className="text-primary font-semibold">Про нас</span>
           </nav>
-          <h1 className="text-5xl sm:text-6xl font-black text-foreground leading-[1.05] mb-6">
-            Магазин, якому довіряють батьки
-          </h1>
-          <p className="text-muted-foreground text-lg leading-relaxed max-w-md">
-            У Малючок ми віримо, що кожна дитина заслуговує на найкраще. Ретельно відбираємо безпечні та якісні товари, щоб ваша сім&apos;я могла насолоджуватися активним дитинством без турбот.
-          </p>
+          {heading && (
+            <h1 className="text-5xl sm:text-6xl font-black text-foreground leading-[1.05] mb-6">{heading}</h1>
+          )}
+          {intro && (
+            <p className="text-muted-foreground text-lg leading-relaxed max-w-md">{intro}</p>
+          )}
         </div>
 
-        {/* Store photo */}
         <div className="relative">
           <div className="relative aspect-[4/3] rounded-3xl bg-peach-deep overflow-hidden">
-            {aboutImage?.url ? (
+            {image?.url ? (
               <Image
-                src={aboutImage.url}
-                alt={aboutImage.alt || 'Малючок — дитячі товари'}
+                src={image.url}
+                alt={image.alt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
@@ -94,92 +105,103 @@ export default async function AboutPage() {
               </div>
             )}
           </div>
-          {/* Floating stat badge */}
-          <div className="absolute -bottom-5 -left-5 bg-card border border-border rounded-2xl px-6 py-4 shadow-[0_14px_30px_-10px_rgba(0,0,0,0.15)]">
-            <div className="text-3xl font-black text-foreground">500+</div>
-            <div className="text-xs text-muted-foreground mt-0.5">задоволених сімей</div>
-          </div>
+          {badgeValue && (
+            <div className="absolute -bottom-5 -left-5 bg-card border border-border rounded-2xl px-6 py-4 shadow-[0_14px_30px_-10px_rgba(0,0,0,0.15)]">
+              <div className="text-3xl font-black text-foreground">{badgeValue}</div>
+              {badgeLabel && <div className="text-xs text-muted-foreground mt-0.5">{badgeLabel}</div>}
+            </div>
+          )}
         </div>
       </section>
 
-      {/* ── Quote ────────────────────────────────────────────── */}
-      <section className="py-16 border-t border-b border-border text-center">
-        <p className="text-2xl sm:text-3xl font-medium text-foreground leading-relaxed max-w-4xl mx-auto">
-          Ми прагнемо змінити підхід до вибору дитячих товарів — пропонуючи{' '}
-          <span className="text-primary font-bold italic">перевірені, безпечні та надійні</span>{' '}
-          рішення для щасливого дитинства вашої родини.
-        </p>
-      </section>
-
-      {/* ── Stats ────────────────────────────────────────────── */}
-      <section className="py-16 grid grid-cols-2 md:grid-cols-4 gap-8">
-        {stats.map((s) => (
-          <div key={s.label} className="text-center">
-            <div className="text-5xl font-black text-foreground mb-2">{s.value}</div>
-            <div className="text-sm text-muted-foreground">{s.label}</div>
-          </div>
-        ))}
-      </section>
-
-      {/* ── Mission ──────────────────────────────────────────── */}
-      <section className="py-16 border-t border-border grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-        {/* Left — image collage */}
-        <div className="grid grid-cols-5 grid-rows-2 gap-4 h-[420px]">
-          <div className="col-span-3 row-span-2 rounded-2xl bg-muted overflow-hidden">
-            <div className="w-full h-full bg-gradient-to-br from-muted to-muted/50 flex items-center justify-center">
-              <span className="text-muted-foreground/40 text-sm">Фото 1</span>
-            </div>
-          </div>
-          <div className="col-span-2 rounded-2xl bg-muted/70 overflow-hidden mt-8">
-            <div className="w-full h-full bg-gradient-to-br from-muted/80 to-muted/30 flex items-center justify-center">
-              <span className="text-muted-foreground/40 text-sm">Фото 2</span>
-            </div>
-          </div>
-          <div className="col-span-2 rounded-2xl bg-muted/50 overflow-hidden">
-            <div className="w-full h-full bg-gradient-to-br from-muted/60 to-muted/20 flex items-center justify-center">
-              <span className="text-muted-foreground/40 text-sm">Фото 3</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Right — text */}
-        <div>
-          <p className="text-[11px] font-bold text-primary uppercase tracking-[0.22em] mb-3">Місія</p>
-          <h2 className="text-4xl font-black text-foreground mb-6">Наша місія</h2>
-          <p className="text-muted-foreground leading-relaxed mb-8">
-            Надавати батькам доступ до найкращих дитячих товарів від перевірених виробників. Ми дбаємо про безпеку, комфорт і радість кожної дитини, пропонуючи широкий асортимент колясок, велосипедів, автокрісел, самокатів та іншого спорядження.
+      {quote && (
+        <section className="py-16 border-t border-b border-border text-center">
+          <p className="text-2xl sm:text-3xl font-medium text-foreground leading-relaxed max-w-4xl mx-auto">
+            <Quote text={quote} highlight={quoteHighlight} />
           </p>
-          <ul className="flex flex-col gap-4">
-            {missionPoints.map((point) => (
-              <li key={point} className="flex items-start gap-3">
-                <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                <span className="text-foreground text-sm leading-relaxed">{point}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* ── Values ───────────────────────────────────────────── */}
-      <section className="py-16 border-t border-border">
-        <div className="mb-12">
-          <p className="text-[11px] font-bold text-primary uppercase tracking-[0.22em] mb-3">Принципи</p>
-          <h2 className="text-3xl font-black text-foreground">Чому нам довіряють</h2>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {values.map(({ icon: Icon, title, desc }) => (
-            <div key={title} className="p-6 rounded-2xl border border-border bg-card hover:border-primary/30 hover:shadow-sm transition-all duration-200">
-              <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center mb-5">
-                <Icon className="w-5 h-5 text-primary" />
-              </div>
-              <h3 className="font-black text-foreground text-lg mb-3">{title}</h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">{desc}</p>
+      {stats.length > 0 && (
+        <section className="py-16 grid grid-cols-2 md:grid-cols-4 gap-8">
+          {stats.map((s) => (
+            <div key={s.id ?? s.label} className="text-center">
+              <div className="text-5xl font-black text-foreground mb-2">{s.value}</div>
+              <div className="text-sm text-muted-foreground">{s.label}</div>
             </div>
           ))}
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* ── CTA ──────────────────────────────────────────────── */}
+      {showMission && (
+        <section className="py-16 border-t border-border grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="grid grid-cols-5 grid-rows-2 gap-4 h-[420px]">
+            {COLLAGE_SLOTS.map((slotClass, i) => {
+              const media = missionImages[i] ?? null
+              return (
+                <div key={i} className={slotClass}>
+                  {media?.url ? (
+                    <Image
+                      src={media.url}
+                      alt={media.alt || ''}
+                      fill
+                      sizes="(max-width: 1024px) 60vw, 30vw"
+                      className="object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-gradient-to-br from-muted to-muted/40 flex items-center justify-center">
+                      <span className="text-muted-foreground/40 text-3xl select-none">🧸</span>
+                    </div>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+
+          <div>
+            <p className="text-[11px] font-bold text-primary uppercase tracking-[0.22em] mb-3">Місія</p>
+            {missionHeading && <h2 className="text-4xl font-black text-foreground mb-6">{missionHeading}</h2>}
+            {missionText && <p className="text-muted-foreground leading-relaxed mb-8">{missionText}</p>}
+            {missionPoints.length > 0 && (
+              <ul className="flex flex-col gap-4">
+                {missionPoints.map((point) => (
+                  <li key={point.id ?? point.text} className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+                    <span className="text-foreground text-sm leading-relaxed">{point.text}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </section>
+      )}
+
+      {showValues && (
+        <section className="py-16 border-t border-border">
+          <div className="mb-12">
+            <p className="text-[11px] font-bold text-primary uppercase tracking-[0.22em] mb-3">Принципи</p>
+            {valuesHeading && <h2 className="text-3xl font-black text-foreground">{valuesHeading}</h2>}
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {values.map((item) => {
+              const Icon = ICONS[item.icon]
+              return (
+                <div
+                  key={item.id ?? item.title}
+                  className="p-6 rounded-2xl border border-border bg-card hover:border-primary/30 hover:shadow-sm transition-all duration-200"
+                >
+                  <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center mb-5">
+                    <Icon className="w-5 h-5 text-primary" />
+                  </div>
+                  <h3 className="font-black text-foreground text-lg mb-3">{item.title}</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">{item.description}</p>
+                </div>
+              )
+            })}
+          </div>
+        </section>
+      )}
+
       <section className="py-16 border-t border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div>
           <h3 className="text-2xl font-black text-foreground mb-1">Готові зробити замовлення?</h3>
@@ -200,7 +222,6 @@ export default async function AboutPage() {
           </Link>
         </div>
       </section>
-
     </div>
   )
 }

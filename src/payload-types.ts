@@ -634,7 +634,43 @@ export interface GallerySetting {
  */
 export interface AboutSetting {
   id: number;
+  heading?: string | null;
+  intro?: string | null;
   image?: (number | null) | Media;
+  badgeValue?: string | null;
+  badgeLabel?: string | null;
+  quote?: string | null;
+  quoteHighlight?: string | null;
+  stats?:
+    | {
+        value: string;
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  missionHeading?: string | null;
+  missionText?: string | null;
+  missionPoints?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  missionImages?:
+    | {
+        image: number | Media;
+        id?: string | null;
+      }[]
+    | null;
+  valuesHeading?: string | null;
+  values?:
+    | {
+        icon: 'shield' | 'star' | 'truck' | 'heart' | 'badge' | 'award';
+        title: string;
+        description: string;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -713,7 +749,43 @@ export interface GallerySettingsSelect<T extends boolean = true> {
  * via the `definition` "about-settings_select".
  */
 export interface AboutSettingsSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
   image?: T;
+  badgeValue?: T;
+  badgeLabel?: T;
+  quote?: T;
+  quoteHighlight?: T;
+  stats?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        id?: T;
+      };
+  missionHeading?: T;
+  missionText?: T;
+  missionPoints?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  missionImages?:
+    | T
+    | {
+        image?: T;
+        id?: T;
+      };
+  valuesHeading?: T;
+  values?:
+    | T
+    | {
+        icon?: T;
+        title?: T;
+        description?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
