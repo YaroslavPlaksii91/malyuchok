@@ -50,7 +50,7 @@ export default async function ContactPage() {
         },
         {
           label: 'Viber',
-          href: `viber://chat?number=%2B${phoneDigits}`,
+          href: `https://invite.viber.com/?g2=&number=${phoneDigits}`,
           icon: ViberIcon,
           className: 'bg-tint-violet-soft text-tint-violet hover:bg-tint-violet-soft/80',
         },

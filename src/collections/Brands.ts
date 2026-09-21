@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload'
 import { revalidateCollection } from '@/hooks/revalidate'
+import { slugField } from '@/fields/slug'
 
 export const Brands: CollectionConfig = {
   slug: 'brands',
@@ -14,7 +15,7 @@ export const Brands: CollectionConfig = {
   },
   fields: [
     { name: 'name', type: 'text', required: true, label: 'Назва' },
-    { name: 'slug', type: 'text', required: true, unique: true, index: true, label: 'Адреса (slug)' },
+    slugField('name'),
     {
       name: 'featured',
       type: 'checkbox',

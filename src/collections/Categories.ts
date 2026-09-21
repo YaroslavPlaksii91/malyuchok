@@ -1,11 +1,13 @@
 import type { CollectionConfig } from 'payload'
 import { revalidateCollection } from '@/hooks/revalidate'
+import { slugField } from '@/fields/slug'
 
 export const Categories: CollectionConfig = {
   slug: 'categories',
   hooks: revalidateCollection('categories'),
   labels: { singular: 'Категорія', plural: 'Категорії' },
-  admin: { useAsTitle: 'name', defaultColumns: ['name', 'slug', 'order'] },
+  orderable: true,
+  admin: { useAsTitle: 'name', defaultColumns: ['name', 'slug'] },
   access: {
     read: () => true,
     create: ({ req }) => !!req.user,
@@ -14,17 +16,8 @@ export const Categories: CollectionConfig = {
   },
   fields: [
     { name: 'name', type: 'text', required: true, label: 'Назва' },
-    {
-      name: 'slug',
-      type: 'text',
-      required: true,
-      unique: true,
-      index: true,
-      label: 'Адреса (slug)',
-      admin: { description: 'URL-адреса, наприклад: strollers' },
-    },
+    slugField('name'),
     { name: 'description', type: 'textarea', label: 'Опис' },
     { name: 'image', type: 'upload', relationTo: 'media' as const, label: 'Зображення' },
-    { name: 'order', type: 'number', defaultValue: 0, label: 'Порядок сортування' },
   ],
 }

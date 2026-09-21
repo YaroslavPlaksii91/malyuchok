@@ -33,7 +33,7 @@ export default async function CatalogPage({ searchParams }: Props) {
     cachedFind({ collection: 'categories', limit: 50, depth: 0 }),
   ])
 
-  const brandsForFilter = (allBrands as Brand[]).map((b) => ({ name: b.name, slug: b.slug }))
+  const brandsForFilter = (allBrands as Brand[]).flatMap((b) => (b.slug ? [{ name: b.name, slug: b.slug }] : []))
 
   const andClauses: Where[] = []
   if (category) {

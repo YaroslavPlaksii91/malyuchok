@@ -7,7 +7,7 @@ export default function NotFound() {
       <div className="text-6xl mb-6 select-none">🧸</div>
       <h1 className="text-3xl font-black text-foreground mb-3">Сторінку не знайдено</h1>
       <p className="text-muted-foreground mb-10 text-base leading-relaxed">
-        Схоже, такої сторінки немає або її було переміщено.
+        Схоже, такої сторінки немає або її було змінено.
       </p>
       <div className="flex flex-wrap justify-center gap-3">
         <Button asChild size="lg" className="rounded-xl font-bold">
