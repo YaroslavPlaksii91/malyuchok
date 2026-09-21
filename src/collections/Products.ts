@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { revalidateCollection } from '@/hooks/revalidate'
 
 export const PRODUCT_CATEGORIES = [
   { label: 'Коляски', value: 'strollers' },
@@ -12,6 +13,7 @@ export const PRODUCT_CATEGORIES = [
 
 export const Products: CollectionConfig = {
   slug: 'products',
+  hooks: revalidateCollection('products'),
   labels: { singular: 'Товар', plural: 'Товари' },
   admin: {
     useAsTitle: 'title',

@@ -1,7 +1,9 @@
 import type { GlobalConfig } from 'payload'
+import { revalidateGlobal } from '@/hooks/revalidate'
 
 export const WhyUsSection: GlobalConfig = {
   slug: 'why-us-section',
+  hooks: revalidateGlobal('why-us-section'),
   label: 'Головна — Чому ми',
   fields: [
     {

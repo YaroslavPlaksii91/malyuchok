@@ -1,10 +1,8 @@
-import { getPayload } from 'payload'
-import config from '@payload-config'
+import { cachedFind } from '@/lib/payload-cache'
 
 export async function BrandsStrip() {
-  const payload = await getPayload({ config })
 
-  const { docs: dbBrands } = await payload.find({
+  const { docs: dbBrands } = await cachedFind({
     collection: 'brands',
     where: { featured: { equals: true } },
     limit: 12,

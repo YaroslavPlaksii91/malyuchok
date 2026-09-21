@@ -1,5 +1,4 @@
-import { getPayload } from 'payload'
-import config from '@payload-config'
+import { cachedFind } from '@/lib/payload-cache'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { ProductCard } from '@/components/ProductCard'
@@ -28,8 +27,7 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
-  const payload = await getPayload({ config })
-  const { docs } = await payload.find({
+  const { docs } = await cachedFind({
     collection: 'categories',
     where: { slug: { equals: slug } },
     limit: 1,
@@ -44,9 +42,8 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   const { slug } = await params
   const { brand: brandSlug, minPrice, maxPrice, sort, inStock, condition } = await searchParams
 
-  const payload = await getPayload({ config })
 
-  const { docs: catDocs } = await payload.find({
+  const { docs: catDocs } = await cachedFind({
     collection: 'categories',
     where: { slug: { equals: slug } },
     limit: 1,
@@ -55,7 +52,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   const category = catDocs[0] as Category | undefined
   if (!category) notFound()
 
-  const { docs: allBrands } = await payload.find({
+  const { docs: allBrands } = await cachedFind({
     collection: 'brands',
     limit: 50,
     depth: 0,
@@ -77,7 +74,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
 
   const payloadSort = resolveSort(sort)
 
-  const { docs: products } = await payload.find({
+  const { docs: products } = await cachedFind({
     collection: 'products',
     where: { and: andClauses },
     limit: 48,

@@ -1,7 +1,9 @@
 import type { CollectionConfig } from 'payload'
+import { revalidateCollection } from '@/hooks/revalidate'
 
 export const Categories: CollectionConfig = {
   slug: 'categories',
+  hooks: revalidateCollection('categories'),
   labels: { singular: 'Категорія', plural: 'Категорії' },
   admin: { useAsTitle: 'name', defaultColumns: ['name', 'slug', 'order'] },
   access: {

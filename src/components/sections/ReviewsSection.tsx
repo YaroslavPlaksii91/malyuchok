@@ -1,5 +1,4 @@
-import { getPayload } from 'payload'
-import config from '@payload-config'
+import { cachedFind } from '@/lib/payload-cache'
 
 const PLACEHOLDER_REVIEWS = [
   {
@@ -33,8 +32,7 @@ function Stars({ rating }: { rating: number }) {
 }
 
 export async function ReviewsSection() {
-  const payload = await getPayload({ config })
-  const { docs: reviews } = await payload.find({
+  const { docs: reviews } = await cachedFind({
     collection: 'reviews',
     limit: 3,
     sort: '-createdAt',

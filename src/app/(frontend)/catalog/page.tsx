@@ -1,5 +1,4 @@
-import { getPayload } from 'payload'
-import config from '@payload-config'
+import { cachedFind } from '@/lib/payload-cache'
 import { ProductCard } from '@/components/ProductCard'
 import { FilterSidebar } from '@/components/CatalogFilters'
 import { SortBar } from '@/components/SortBar'
@@ -28,11 +27,10 @@ export const metadata = { title: 'Каталог' }
 export default async function CatalogPage({ searchParams }: Props) {
   const { category, condition, sort, brand: brandSlug, minPrice, maxPrice, inStock, q } =
     await searchParams
-  const payload = await getPayload({ config })
 
   const [{ docs: allBrands }, { docs: allCategories }] = await Promise.all([
-    payload.find({ collection: 'brands', limit: 50, depth: 0 }),
-    payload.find({ collection: 'categories', limit: 50, depth: 0 }),
+    cachedFind({ collection: 'brands', limit: 50, depth: 0 }),
+    cachedFind({ collection: 'categories', limit: 50, depth: 0 }),
   ])
 
   const brandsForFilter = (allBrands as Brand[]).map((b) => ({ name: b.name, slug: b.slug }))
@@ -52,7 +50,7 @@ export default async function CatalogPage({ searchParams }: Props) {
   if (condition === 'new' || condition === 'used') andClauses.push({ condition: { equals: condition } })
   if (q?.trim()) andClauses.push({ title: { like: q.trim() } })
 
-  const { docs: products } = await payload.find({
+  const { docs: products } = await cachedFind({
     collection: 'products',
     where: andClauses.length > 0 ? { and: andClauses } : undefined,
     limit: 48,

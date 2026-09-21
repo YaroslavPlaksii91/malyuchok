@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { frontendCsp, adminCsp } from '@/lib/csp'
 
 interface RateLimitEntry {
   count: number
@@ -50,7 +51,7 @@ function cleanup() {
   }
 }
 
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   cleanup()
 
   const path = req.nextUrl.pathname
@@ -60,9 +61,32 @@ export function middleware(req: NextRequest) {
     return NextResponse.json({ error: 'Забагато запитів. Спробуйте пізніше.' }, { status: 429 })
   }
 
-  return NextResponse.next()
+  if (path.startsWith('/admin') || path.startsWith('/api')) {
+    const res = NextResponse.next()
+    res.headers.set('Content-Security-Policy', adminCsp())
+    return res
+  }
+
+  const nonce = Buffer.from(crypto.randomUUID()).toString('base64')
+  const csp = frontendCsp(nonce)
+
+  const requestHeaders = new Headers(req.headers)
+  requestHeaders.set('x-nonce', nonce)
+  requestHeaders.set('Content-Security-Policy', csp)
+
+  const res = NextResponse.next({ request: { headers: requestHeaders } })
+  res.headers.set('Content-Security-Policy', csp)
+  return res
 }
 
 export const config = {
-  matcher: ['/api/contact', '/api/submit-order', '/api/nova-poshta'],
+  matcher: [
+    {
+      source: '/((?!_next/static|_next/image|favicon.ico|icon.png|logo.png|.*\\.(?:png|jpg|jpeg|webp|svg|ico|woff2?)$).*)',
+      missing: [
+        { type: 'header', key: 'next-router-prefetch' },
+        { type: 'header', key: 'purpose', value: 'prefetch' },
+      ],
+    },
+  ],
 }

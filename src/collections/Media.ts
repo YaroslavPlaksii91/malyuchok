@@ -1,7 +1,9 @@
 import type { CollectionConfig } from 'payload'
+import { revalidateCollection } from '@/hooks/revalidate'
 
 export const Media: CollectionConfig = {
   slug: 'media',
+  hooks: revalidateCollection('media'),
   labels: { singular: 'Медіафайл', plural: 'Медіафайли' },
   access: {
     read: () => true,

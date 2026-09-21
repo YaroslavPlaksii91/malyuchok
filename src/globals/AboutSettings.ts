@@ -1,7 +1,9 @@
 import type { GlobalConfig } from 'payload'
+import { revalidateGlobal } from '@/hooks/revalidate'
 
 export const AboutSettings: GlobalConfig = {
   slug: 'about-settings',
+  hooks: revalidateGlobal('about-settings'),
   label: 'Про нас',
   fields: [
     {

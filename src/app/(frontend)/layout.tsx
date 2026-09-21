@@ -18,8 +18,6 @@ const manrope = Manrope({
   display: 'swap',
 })
 
-export const revalidate = 60
-
 export const metadata = {
   title: {
     default: 'Малючок — дитячий магазин',

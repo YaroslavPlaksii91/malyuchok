@@ -1,5 +1,4 @@
-import { getPayload } from 'payload'
-import config from '@payload-config'
+import { cachedFind } from '@/lib/payload-cache'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { AddToCartButton } from '@/components/AddToCartButton'
@@ -13,8 +12,7 @@ interface Props {
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params
-  const payload = await getPayload({ config })
-  const { docs } = await payload.find({ collection: 'products', where: { slug: { equals: slug } }, limit: 1, depth: 0 })
+  const { docs } = await cachedFind({ collection: 'products', where: { slug: { equals: slug } }, limit: 1, depth: 0 })
   const p = docs[0]
   if (!p) return {}
   return { title: p.title }
@@ -22,9 +20,8 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function ProductPage({ params }: Props) {
   const { slug } = await params
-  const payload = await getPayload({ config })
 
-  const { docs } = await payload.find({
+  const { docs } = await cachedFind({
     collection: 'products',
     where: { slug: { equals: slug } },
     depth: 2,

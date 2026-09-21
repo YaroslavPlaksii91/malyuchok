@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import type { LucideIcon } from 'lucide-react'
-import { getPayload } from 'payload'
-import config from '@payload-config'
+import { cachedFindGlobal } from '@/lib/payload-cache'
 import { ContactForm } from './ContactForm'
 import { Phone, MapPin, Clock } from 'lucide-react'
 import { TelegramIcon, ViberIcon } from '@/components/icons/MessengerIcons'
@@ -19,8 +18,7 @@ type Contact = {
 
 async function fetchSettings() {
   try {
-    const payload = await getPayload({ config })
-    return await payload.findGlobal({ slug: 'site-settings' })
+    return await cachedFindGlobal({ slug: 'site-settings' })
   } catch {
     return null
   }

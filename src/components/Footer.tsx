@@ -1,6 +1,5 @@
 import Link from 'next/link'
-import { getPayload } from 'payload'
-import config from '@payload-config'
+import { cachedFindGlobal } from '@/lib/payload-cache'
 function InstagramIcon({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
@@ -27,8 +26,7 @@ function TikTokIcon({ className }: { className?: string }) {
 
 async function fetchSettings() {
   try {
-    const payload = await getPayload({ config })
-    return await payload.findGlobal({ slug: 'site-settings' })
+    return await cachedFindGlobal({ slug: 'site-settings' })
   } catch {
     return null
   }

@@ -1,7 +1,6 @@
 import { ShieldCheck, BadgeCheck, Truck, Award, Heart, Star, Gift, Phone } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { getPayload } from 'payload'
-import config from '@payload-config'
+import { cachedFindGlobal } from '@/lib/payload-cache'
 import type { WhyUsSection as WhyUsSectionData } from '@/payload-types'
 
 type Item = NonNullable<WhyUsSectionData['items']>[number]
@@ -25,8 +24,7 @@ const COLORS: Record<Item['color'], { icon: string; bg: string }> = {
 }
 
 async function fetchWhyUs(): Promise<WhyUsSectionData> {
-  const payload = await getPayload({ config })
-  return await payload.findGlobal({ slug: 'why-us-section', depth: 0 })
+  return await cachedFindGlobal({ slug: 'why-us-section', depth: 0 })
 }
 
 export async function WhyUsSection() {

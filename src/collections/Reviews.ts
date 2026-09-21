@@ -1,7 +1,9 @@
 import type { CollectionConfig } from 'payload'
+import { revalidateCollection } from '@/hooks/revalidate'
 
 export const Reviews: CollectionConfig = {
   slug: 'reviews',
+  hooks: revalidateCollection('reviews'),
   labels: { singular: 'Відгук', plural: 'Відгуки' },
   admin: {
     useAsTitle: 'authorName',

@@ -3,8 +3,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import type { LucideIcon } from 'lucide-react'
 import { ChevronRight, CheckCircle2, Shield, Star, Truck, HeartHandshake, BadgeCheck, Award } from 'lucide-react'
-import { getPayload } from 'payload'
-import config from '@payload-config'
+import { cachedFindGlobal } from '@/lib/payload-cache'
 import type { AboutSetting, Media } from '@/payload-types'
 
 export const metadata: Metadata = { title: 'Про нас' }
@@ -32,8 +31,7 @@ function toMedia(value: number | Media | null | undefined): Media | null {
 
 async function fetchAbout(): Promise<AboutSetting | null> {
   try {
-    const payload = await getPayload({ config })
-    return await payload.findGlobal({ slug: 'about-settings', depth: 1 })
+    return await cachedFindGlobal({ slug: 'about-settings', depth: 1 })
   } catch {
     return null
   }

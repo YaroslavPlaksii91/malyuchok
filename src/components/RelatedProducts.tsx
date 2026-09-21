@@ -1,5 +1,4 @@
-import { getPayload } from 'payload'
-import config from '@payload-config'
+import { cachedFind } from '@/lib/payload-cache'
 import { ProductCard } from '@/components/ProductCard'
 import { toProductCardProps } from '@/lib/productCard'
 
@@ -11,10 +10,9 @@ interface Props {
 const LIMIT = 4
 
 export async function RelatedProducts({ categoryId, excludeProductId }: Props) {
-  const payload = await getPayload({ config })
 
   // Primary: products from the same category (excluding the current one)
-  const { docs: sameCategory } = await payload.find({
+  const { docs: sameCategory } = await cachedFind({
     collection: 'products',
     where: {
       and: [
@@ -33,7 +31,7 @@ export async function RelatedProducts({ categoryId, excludeProductId }: Props) {
   // products so the block stays useful (same category still comes first).
   if (products.length < LIMIT) {
     const excludeIds = [excludeProductId, ...products.map((p) => p.id)]
-    const { docs: extra } = await payload.find({
+    const { docs: extra } = await cachedFind({
       collection: 'products',
       where: { id: { not_in: excludeIds } },
       limit: LIMIT - products.length,

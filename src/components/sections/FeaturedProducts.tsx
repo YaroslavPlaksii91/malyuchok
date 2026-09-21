@@ -1,13 +1,11 @@
-import { getPayload } from 'payload'
-import config from '@payload-config'
+import { cachedFind } from '@/lib/payload-cache'
 import { ProductCard } from '@/components/ProductCard'
 import { toProductCardProps } from '@/lib/productCard'
 import Link from 'next/link'
 
 export async function FeaturedProducts() {
-  const payload = await getPayload({ config })
 
-  const { docs: products } = await payload.find({
+  const { docs: products } = await cachedFind({
     collection: 'products',
     where: { isPopular: { equals: true } },
     limit: 8,

@@ -1,13 +1,11 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, MessageCircle } from 'lucide-react'
-import { getPayload } from 'payload'
-import config from '@payload-config'
+import { cachedFindGlobal } from '@/lib/payload-cache'
 import type { HeroSection as HeroSectionData } from '@/payload-types'
 
 async function fetchHero(): Promise<HeroSectionData> {
-  const payload = await getPayload({ config })
-  return await payload.findGlobal({ slug: 'hero-section', depth: 1 })
+  return await cachedFindGlobal({ slug: 'hero-section', depth: 1 })
 }
 
 export async function HeroSection() {

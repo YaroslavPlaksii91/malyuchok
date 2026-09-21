@@ -1,8 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowRight } from 'lucide-react'
-import { getPayload } from 'payload'
-import config from '@payload-config'
+import { cachedFind } from '@/lib/payload-cache'
 import type { Media } from '@/payload-types'
 
 const BG_COLORS = [
@@ -16,8 +15,7 @@ const BG_COLORS = [
 ]
 
 export async function CategoriesSection() {
-  const payload = await getPayload({ config })
-  const { docs: dbCategories } = await payload.find({
+  const { docs: dbCategories } = await cachedFind({
     collection: 'categories',
     sort: 'order',
     limit: 100,

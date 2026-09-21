@@ -1,5 +1,4 @@
-import { getPayload } from 'payload'
-import config from '@payload-config'
+import { cachedFind } from '@/lib/payload-cache'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { ProductGallery } from '@/components/ProductGallery'
@@ -17,8 +16,7 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params
-  const payload = await getPayload({ config })
-  const { docs } = await payload.find({
+  const { docs } = await cachedFind({
     collection: 'products',
     where: { id: { equals: Number(id) } },
     depth: 0,
@@ -31,9 +29,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProductPage({ params }: Props) {
   const { id } = await params
-  const payload = await getPayload({ config })
 
-  const { docs } = await payload.find({
+  const { docs } = await cachedFind({
     collection: 'products',
     where: { id: { equals: Number(id) } },
     depth: 2,

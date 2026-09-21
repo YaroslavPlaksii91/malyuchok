@@ -1,5 +1,4 @@
-import { getPayload } from 'payload'
-import config from '@payload-config'
+import { cachedFindGlobal } from '@/lib/payload-cache'
 import type { Media } from '@/payload-types'
 import { GallerySlider } from '@/components/GallerySlider'
 
@@ -7,8 +6,7 @@ export async function GallerySection() {
   let images: { id: string; url: string; alt: string }[] = []
 
   try {
-    const payload = await getPayload({ config })
-    const data = await payload.findGlobal({ slug: 'gallery-settings', depth: 1 })
+    const data = await cachedFindGlobal({ slug: 'gallery-settings', depth: 1 })
 
     images = (data.images ?? [])
       .map((item) => {
