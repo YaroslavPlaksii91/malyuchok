@@ -18,6 +18,8 @@ const manrope = Manrope({
   display: 'swap',
 })
 
+export const dynamic = 'force-dynamic'
+
 export const metadata = {
   title: {
     default: 'Малючок — дитячий магазин',

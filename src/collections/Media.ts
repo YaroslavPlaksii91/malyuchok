@@ -16,5 +16,7 @@ export const Media: CollectionConfig = {
       label: 'Альтернативний текст',
     },
   ],
-  upload: true,
+  upload: {
+    mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif'],
+  },
 }

@@ -31,12 +31,20 @@ export function adminCsp(): string {
     'style-src': ["'self'", "'unsafe-inline'"],
     'img-src': ["'self'", 'data:', 'blob:', 'https://*.public.blob.vercel-storage.com'],
     'font-src': ["'self'", 'data:'],
-    'connect-src': ["'self'", 'blob:', 'https://*.vercel-storage.com', ...(isDev ? ['ws:', 'wss:'] : [])],
+    'connect-src': ["'self'", 'blob:', 'https://vercel.com', 'https://*.vercel-storage.com', ...(isDev ? ['ws:', 'wss:'] : [])],
     'worker-src': ["'self'", 'blob:'],
     'frame-src': ["'self'"],
     'form-action': ["'self'"],
     'base-uri': ["'self'"],
     'object-src': ["'none'"],
     'frame-ancestors': ["'self'"],
+  })
+}
+
+export function apiCsp(): string {
+  return build({
+    'default-src': ["'none'"],
+    'frame-ancestors': ["'none'"],
+    sandbox: [],
   })
 }
