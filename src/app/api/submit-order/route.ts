@@ -2,6 +2,7 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 import { NextResponse } from 'next/server'
 import { normalizeUaPhone, PHONE_ERROR } from '@/lib/phone'
+import { notifyTelegram, escapeHtml } from '@/lib/telegram'
 
 const MAX_QUANTITY = 20
 
@@ -84,6 +85,30 @@ export async function POST(request: Request) {
         status: 'new',
       },
     })
+
+    try {
+      const lines = [
+        '\u{1F6D2} <b>Нове замовлення</b>',
+        '',
+        `\u{1F464} ${escapeHtml(customerName.trim())}`,
+        `\u{1F4DE} ${normalizedPhone}`,
+        '',
+      ]
+      let total = 0
+      for (const item of items) {
+        const product = available.get(item.product)
+        if (!product) continue
+        const sum = (product.price ?? 0) * item.quantity
+        total += sum
+        lines.push(`\u2022 ${escapeHtml(product.title)} \u00D7 ${item.quantity} \u2014 ${sum.toLocaleString('uk-UA')} \u20B4`)
+      }
+      lines.push('', `\u{1F4B0} <b>${total.toLocaleString('uk-UA')} \u20B4</b>`)
+      if (typeof comment === 'string' && comment.trim()) lines.push('', escapeHtml(comment.trim().slice(0, 1000)))
+      lines.push('', `${new URL(request.url).origin}/admin/collections/orders/${order.id}`)
+      await notifyTelegram(lines.join('\n'))
+    } catch (err) {
+      console.error('[order telegram]', err)
+    }
 
     return NextResponse.json({ success: true, id: order.id })
   } catch (err) {

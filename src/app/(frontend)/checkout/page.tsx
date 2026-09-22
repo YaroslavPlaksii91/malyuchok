@@ -80,6 +80,7 @@ export default function CheckoutPage() {
   const [form, setForm] = useState<FormData>(defaultForm)
   const [errors, setErrors] = useState<Partial<Record<keyof FormData, string>>>({})
   const [submitting, setSubmitting] = useState(false)
+  const [submitted, setSubmitted] = useState(false)
   const [serverError, setServerError] = useState('')
   const [npCity, setNpCity] = useState('')
   const [npWarehouse, setNpWarehouse] = useState('')
@@ -153,6 +154,7 @@ export default function CheckoutPage() {
       })
 
       if (res.ok) {
+        setSubmitted(true)
         clearCart()
         localStorage.removeItem(STORAGE_KEY)
         router.push('/checkout/success')
@@ -166,7 +168,7 @@ export default function CheckoutPage() {
     }
   }
 
-  if (!items.length) {
+  if (!items.length && !submitted) {
     return (
       <div className="max-w-7xl mx-auto px-6 py-32 text-center">
         <div className="text-6xl mb-6 select-none">🛒</div>
