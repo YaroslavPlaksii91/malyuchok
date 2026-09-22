@@ -16,35 +16,32 @@ import { NovaPoshtaSelect } from '@/components/NovaPoshtaSelect'
 import { normalizeUaPhone, PHONE_ERROR } from '@/lib/phone'
 import { PhoneInput } from '@/components/PhoneInput'
 
-type DeliveryMethod = 'nova-poshta' | 'courier' | 'pickup'
-type PaymentMethod = 'cash' | 'card' | 'online'
+type DeliveryMethod = 'nova-poshta' | 'pickup'
+type PaymentMethod = 'cash' | 'card'
 
 const DELIVERY_COSTS: Record<DeliveryMethod, number> = {
   'nova-poshta': 150,
-  courier: 200,
   pickup: 0,
 }
 
 const DELIVERY_OPTIONS: { value: DeliveryMethod; label: string; desc: string }[] = [
   { value: 'nova-poshta', label: 'Нова Пошта', desc: 'Доставка 1–3 робочих дні, ~150 ₴' },
-  { value: 'courier', label: "Кур'єр", desc: 'По місту, день в день, ~200 ₴' },
   { value: 'pickup', label: 'Самовивіз', desc: 'Безкоштовно, Збараж' },
 ]
 
 const PAYMENT_OPTIONS: { value: PaymentMethod; label: string; desc: string }[] = [
   { value: 'cash', label: 'Готівка при отриманні', desc: '' },
   { value: 'card', label: 'Картка при отриманні', desc: '' },
-  { value: 'online', label: 'Онлайн оплата', desc: 'Visa, Mastercard' },
 ]
 
 const STORAGE_KEY = 'malyuchok-checkout'
+
+type FormErrors = Partial<Record<keyof FormData | 'city', string>>
 
 interface FormData {
   name: string
   phone: string
   email: string
-  city: string
-  address: string
   delivery: DeliveryMethod
   payment: PaymentMethod
   notes: string
@@ -54,8 +51,6 @@ const defaultForm: FormData = {
   name: '',
   phone: '',
   email: '',
-  city: '',
-  address: '',
   delivery: 'nova-poshta',
   payment: 'cash',
   notes: '',
@@ -78,7 +73,7 @@ export default function CheckoutPage() {
   const { clearCart } = useCart()
 
   const [form, setForm] = useState<FormData>(defaultForm)
-  const [errors, setErrors] = useState<Partial<Record<keyof FormData, string>>>({})
+  const [errors, setErrors] = useState<FormErrors>({})
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [serverError, setServerError] = useState('')
@@ -94,6 +89,8 @@ export default function CheckoutPage() {
       const saved = localStorage.getItem(STORAGE_KEY)
       if (saved) {
         const data = JSON.parse(saved) as Partial<FormData>
+        if (data.delivery && !(data.delivery in DELIVERY_COSTS)) delete data.delivery
+        if (data.payment && !PAYMENT_OPTIONS.some((o) => o.value === data.payment)) delete data.payment
         setForm((prev) => ({ ...prev, ...data }))
       }
     } catch {}
@@ -112,12 +109,11 @@ export default function CheckoutPage() {
   }
 
   const validate = (): boolean => {
-    const errs: Partial<Record<keyof FormData, string>> = {}
+    const errs: FormErrors = {}
     if (!form.name.trim()) errs.name = "Вкажіть ваше ім'я"
     if (!form.phone.trim()) errs.phone = 'Вкажіть номер телефону'
     else if (!normalizeUaPhone(form.phone)) errs.phone = PHONE_ERROR
     if (form.delivery === 'nova-poshta' && (!npCity || !npWarehouse)) errs.city = 'Оберіть місто та відділення'
-    if (form.delivery === 'courier' && !form.city.trim()) errs.city = 'Вкажіть місто'
     setErrors(errs)
     return Object.keys(errs).length === 0
   }
@@ -133,8 +129,6 @@ export default function CheckoutPage() {
         `Доставка: ${DELIVERY_OPTIONS.find((o) => o.value === form.delivery)?.label}`,
         npCity && `Місто: ${npCity}`,
         npWarehouse && `Відділення НП: ${npWarehouse}`,
-        !npCity && form.city && `Місто: ${form.city}`,
-        form.address && `Адреса: ${form.address}`,
         `Оплата: ${PAYMENT_OPTIONS.find((o) => o.value === form.payment)?.label}`,
         form.email && `Email: ${form.email}`,
         form.notes && `Примітка: ${form.notes}`,
@@ -266,34 +260,6 @@ export default function CheckoutPage() {
                       if (errors.city) setErrors((e) => ({ ...e, city: undefined }))
                     }}
                   />
-                </div>
-              )}
-
-              {/* Courier — manual city + address */}
-              {form.delivery === 'courier' && (
-                <div className="flex flex-col gap-4 mb-5">
-                  <div>
-                    <Label className={labelClass} htmlFor="city">Місто *</Label>
-                    <Input
-                      id="city"
-                      type="text"
-                      value={form.city}
-                      onChange={(e) => set('city', e.target.value)}
-                      placeholder="Київ"
-                      aria-invalid={errors.city ? true : undefined}
-                    />
-                    {errors.city && <p className="text-xs text-destructive mt-1">{errors.city}</p>}
-                  </div>
-                  <div>
-                    <Label className={labelClass} htmlFor="address">Адреса</Label>
-                    <Input
-                      id="address"
-                      type="text"
-                      value={form.address}
-                      onChange={(e) => set('address', e.target.value)}
-                      placeholder="вул. Хрещатик, 1"
-                    />
-                  </div>
                 </div>
               )}
 

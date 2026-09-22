@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ChevronRight, Truck, RotateCcw, HelpCircle, CreditCard, Clock, MapPin, Package, AlertCircle, CheckCircle2 } from 'lucide-react'
+import { ChevronRight, Truck, RotateCcw, HelpCircle, CreditCard, MapPin, Package, AlertCircle, CheckCircle2 } from 'lucide-react'
 
 export const metadata: Metadata = { title: 'Доставка та оплата' }
 
@@ -72,7 +72,7 @@ export default function InfoPage() {
           <h2 className="text-2xl font-black text-foreground">Доставка та оплата</h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
           {[
             {
               icon: Package,
@@ -85,12 +85,6 @@ export default function InfoPage() {
               title: "Самовивіз",
               desc: 'Забрати товар можна у нашому магазині у Збаражі, вул. Січових Стрільців 1а.',
               note: 'Безкоштовно',
-            },
-            {
-              icon: Clock,
-              title: 'Кур\'єр',
-              desc: 'Доставка кур\'єром по Збаражу та околицях. Уточнюйте наявність.',
-              note: 'Обговорюється індивідуально',
             },
           ].map(({ icon: Icon, title, desc, note }) => (
             <div key={title} className="p-6 rounded-2xl border border-border bg-card">
@@ -109,12 +103,11 @@ export default function InfoPage() {
             <CreditCard className="w-5 h-5 text-primary-graphic" />
             <h3 className="font-black text-foreground">Способи оплати</h3>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
             {[
               'Готівка при отриманні',
-              'Карткою на сайті (Visa / Mastercard)',
+              'Картка при отриманні',
               'Накладений платіж через Нову Пошту',
-              'Переказ на карту (ПриватБанк / Monobank)',
             ].map((item) => (
               <div key={item} className="flex items-center gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-primary-graphic shrink-0" />
