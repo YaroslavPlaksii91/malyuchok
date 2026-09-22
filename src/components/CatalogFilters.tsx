@@ -1,7 +1,7 @@
 'use client'
 
 import { useRouter, usePathname, useSearchParams } from 'next/navigation'
-import { useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import {
   Accordion,
   AccordionContent,
@@ -52,40 +52,55 @@ function PriceFilter({ currentMin, currentMax }: { currentMin?: number; currentM
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
-  const [min, setMin] = useState<string | number>(currentMin ?? '')
-  const [max, setMax] = useState<string | number>(currentMax ?? '')
+  const [min, setMin] = useState(currentMin ? String(currentMin) : '')
+  const [max, setMax] = useState(currentMax ? String(currentMax) : '')
 
-  function apply() {
-    const params = new URLSearchParams(searchParams.toString())
-    if (min) params.set('minPrice', String(min))
-    else params.delete('minPrice')
-    if (max) params.set('maxPrice', String(max))
-    else params.delete('maxPrice')
-    router.push(`${pathname}?${params.toString()}`)
-  }
+  const apply = useCallback(
+    (nextMin: string, nextMax: string) => {
+      const params = new URLSearchParams(searchParams.toString())
+      if (nextMin) params.set('minPrice', nextMin)
+      else params.delete('minPrice')
+      if (nextMax) params.set('maxPrice', nextMax)
+      else params.delete('maxPrice')
+      const qs = params.toString()
+      const next = `${pathname}${qs ? `?${qs}` : ''}`
+      if (next !== `${pathname}${searchParams.toString() ? `?${searchParams}` : ''}`) router.push(next)
+    },
+    [pathname, router, searchParams],
+  )
+
+  useEffect(() => {
+    const current = { min: currentMin ? String(currentMin) : '', max: currentMax ? String(currentMax) : '' }
+    if (min === current.min && max === current.max) return
+    const timer = setTimeout(() => apply(min, max), 500)
+    return () => clearTimeout(timer)
+  }, [min, max, currentMin, currentMax, apply])
 
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex items-center gap-2">
-        <Input
-          type="number"
-          placeholder="від"
-          value={min}
-          onChange={(e) => setMin(e.target.value)}
-          className="h-8 rounded-lg px-3 text-sm"
-        />
-        <span className="text-muted-foreground text-sm">—</span>
-        <Input
-          type="number"
-          placeholder="до"
-          value={max}
-          onChange={(e) => setMax(e.target.value)}
-          className="h-8 rounded-lg px-3 text-sm"
-        />
-      </div>
-      <Button size="sm" variant="outline" className="w-full rounded-lg text-xs" onClick={apply}>
-        Застосувати
-      </Button>
+    <div className="flex items-center gap-2">
+      <Input
+        type="number"
+        inputMode="numeric"
+        min={0}
+        placeholder="від"
+        aria-label="Ціна від"
+        value={min}
+        onChange={(e) => setMin(e.target.value)}
+        onKeyDown={(e) => e.key === 'Enter' && apply(min, max)}
+        className="h-8 rounded-lg px-3 text-sm"
+      />
+      <span className="text-muted-foreground text-sm">—</span>
+      <Input
+        type="number"
+        inputMode="numeric"
+        min={0}
+        placeholder="до"
+        aria-label="Ціна до"
+        value={max}
+        onChange={(e) => setMax(e.target.value)}
+        onKeyDown={(e) => e.key === 'Enter' && apply(min, max)}
+        className="h-8 rounded-lg px-3 text-sm"
+      />
     </div>
   )
 }
@@ -103,22 +118,26 @@ function FilterPanel({
   hasFilters,
   navigate,
   onReset,
+  showHeading = true,
 }: FilterSidebarProps & {
   hasFilters: boolean
   navigate: ReturnType<typeof useNav>
   onReset: () => void
+  showHeading?: boolean
 }) {
   return (
     <div>
-      <div className="flex items-center justify-between mb-5">
-        <p className="text-sm font-bold text-foreground">Фільтри</p>
-        {hasFilters && (
-          <Button variant="ghost" size="xs" onClick={onReset} className="text-muted-foreground hover:text-foreground">
-            <X />
-            Скинути
-          </Button>
-        )}
-      </div>
+      {showHeading && (
+        <div className="flex items-center justify-between mb-5">
+          <p className="text-sm font-bold text-foreground">Фільтри</p>
+          {hasFilters && (
+            <Button variant="ghost" size="xs" onClick={onReset} className="text-muted-foreground hover:text-foreground">
+              <X />
+              Скинути
+            </Button>
+          )}
+        </div>
+      )}
 
       <Accordion
         type="multiple"
@@ -294,11 +313,21 @@ export function FilterSidebar(props: FilterSidebarProps) {
               )}
             </Button>
           </SheetTrigger>
-          <SheetContent side="left" className="w-72 overflow-y-auto">
-            <SheetHeader className="mb-6">
+          <SheetContent side="left" className="data-[side=left]:w-full flex flex-col gap-0 p-0">
+            <SheetHeader className="px-5 py-4 border-b border-border">
               <SheetTitle>Фільтри</SheetTitle>
             </SheetHeader>
-            <FilterPanel {...panelProps} />
+            <div className="flex-1 overflow-y-auto px-5 py-2">
+              <FilterPanel {...panelProps} showHeading={false} />
+            </div>
+            {hasFilters && (
+              <div className="border-t border-border px-5 py-3">
+                <Button variant="outline" onClick={panelProps.onReset} className="w-full rounded-xl gap-2">
+                  <X className="size-4" />
+                  Скинути фільтри
+                </Button>
+              </div>
+            )}
           </SheetContent>
         </Sheet>
       </div>

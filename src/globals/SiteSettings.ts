@@ -4,7 +4,7 @@ import { revalidateGlobal } from '@/hooks/revalidate'
 export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
   hooks: revalidateGlobal('site-settings'),
-  label: 'Налаштування сайту',
+  label: 'Контактні дані',
   fields: [
     {
       name: 'phone',

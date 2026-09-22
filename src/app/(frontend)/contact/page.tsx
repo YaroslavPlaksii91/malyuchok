@@ -3,7 +3,7 @@ import type { LucideIcon } from 'lucide-react'
 import { cachedFindGlobal } from '@/lib/payload-cache'
 import { ContactForm } from './ContactForm'
 import { Phone, MapPin, Clock } from 'lucide-react'
-import { TelegramIcon, ViberIcon } from '@/components/icons/MessengerIcons'
+import { TelegramIcon } from '@/components/icons/MessengerIcons'
 
 export const metadata: Metadata = { title: 'Контакти' }
 
@@ -37,7 +37,7 @@ export default async function ContactPage() {
   if (phone && phoneDigits) {
     contacts.push({
       icon: Phone,
-      label: 'Телефон',
+      label: 'Телефон (Viber)',
       value: phone,
       href: `tel:+${phoneDigits}`,
       color: 'bg-tint-green-soft text-tint-green',
@@ -47,12 +47,6 @@ export default async function ContactPage() {
           href: `https://t.me/+${phoneDigits}`,
           icon: TelegramIcon,
           className: 'bg-tint-blue-soft text-tint-blue hover:bg-tint-blue-soft/80',
-        },
-        {
-          label: 'Viber',
-          href: `https://invite.viber.com/?g2=&number=${phoneDigits}`,
-          icon: ViberIcon,
-          className: 'bg-tint-violet-soft text-tint-violet hover:bg-tint-violet-soft/80',
         },
       ],
     })
@@ -123,6 +117,7 @@ export default async function ContactPage() {
                           href={actionHref}
                           target="_blank"
                           rel="noopener noreferrer"
+                          aria-label={actionLabel}
                           className={`inline-flex items-center gap-1.5 h-10 rounded-xl px-3 text-xs font-bold transition-colors ${className}`}
                         >
                           <ActionIcon className="w-4.5 h-4.5" />
