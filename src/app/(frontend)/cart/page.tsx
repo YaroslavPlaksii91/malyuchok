@@ -1,6 +1,7 @@
 'use client'
 
 import { useCart } from '@/store/cartStore'
+import { useCartSync } from '@/hooks/useCartSync'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
@@ -11,7 +12,11 @@ const DELIVERY_COST = 150
 export default function CartPage() {
   const items = useCart((s) => s.items)
   const { removeItem, updateQuantity } = useCart()
-  const totalPrice = useCart((s) => s.items.reduce((sum, i) => sum + i.price * i.quantity, 0))
+  const totalPrice = useCart((s) =>
+    s.items.filter((i) => !i.unavailable).reduce((sum, i) => sum + i.price * i.quantity, 0),
+  )
+  const hasUnavailable = useCart((s) => s.items.some((i) => i.unavailable))
+  useCartSync()
 
   const total = totalPrice + DELIVERY_COST
 
@@ -75,9 +80,13 @@ export default function CartPage() {
                   <p className="font-semibold text-foreground text-sm line-clamp-2 leading-snug">
                     {item.title}
                   </p>
-                  <p className="text-primary-text font-black mt-1.5 text-base">
-                    {(item.price * item.quantity).toLocaleString('uk-UA')} ₴
-                  </p>
+                  {item.unavailable ? (
+                    <p className="text-destructive font-bold mt-1.5 text-sm">Немає в наявності</p>
+                  ) : (
+                    <p className="text-primary-text font-black mt-1.5 text-base">
+                      {(item.price * item.quantity).toLocaleString('uk-UA')} ₴
+                    </p>
+                  )}
                 </div>
 
                 {/* Quantity stepper */}
@@ -143,8 +152,8 @@ export default function CartPage() {
                         <span className="text-muted-foreground"> × {item.quantity}</span>
                       )}
                     </span>
-                    <span className="font-semibold text-foreground shrink-0">
-                      {(item.price * item.quantity).toLocaleString('uk-UA')} ₴
+                    <span className={`font-semibold shrink-0 ${item.unavailable ? 'text-destructive' : 'text-foreground'}`}>
+                      {item.unavailable ? 'Немає' : `${(item.price * item.quantity).toLocaleString('uk-UA')} ₴`}
                     </span>
                   </div>
                 ))}
@@ -174,11 +183,21 @@ export default function CartPage() {
                 * Вартість доставки орієнтовна. Уточнюється при оформленні.
               </p>
 
-              <Button asChild className="w-full rounded-xl font-bold" size="lg">
-                <Link href="/checkout">
-                  Оформити замовлення
-                  <ArrowRight className="w-4 h-4 ml-2" />
-                </Link>
+              {hasUnavailable && (
+                <p className="text-xs text-destructive mb-3">
+                  Видаліть товари, яких немає в наявності, щоб оформити замовлення.
+                </p>
+              )}
+
+              <Button asChild={!hasUnavailable} disabled={hasUnavailable} className="w-full rounded-xl font-bold" size="lg">
+                {hasUnavailable ? (
+                  <span>Оформити замовлення</span>
+                ) : (
+                  <Link href="/checkout">
+                    Оформити замовлення
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Link>
+                )}
               </Button>
             </div>
           </div>
@@ -196,11 +215,15 @@ export default function CartPage() {
               {total.toLocaleString('uk-UA')} ₴
             </span>
           </div>
-          <Button asChild className="w-full rounded-xl font-bold" size="lg">
-            <Link href="/checkout">
-              Оформити замовлення
-              <ArrowRight className="w-4 h-4 ml-2" />
-            </Link>
+          <Button asChild={!hasUnavailable} disabled={hasUnavailable} className="w-full rounded-xl font-bold" size="lg">
+            {hasUnavailable ? (
+              <span>Оформити замовлення</span>
+            ) : (
+              <Link href="/checkout">
+                Оформити замовлення
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Link>
+            )}
           </Button>
         </div>
       </div>

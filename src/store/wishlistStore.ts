@@ -15,7 +15,6 @@ interface WishlistStore {
   removeItem: (id: string) => void
   toggle: (item: WishlistItem) => void
   isWishlisted: (id: string) => boolean
-  totalItems: number
 }
 
 export const useWishlist = create<WishlistStore>()(
@@ -39,11 +38,7 @@ export const useWishlist = create<WishlistStore>()(
         })),
 
       isWishlisted: (id) => get().items.some((i) => i.id === id),
-
-      get totalItems() {
-        return get().items.length
-      },
     }),
-    { name: 'malyuchok-wishlist' },
+    { name: 'malyuchok-wishlist', partialize: (state) => ({ items: state.items }) },
   ),
 )

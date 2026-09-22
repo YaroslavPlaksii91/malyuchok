@@ -5,6 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { useCart } from '@/store/cartStore'
+import { useCartSync } from '@/hooks/useCartSync'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
@@ -69,7 +70,11 @@ const radioClass =
 export default function CheckoutPage() {
   const router = useRouter()
   const items = useCart((s) => s.items)
-  const totalPrice = useCart((s) => s.items.reduce((sum, i) => sum + i.price * i.quantity, 0))
+  const hasUnavailable = items.some((i) => i.unavailable)
+  const totalPrice = useCart((s) =>
+    s.items.filter((i) => !i.unavailable).reduce((sum, i) => sum + i.price * i.quantity, 0),
+  )
+  useCartSync()
   const { clearCart } = useCart()
 
   const [form, setForm] = useState<FormData>(defaultForm)
@@ -118,7 +123,7 @@ export default function CheckoutPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!items.length || !validate()) return
+    if (!items.length || hasUnavailable || !validate()) return
     setServerError('')
     setSubmitting(true)
 
@@ -396,9 +401,13 @@ export default function CheckoutPage() {
                       <p className="text-xs font-semibold text-foreground truncate">{item.title}</p>
                       <p className="text-xs text-muted-foreground">× {item.quantity}</p>
                     </div>
-                    <p className="text-sm font-bold text-foreground shrink-0">
-                      {(item.price * item.quantity).toLocaleString('uk-UA')} ₴
-                    </p>
+                    {item.unavailable ? (
+                      <p className="text-xs font-bold text-destructive shrink-0">Немає в наявності</p>
+                    ) : (
+                      <p className="text-sm font-bold text-foreground shrink-0">
+                        {(item.price * item.quantity).toLocaleString('uk-UA')} ₴
+                      </p>
+                    )}
                   </div>
                 ))}
               </div>
@@ -434,9 +443,15 @@ export default function CheckoutPage() {
                 </p>
               )}
 
+              {hasUnavailable && (
+                <p className="text-xs text-destructive mb-3">
+                  Деяких товарів немає в наявності — видаліть їх у кошику, щоб продовжити.
+                </p>
+              )}
+
               <Button
                 type="submit"
-                disabled={submitting}
+                disabled={submitting || hasUnavailable}
                 className="w-full rounded-xl font-bold"
                 size="lg"
               >
