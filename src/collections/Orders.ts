@@ -6,6 +6,7 @@ export const Orders: CollectionConfig = {
   admin: {
     useAsTitle: 'customerName',
     defaultColumns: ['customerName', 'phone', 'status', 'createdAt'],
+    group: 'Продажі',
   },
   access: {
     read: ({ req }) => !!req.user,

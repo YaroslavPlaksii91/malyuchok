@@ -130,17 +130,17 @@ export default function CheckoutPage() {
 
     try {
       const commentParts = [
-        form.email && `Email: ${form.email}`,
+        `Доставка: ${DELIVERY_OPTIONS.find((o) => o.value === form.delivery)?.label}`,
         npCity && `Місто: ${npCity}`,
         npWarehouse && `Відділення НП: ${npWarehouse}`,
         !npCity && form.city && `Місто: ${form.city}`,
         form.address && `Адреса: ${form.address}`,
-        `Доставка: ${DELIVERY_OPTIONS.find((o) => o.value === form.delivery)?.label}`,
         `Оплата: ${PAYMENT_OPTIONS.find((o) => o.value === form.payment)?.label}`,
+        form.email && `Email: ${form.email}`,
         form.notes && `Примітка: ${form.notes}`,
       ]
         .filter(Boolean)
-        .join('. ')
+        .join('\n')
 
       const res = await fetch('/api/submit-order', {
         method: 'POST',
@@ -153,17 +153,18 @@ export default function CheckoutPage() {
         }),
       })
 
-      if (res.ok) {
-        setSubmitted(true)
-        clearCart()
-        localStorage.removeItem(STORAGE_KEY)
-        router.push('/checkout/success')
-      } else {
+      if (!res.ok) {
         setServerError('Помилка при відправці. Спробуйте ще раз.')
+        setSubmitting(false)
+        return
       }
+
+      setSubmitted(true)
+      clearCart()
+      localStorage.removeItem(STORAGE_KEY)
+      router.push('/checkout/success')
     } catch {
       setServerError('Немає зʼєднання. Перевірте інтернет.')
-    } finally {
       setSubmitting(false)
     }
   }

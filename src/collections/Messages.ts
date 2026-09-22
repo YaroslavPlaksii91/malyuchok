@@ -6,7 +6,7 @@ export const Messages: CollectionConfig = {
   admin: {
     useAsTitle: 'name',
     defaultColumns: ['name', 'phone', 'email', 'createdAt'],
-    group: 'Заявки',
+    group: 'Продажі',
   },
   access: {
     create: () => true,
