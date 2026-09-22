@@ -281,7 +281,7 @@ export function FilterSidebar(props: FilterSidebarProps) {
 
   return (
     <>
-      <div className="lg:hidden mb-5">
+      <div className="lg:hidden w-full">
         <Sheet>
           <SheetTrigger asChild>
             <Button variant="outline" size="sm" className="rounded-xl gap-2">

@@ -152,8 +152,8 @@ export function ProductCard({
         </Link>
 
         {/* Price + qty controls */}
-        <div className="mt-auto pt-3 flex items-center justify-between gap-2">
-          <p className="text-lg font-black text-foreground leading-none">
+        <div className="mt-auto pt-3 flex flex-wrap items-center justify-between gap-2">
+          <p className="text-lg font-black text-foreground leading-none whitespace-nowrap">
             {price.toLocaleString('uk-UA')} ₴
           </p>
 

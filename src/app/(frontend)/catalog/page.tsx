@@ -69,7 +69,7 @@ export default async function CatalogPage({ searchParams }: Props) {
         <span className="text-foreground">Каталог</span>
       </nav>
 
-      <div className="flex gap-10 items-start">
+      <div className="flex flex-col lg:flex-row gap-6 lg:gap-10 items-start">
         <Suspense>
           <FilterSidebar
             brands={brandsForFilter}

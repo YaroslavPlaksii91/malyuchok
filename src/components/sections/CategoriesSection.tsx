@@ -38,14 +38,14 @@ export async function CategoriesSection() {
   return (
     <section className="py-16 lg:py-20 bg-background">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="flex items-end justify-between mb-8">
+        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 mb-8">
           <div>
             <p className="text-[11px] font-extrabold text-primary-text uppercase tracking-[0.18em] mb-2">Каталог</p>
             <h2 className="text-3xl font-black text-foreground">Оберіть категорію</h2>
           </div>
           <Link
             href="/catalog"
-            className="text-sm font-bold text-text-tertiary hover:text-foreground transition-colors duration-200"
+            className="text-sm font-bold text-text-tertiary hover:text-foreground transition-colors duration-200 whitespace-nowrap"
           >
             Всі категорії →
           </Link>

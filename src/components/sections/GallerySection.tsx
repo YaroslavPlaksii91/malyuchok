@@ -24,7 +24,7 @@ export async function GallerySection() {
   return (
     <section className="py-16 bg-background overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="flex items-end justify-between mb-8">
+        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 mb-8">
           <div>
             <p className="text-[11px] font-bold text-primary-text uppercase tracking-[0.22em] mb-2">
               Галерея

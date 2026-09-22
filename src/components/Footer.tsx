@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { cachedFindGlobal } from '@/lib/payload-cache'
+import { cachedFind, cachedFindGlobal } from '@/lib/payload-cache'
 function InstagramIcon({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
@@ -33,7 +33,10 @@ async function fetchSettings() {
 }
 
 export async function Footer() {
-  const settings = await fetchSettings()
+  const [settings, { docs: categories }] = await Promise.all([
+    fetchSettings(),
+    cachedFind({ collection: 'categories', sort: '_order', limit: 6, depth: 0 }),
+  ])
 
   const phone = settings?.phone || null
   const address = settings?.address || null
@@ -52,13 +55,7 @@ export async function Footer() {
               Категорії
             </p>
             <nav className="flex flex-col gap-3">
-              {[
-                { href: '/category/strollers', label: 'Коляски' },
-                { href: '/category/car-seats', label: 'Автокрісла' },
-                { href: '/category/bikes', label: 'Велосипеди' },
-                { href: '/category/scooters', label: 'Самокати' },
-                { href: '/category/electric-cars', label: 'Електромашинки' },
-              ].map((l) => (
+              {categories.flatMap((c) => (c.slug ? [{ href: `/category/${c.slug}`, label: c.name }] : [])).map((l) => (
                 <Link
                   key={l.href}
                   href={l.href}
