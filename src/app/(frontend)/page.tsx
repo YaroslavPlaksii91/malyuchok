@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Малючок — дитячий магазин',
     description: 'Найкращі дитячі товари: коляски, велосипеди, самокати, автокрісла та ще більше.',
-    url: 'https://malyuchok.com.ua',
+    url: 'https://malyuchok.app',
   },
 }
 

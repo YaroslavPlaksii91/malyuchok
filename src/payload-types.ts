@@ -580,6 +580,9 @@ export interface SiteSetting {
   id: number;
   phone?: string | null;
   address?: string | null;
+  email?: string | null;
+  legalName?: string | null;
+  taxCode?: string | null;
   workingHours?: string | null;
   instagram?: string | null;
   facebook?: string | null;
@@ -698,6 +701,9 @@ export interface WhyUsSection {
 export interface SiteSettingsSelect<T extends boolean = true> {
   phone?: T;
   address?: T;
+  email?: T;
+  legalName?: T;
+  taxCode?: T;
   workingHours?: T;
   instagram?: T;
   facebook?: T;

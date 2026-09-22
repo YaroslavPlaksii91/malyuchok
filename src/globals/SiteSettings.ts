@@ -17,6 +17,21 @@ export const SiteSettings: GlobalConfig = {
       label: 'Адреса',
     },
     {
+      name: 'email',
+      type: 'email',
+      label: 'Електронна пошта',
+    },
+    {
+      name: 'legalName',
+      type: 'text',
+      label: 'Юридична назва (ФОП ПІБ або назва ТОВ)',
+    },
+    {
+      name: 'taxCode',
+      type: 'text',
+      label: 'Ідентифікаційний код (РНОКПП або ЄДРПОУ)',
+    },
+    {
       name: 'workingHours',
       type: 'text',
       label: 'Графік роботи',

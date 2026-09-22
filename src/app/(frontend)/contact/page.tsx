@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import type { LucideIcon } from 'lucide-react'
-import { cachedFindGlobal } from '@/lib/payload-cache'
+import { fetchSettings } from '@/lib/site-settings'
 import { ContactForm } from './ContactForm'
 import { Phone, MapPin, Clock } from 'lucide-react'
 import { TelegramIcon } from '@/components/icons/MessengerIcons'
@@ -14,14 +14,6 @@ type Contact = {
   href?: string
   color: string
   actions?: { label: string; href: string; icon: React.ComponentType<{ className?: string }>; className: string }[]
-}
-
-async function fetchSettings() {
-  try {
-    return await cachedFindGlobal({ slug: 'site-settings' })
-  } catch {
-    return null
-  }
 }
 
 export default async function ContactPage() {

@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import { cachedFind, cachedFindGlobal } from '@/lib/payload-cache'
+import { cachedFind } from '@/lib/payload-cache'
+import { fetchSettings } from '@/lib/site-settings'
 function InstagramIcon({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
@@ -22,14 +23,6 @@ function TikTokIcon({ className }: { className?: string }) {
       <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.71a8.17 8.17 0 004.78 1.52V6.8a4.85 4.85 0 01-1.01-.11z" />
     </svg>
   )
-}
-
-async function fetchSettings() {
-  try {
-    return await cachedFindGlobal({ slug: 'site-settings' })
-  } catch {
-    return null
-  }
 }
 
 export async function Footer() {

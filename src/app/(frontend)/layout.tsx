@@ -26,7 +26,7 @@ export const metadata = {
     template: '%s — Малючок',
   },
   description: 'Найкращі дитячі товари: коляски, велосипеди, самокати, автокрісла та ще більше.',
-  metadataBase: new URL('https://malyuchok.com.ua'),
+  metadataBase: new URL('https://malyuchok.app'),
   icons: {
     icon: '/icon.png',
     apple: '/icon.png',
