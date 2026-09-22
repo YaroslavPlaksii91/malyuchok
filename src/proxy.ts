@@ -9,17 +9,31 @@ interface RateLimitEntry {
 const store = new Map<string, RateLimitEntry>()
 
 const LIMITS: Record<string, { max: number; windowMs: number }> = {
-  '/api/contact': { max: 5, windowMs: 60 * 60 * 1000 }, // 5 per hour
-  '/api/submit-order': { max: 10, windowMs: 60 * 60 * 1000 }, // 10 per hour
-  '/api/nova-poshta': { max: 60, windowMs: 60 * 1000 }, // 60 per hour
+  '/api/contact': { max: 5, windowMs: 60 * 60 * 1000 },
+  '/api/submit-order': { max: 10, windowMs: 60 * 60 * 1000 },
+  '/api/nova-poshta': { max: 60, windowMs: 60 * 1000 },
+  '/api/products': { max: 120, windowMs: 60 * 1000 },
+  '/api/users/login': { max: 20, windowMs: 15 * 60 * 1000 },
+  '/api/users/forgot-password': { max: 5, windowMs: 60 * 60 * 1000 },
 }
 
+const MAX_TRACKED_IPS = 20000
+
 function getIp(req: NextRequest): string {
-  return (
-    req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ??
-    req.headers.get('x-real-ip') ??
-    'unknown'
-  )
+  const vercel = req.headers.get('x-vercel-forwarded-for')?.trim()
+  if (vercel) return vercel
+
+  const real = req.headers.get('x-real-ip')?.trim()
+  if (real) return real
+
+  const forwarded = req.headers.get('x-forwarded-for')
+  if (forwarded) {
+    const hops = forwarded.split(',')
+    const closest = hops[hops.length - 1]?.trim()
+    if (closest) return closest
+  }
+
+  return 'unknown'
 }
 
 function isRateLimited(ip: string, path: string): boolean {
@@ -44,11 +58,12 @@ function isRateLimited(ip: string, path: string): boolean {
 let lastCleanup = Date.now()
 function cleanup() {
   const now = Date.now()
-  if (now - lastCleanup < 15 * 60 * 1000) return
+  if (now - lastCleanup < 15 * 60 * 1000 && store.size < MAX_TRACKED_IPS) return
   lastCleanup = now
   for (const [key, entry] of store.entries()) {
     if (now > entry.resetAt) store.delete(key)
   }
+  if (store.size >= MAX_TRACKED_IPS) store.clear()
 }
 
 export function proxy(req: NextRequest) {

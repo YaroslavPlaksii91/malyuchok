@@ -44,6 +44,7 @@ export default buildConfig({
     supportedLanguages: { uk },
     fallbackLanguage: 'uk',
   },
+  maxDepth: 2,
   secret: requireEnv('PAYLOAD_SECRET'),
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),

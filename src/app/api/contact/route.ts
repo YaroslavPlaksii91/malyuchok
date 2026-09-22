@@ -3,8 +3,13 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 import { normalizeUaPhone, PHONE_ERROR } from '@/lib/phone'
 import { notifyTelegram, escapeHtml } from '@/lib/telegram'
+import { isTrustedOrigin } from '@/lib/origin'
 
 export async function POST(req: Request) {
+  if (!isTrustedOrigin(req)) {
+    return NextResponse.json({ error: 'Невірний формат запиту' }, { status: 403 })
+  }
+
   let body: unknown
   try {
     body = await req.json()

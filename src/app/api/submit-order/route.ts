@@ -3,6 +3,7 @@ import config from '@payload-config'
 import { NextResponse } from 'next/server'
 import { normalizeUaPhone, PHONE_ERROR } from '@/lib/phone'
 import { notifyTelegram, escapeHtml } from '@/lib/telegram'
+import { isTrustedOrigin } from '@/lib/origin'
 
 const MAX_QUANTITY = 20
 
@@ -11,7 +12,7 @@ type OrderItem = { product: number; quantity: number }
 function parseItems(raw: unknown): OrderItem[] | null {
   if (!Array.isArray(raw) || raw.length === 0 || raw.length > 50) return null
 
-  const items: OrderItem[] = []
+  const merged = new Map<number, number>()
   for (const entry of raw) {
     if (typeof entry !== 'object' || entry === null) return null
     const { product, quantity } = entry as Record<string, unknown>
@@ -19,12 +20,18 @@ function parseItems(raw: unknown): OrderItem[] | null {
     const qty = Number(quantity)
     if (!Number.isInteger(id) || id <= 0) return null
     if (!Number.isInteger(qty) || qty < 1 || qty > MAX_QUANTITY) return null
-    items.push({ product: id, quantity: qty })
+    const total = (merged.get(id) ?? 0) + qty
+    if (total > MAX_QUANTITY) return null
+    merged.set(id, total)
   }
-  return items
+  return Array.from(merged, ([product, quantity]) => ({ product, quantity }))
 }
 
 export async function POST(request: Request) {
+  if (!isTrustedOrigin(request)) {
+    return NextResponse.json({ error: 'Невірні дані запиту' }, { status: 403 })
+  }
+
   try {
     const body = await request.json()
 
@@ -65,7 +72,8 @@ export async function POST(request: Request) {
     const available = new Map(products.map((p) => [p.id, p]))
     const unavailable = items.filter((i) => {
       const product = available.get(i.product)
-      return !product || product.inStock === false
+      if (!product || product.inStock !== true) return true
+      return typeof product.stock === 'number' && product.stock < i.quantity
     })
 
     if (unavailable.length > 0) {
