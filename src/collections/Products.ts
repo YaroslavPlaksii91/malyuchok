@@ -1,16 +1,6 @@
 import type { CollectionConfig } from 'payload'
 import { revalidateCollection } from '@/hooks/revalidate'
 
-export const PRODUCT_CATEGORIES = [
-  { label: 'Коляски', value: 'strollers' },
-  { label: 'Велосипеди', value: 'bicycles' },
-  { label: 'Автокрісла', value: 'car-seats' },
-  { label: 'Самокати', value: 'scooters' },
-  { label: 'Біговели', value: 'balance-bikes' },
-  { label: 'Електромашинки', value: 'electric-cars' },
-  { label: 'Байки', value: 'bikes' },
-]
-
 export const Products: CollectionConfig = {
   slug: 'products',
   hooks: revalidateCollection('products'),

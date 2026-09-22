@@ -15,16 +15,6 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/co
 import { Button } from '@/components/ui/button'
 import { SlidersHorizontal, X, Check } from 'lucide-react'
 
-const CATEGORIES = [
-  { label: 'Коляски', value: 'strollers' },
-  { label: 'Велосипеди', value: 'bicycles' },
-  { label: 'Автокрісла', value: 'car-seats' },
-  { label: 'Самокати', value: 'scooters' },
-  { label: 'Біговели', value: 'balance-bikes' },
-  { label: 'Електромашинки', value: 'electric-cars' },
-  { label: 'Байки', value: 'bikes' },
-]
-
 const CONDITIONS = [
   { label: 'Новий', value: 'new' },
   { label: 'Вживаний', value: 'used' },
@@ -32,6 +22,7 @@ const CONDITIONS = [
 
 export interface FilterSidebarProps {
   brands: { name: string; slug: string }[]
+  categories?: { name: string; slug: string }[]
   basePath: string
   showCategory?: boolean
   currentCategory?: string
@@ -101,6 +92,7 @@ function PriceFilter({ currentMin, currentMax }: { currentMin?: number; currentM
 
 function FilterPanel({
   brands,
+  categories = [],
   showCategory,
   currentCategory,
   currentBrand,
@@ -133,27 +125,27 @@ function FilterPanel({
         defaultValue={['category', 'brand', 'price', 'condition', 'stock']}
         className="space-y-0"
       >
-        {showCategory && (
+        {showCategory && categories.length > 0 && (
           <AccordionItem value="category" className="border-b border-border/60">
             <AccordionTrigger className="text-xs font-bold uppercase tracking-[0.14em] text-foreground py-3 hover:no-underline">
               Категорія
             </AccordionTrigger>
             <AccordionContent className="pb-4">
               <div className="flex flex-col gap-3">
-                {CATEGORIES.map((c) => (
-                  <div key={c.value} className="flex items-center gap-2.5">
+                {categories.map((c) => (
+                  <div key={c.slug} className="flex items-center gap-2.5">
                     <Checkbox
-                      id={`cat-${c.value}`}
-                      checked={currentCategory === c.value}
+                      id={`cat-${c.slug}`}
+                      checked={currentCategory === c.slug}
                       onCheckedChange={() =>
-                        navigate({ category: currentCategory === c.value ? undefined : c.value })
+                        navigate({ category: currentCategory === c.slug ? undefined : c.slug })
                       }
                     />
                     <Label
-                      htmlFor={`cat-${c.value}`}
+                      htmlFor={`cat-${c.slug}`}
                       className="text-sm font-normal text-foreground cursor-pointer leading-none"
                     >
-                      {c.label}
+                      {c.name}
                     </Label>
                   </div>
                 ))}

@@ -30,10 +30,11 @@ export default async function CatalogPage({ searchParams }: Props) {
 
   const [{ docs: allBrands }, { docs: allCategories }] = await Promise.all([
     cachedFind({ collection: 'brands', limit: 50, depth: 0 }),
-    cachedFind({ collection: 'categories', limit: 50, depth: 0 }),
+    cachedFind({ collection: 'categories', limit: 50, depth: 0, sort: '_order' }),
   ])
 
   const brandsForFilter = (allBrands as Brand[]).flatMap((b) => (b.slug ? [{ name: b.name, slug: b.slug }] : []))
+  const categoriesForFilter = (allCategories as Category[]).flatMap((c) => (c.slug ? [{ name: c.name, slug: c.slug }] : []))
 
   const andClauses: Where[] = []
   if (category) {
@@ -72,6 +73,7 @@ export default async function CatalogPage({ searchParams }: Props) {
         <Suspense>
           <FilterSidebar
             brands={brandsForFilter}
+            categories={categoriesForFilter}
             basePath="/catalog"
             showCategory
             currentCategory={category}
