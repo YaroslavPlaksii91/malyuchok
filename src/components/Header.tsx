@@ -8,6 +8,7 @@ import { Logo } from './Logo'
 import { Button } from '@/components/ui/button'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
 import { useState, useRef, useEffect } from 'react'
+import { useHydrated } from '@/hooks/useHydrated'
 import { useRouter, usePathname } from 'next/navigation'
 
 const NAV_LINKS = [
@@ -20,15 +21,14 @@ const NAV_LINKS = [
 export function Header() {
   const totalItems = useCart((s) => s.items.reduce((sum, i) => sum + i.quantity, 0))
   const wishlistCount = useWishlist((s) => s.items.length)
-  const [mounted, setMounted] = useState(false)
+  const mounted = useHydrated()
   const [menuOpen, setMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const [query, setQuery] = useState('')
   const router = useRouter()
   const pathname = usePathname()
   const searchRef = useRef<HTMLInputElement>(null)
-
-  useEffect(() => { setMounted(true) }, [])
+  const searchToggleRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     if (searchOpen) searchRef.current?.focus()
@@ -36,7 +36,10 @@ export function Header() {
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (e.key === 'Escape') { setSearchOpen(false); setQuery('') }
+      if (e.key !== 'Escape') return
+      if (document.activeElement === searchRef.current) searchToggleRef.current?.focus()
+      setSearchOpen(false)
+      setQuery('')
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -47,6 +50,7 @@ export function Header() {
     if (query.trim()) {
       router.push(`/catalog?q=${encodeURIComponent(query.trim())}`)
       setSearchOpen(false)
+      setMenuOpen(false)
       setQuery('')
     }
   }
@@ -57,25 +61,21 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 bg-background border-b border-border">
       <div className="max-w-7xl mx-auto px-4 md:px-6 h-[60px] md:h-[76px] flex items-center justify-between gap-6">
-
-        {/* Logo */}
         <Link href="/" className="shrink-0" aria-label="Малючок — на головну">
           <Logo />
         </Link>
 
-        {/* Right side: nav + divider + icons */}
         <div className="flex items-center gap-3 md:gap-9">
-
-          {/* Nav or search */}
           {searchOpen ? (
-            <form onSubmit={handleSearch} className="hidden md:flex">
+            <form onSubmit={handleSearch} role="search" className="hidden md:flex">
               <InputGroup className="w-64 h-[38px]">
                 <InputGroupAddon className="pl-3">
                   <Search className="text-muted-foreground" />
                 </InputGroupAddon>
                 <InputGroupInput
                   ref={searchRef}
-                  type="text"
+                  type="search"
+                  aria-label="Пошук товарів"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Шукати товари…"
@@ -84,14 +84,17 @@ export function Header() {
               </InputGroup>
             </form>
           ) : (
-            <nav className="hidden md:flex items-center gap-7 text-sm font-bold text-muted-foreground">
+            <nav
+              aria-label="Головна навігація"
+              className="hidden md:flex items-center gap-7 text-sm font-bold text-muted-foreground"
+            >
               {NAV_LINKS.map((link) => {
-                const active =
-                  link.href === '/' ? pathname === '/' : pathname.startsWith(link.href)
+                const active = link.href === '/' ? pathname === '/' : pathname.startsWith(link.href)
                 return (
                   <Link
                     key={link.href}
                     href={link.href}
+                    aria-current={active ? 'page' : undefined}
                     className={`transition-colors duration-200 whitespace-nowrap hover:text-foreground ${
                       active ? 'text-foreground' : ''
                     }`}
@@ -103,24 +106,29 @@ export function Header() {
             </nav>
           )}
 
-          {/* Divider */}
           <span className="hidden md:block w-px h-5 bg-input" />
 
-          {/* Icons */}
           <div className="flex items-center gap-1.5">
-            {/* Search toggle */}
             <Button
               variant="ghost"
               size="icon"
-              onClick={() => { setSearchOpen((v) => !v); setQuery('') }}
+              ref={searchToggleRef}
+              onClick={() => {
+                setSearchOpen((v) => !v)
+                setQuery('')
+              }}
               aria-label={searchOpen ? 'Закрити пошук' : 'Відкрити пошук'}
+              aria-expanded={searchOpen}
               className={`hidden md:flex ${iconChip}`}
             >
               {searchOpen ? <X className="size-[18px]" /> : <Search className="size-[18px]" />}
             </Button>
 
-            {/* Cart */}
-            <Link href="/cart" className={`relative ${iconChip}`} aria-label="Кошик">
+            <Link
+              href="/cart"
+              className={`relative ${iconChip}`}
+              aria-label={mounted && totalItems > 0 ? `Кошик, товарів: ${totalItems}` : 'Кошик'}
+            >
               <ShoppingBag className="w-[18px] h-[18px]" />
               {mounted && totalItems > 0 && (
                 <span className="absolute -top-1 -right-1 bg-primary text-primary-foreground text-[11px] font-black rounded-full min-w-[18px] h-[18px] px-1 flex items-center justify-center leading-none">
@@ -129,8 +137,13 @@ export function Header() {
               )}
             </Link>
 
-            {/* Wishlist */}
-            <Link href="/wishlist" className={`relative ${iconChip}`} aria-label="Обране">
+            <Link
+              href="/wishlist"
+              className={`relative ${iconChip}`}
+              aria-label={
+                mounted && wishlistCount > 0 ? `Обране, товарів: ${wishlistCount}` : 'Обране'
+              }
+            >
               <Heart className="w-[18px] h-[18px]" />
               {mounted && wishlistCount > 0 && (
                 <span className="absolute -top-1 -right-1 bg-[#FF3D7A] text-white text-[11px] font-black rounded-full min-w-[18px] h-[18px] px-1 flex items-center justify-center leading-none">
@@ -139,13 +152,14 @@ export function Header() {
               )}
             </Link>
 
-            {/* Mobile menu toggle */}
             <Button
               variant="ghost"
               size="icon"
               className={`md:hidden ${iconChip}`}
-              onClick={() => setMenuOpen(!menuOpen)}
-              aria-label="Меню"
+              onClick={() => setMenuOpen((v) => !v)}
+              aria-label={menuOpen ? 'Закрити меню' : 'Відкрити меню'}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
             >
               {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
             </Button>
@@ -153,17 +167,17 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mobile menu */}
       {menuOpen && (
-        <div className="md:hidden bg-background border-t border-border">
+        <div id="mobile-menu" className="md:hidden bg-background border-t border-border">
           <div className="max-w-7xl mx-auto px-4 py-3">
-            <form onSubmit={handleSearch} className="mb-3">
+            <form onSubmit={handleSearch} role="search" className="mb-3">
               <InputGroup>
                 <InputGroupAddon>
                   <Search className="text-muted-foreground" />
                 </InputGroupAddon>
                 <InputGroupInput
-                  type="text"
+                  type="search"
+                  aria-label="Пошук товарів"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Пошук…"
@@ -171,7 +185,7 @@ export function Header() {
                 />
               </InputGroup>
             </form>
-            <nav className="flex flex-col gap-0.5">
+            <nav aria-label="Мобільна навігація" className="flex flex-col gap-0.5">
               {NAV_LINKS.map((link) => (
                 <Link
                   key={link.href}

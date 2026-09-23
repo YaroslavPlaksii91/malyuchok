@@ -2,11 +2,25 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 import type { LucideIcon } from 'lucide-react'
-import { ChevronRight, CheckCircle2, Shield, Star, Truck, HeartHandshake, BadgeCheck, Award } from 'lucide-react'
+import {
+  ChevronRight,
+  CheckCircle2,
+  Shield,
+  Star,
+  Truck,
+  HeartHandshake,
+  BadgeCheck,
+  Award,
+} from 'lucide-react'
 import { cachedFindGlobal } from '@/lib/payload-cache'
 import type { AboutSetting, Media } from '@/payload-types'
 
-export const metadata: Metadata = { title: 'Про нас' }
+export const metadata: Metadata = {
+  title: 'Про нас',
+  description:
+    'Малючок — магазин дитячих товарів у Збаражі: коляски, велосипеди, самокати, автокрісла з доставкою по Україні.',
+  alternates: { canonical: '/about' },
+}
 
 type ValueItem = NonNullable<AboutSetting['values']>[number]
 
@@ -75,12 +89,16 @@ export default async function AboutPage() {
       <section className="py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
         <div>
           <nav className="flex items-center gap-1 text-sm mb-8 text-muted-foreground">
-            <Link href="/" className="hover:text-foreground transition-colors">Головна</Link>
+            <Link href="/" className="hover:text-foreground transition-colors">
+              Головна
+            </Link>
             <ChevronRight className="w-4 h-4" />
             <span className="text-primary-text font-semibold">Про нас</span>
           </nav>
           {heading && (
-            <h1 className="text-5xl sm:text-6xl font-black text-foreground leading-[1.05] mb-6">{heading}</h1>
+            <h1 className="text-5xl sm:text-6xl font-black text-foreground leading-[1.05] mb-6">
+              {heading}
+            </h1>
           )}
           {intro && (
             <p className="text-muted-foreground text-lg leading-relaxed max-w-md">{intro}</p>
@@ -106,7 +124,9 @@ export default async function AboutPage() {
           {badgeValue && (
             <div className="absolute -bottom-5 -left-5 bg-card border border-border rounded-2xl px-6 py-4 shadow-[0_14px_30px_-10px_rgba(0,0,0,0.15)]">
               <div className="text-3xl font-black text-foreground">{badgeValue}</div>
-              {badgeLabel && <div className="text-xs text-muted-foreground mt-0.5">{badgeLabel}</div>}
+              {badgeLabel && (
+                <div className="text-xs text-muted-foreground mt-0.5">{badgeLabel}</div>
+              )}
             </div>
           )}
         </div>
@@ -157,9 +177,15 @@ export default async function AboutPage() {
           </div>
 
           <div>
-            <p className="text-[11px] font-bold text-primary-text uppercase tracking-[0.22em] mb-3">Місія</p>
-            {missionHeading && <h2 className="text-4xl font-black text-foreground mb-6">{missionHeading}</h2>}
-            {missionText && <p className="text-muted-foreground leading-relaxed mb-8">{missionText}</p>}
+            <p className="text-[11px] font-bold text-primary-text uppercase tracking-[0.22em] mb-3">
+              Місія
+            </p>
+            {missionHeading && (
+              <h2 className="text-4xl font-black text-foreground mb-6">{missionHeading}</h2>
+            )}
+            {missionText && (
+              <p className="text-muted-foreground leading-relaxed mb-8">{missionText}</p>
+            )}
             {missionPoints.length > 0 && (
               <ul className="flex flex-col gap-4">
                 {missionPoints.map((point) => (
@@ -177,8 +203,12 @@ export default async function AboutPage() {
       {showValues && (
         <section className="py-16 border-t border-border">
           <div className="mb-12">
-            <p className="text-[11px] font-bold text-primary-text uppercase tracking-[0.22em] mb-3">Принципи</p>
-            {valuesHeading && <h2 className="text-3xl font-black text-foreground">{valuesHeading}</h2>}
+            <p className="text-[11px] font-bold text-primary-text uppercase tracking-[0.22em] mb-3">
+              Принципи
+            </p>
+            {valuesHeading && (
+              <h2 className="text-3xl font-black text-foreground">{valuesHeading}</h2>
+            )}
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {values.map((item) => {
@@ -192,7 +222,9 @@ export default async function AboutPage() {
                     <Icon className="w-5 h-5 text-primary-graphic" />
                   </div>
                   <h3 className="font-black text-foreground text-lg mb-3">{item.title}</h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed">{item.description}</p>
+                  <p className="text-muted-foreground text-sm leading-relaxed">
+                    {item.description}
+                  </p>
                 </div>
               )
             })}
@@ -203,7 +235,9 @@ export default async function AboutPage() {
       <section className="py-16 border-t border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div>
           <h3 className="text-2xl font-black text-foreground mb-1">Готові зробити замовлення?</h3>
-          <p className="text-muted-foreground text-sm">Перегляньте наш каталог або зверніться за консультацією</p>
+          <p className="text-muted-foreground text-sm">
+            Перегляньте наш каталог або зверніться за консультацією
+          </p>
         </div>
         <div className="flex flex-wrap gap-3 shrink-0">
           <Link

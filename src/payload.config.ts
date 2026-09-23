@@ -20,6 +20,7 @@ import { HeroSection } from './globals/HeroSection'
 import { GallerySettings } from './globals/GallerySettings'
 import { AboutSettings } from './globals/AboutSettings'
 import { WhyUsSection } from './globals/WhyUsSection'
+import { SITE_URL } from './lib/site'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -37,6 +38,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
+  csrf: process.env.NODE_ENV === 'production' ? [SITE_URL] : [SITE_URL, 'http://localhost:3000'],
   collections: [Users, Media, Categories, Brands, Products, Reviews, Orders, Messages],
   globals: [SiteSettings, HeroSection, GallerySettings, AboutSettings, WhyUsSection],
   editor: lexicalEditor(),

@@ -14,12 +14,14 @@ export function GallerySlider({ images }: { images: GalleryImage[] }) {
     const track = trackRef.current
     if (!track) return
     const itemWidth = track.firstElementChild?.clientWidth ?? 0
-    track.scrollBy({ left: dir === 'next' ? itemWidth + 12 : -(itemWidth + 12), behavior: 'smooth' })
+    track.scrollBy({
+      left: dir === 'next' ? itemWidth + 12 : -(itemWidth + 12),
+      behavior: 'smooth',
+    })
   }
 
   return (
     <div className="relative group/slider">
-      {/* Track */}
       <div
         ref={trackRef}
         className="flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-smooth scrollbar-none"
@@ -42,13 +44,12 @@ export function GallerySlider({ images }: { images: GalleryImage[] }) {
         ))}
       </div>
 
-      {/* Arrows */}
       <Button
         variant="outline"
         size="icon"
         onClick={() => scroll('prev')}
         aria-label="Попереднє фото"
-        className="absolute left-3 top-1/2 -translate-y-1/2 z-10 size-10 rounded-full bg-white/90 backdrop-blur-sm shadow-md opacity-0 group-hover/slider:opacity-100 hover:bg-white"
+        className="absolute left-3 top-1/2 -translate-y-1/2 z-10 size-10 rounded-full bg-white/90 backdrop-blur-sm shadow-md opacity-0 group-hover/slider:opacity-100 group-focus-within/slider:opacity-100 focus-visible:opacity-100 hover:bg-white"
       >
         <ChevronLeft className="size-5" />
       </Button>
@@ -57,7 +58,7 @@ export function GallerySlider({ images }: { images: GalleryImage[] }) {
         size="icon"
         onClick={() => scroll('next')}
         aria-label="Наступне фото"
-        className="absolute right-3 top-1/2 -translate-y-1/2 z-10 size-10 rounded-full bg-white/90 backdrop-blur-sm shadow-md opacity-0 group-hover/slider:opacity-100 hover:bg-white"
+        className="absolute right-3 top-1/2 -translate-y-1/2 z-10 size-10 rounded-full bg-white/90 backdrop-blur-sm shadow-md opacity-0 group-hover/slider:opacity-100 group-focus-within/slider:opacity-100 focus-visible:opacity-100 hover:bg-white"
       >
         <ChevronRight className="size-5" />
       </Button>

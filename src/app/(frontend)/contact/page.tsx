@@ -5,7 +5,12 @@ import { ContactForm } from './ContactForm'
 import { Phone, MapPin, Clock } from 'lucide-react'
 import { TelegramIcon } from '@/components/icons/MessengerIcons'
 
-export const metadata: Metadata = { title: 'Контакти' }
+export const metadata: Metadata = {
+  title: 'Контакти',
+  description:
+    'Контакти магазину Малючок: телефон, адреса, месенджери та форма зворотного звʼязку.',
+  alternates: { canonical: '/contact' },
+}
 
 type Contact = {
   icon: LucideIcon
@@ -13,7 +18,12 @@ type Contact = {
   value: string
   href?: string
   color: string
-  actions?: { label: string; href: string; icon: React.ComponentType<{ className?: string }>; className: string }[]
+  actions?: {
+    label: string
+    href: string
+    icon: React.ComponentType<{ className?: string }>
+    className: string
+  }[]
 }
 
 export default async function ContactPage() {
@@ -65,7 +75,9 @@ export default async function ContactPage() {
   return (
     <div className="max-w-7xl mx-auto px-6 py-16">
       <div className="mb-14">
-        <p className="text-[11px] font-bold text-primary-text uppercase tracking-[0.22em] mb-3">Контакти</p>
+        <p className="text-[11px] font-bold text-primary-text uppercase tracking-[0.22em] mb-3">
+          Контакти
+        </p>
         <h1 className="text-4xl font-black text-foreground">Зв&apos;яжіться з нами</h1>
         <p className="mt-3 text-muted-foreground max-w-md">
           Раді допомогти підібрати ідеальний товар для вашої дитини
@@ -88,13 +100,20 @@ export default async function ContactPage() {
                   key={label}
                   className="flex items-center gap-4 p-4 rounded-2xl border border-border bg-card hover:border-primary/30 hover:shadow-sm transition-all duration-200"
                 >
-                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${color}`}>
+                  <div
+                    className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${color}`}
+                  >
                     <Icon className="w-4.5 h-4.5" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">{label}</p>
+                    <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
+                      {label}
+                    </p>
                     {href ? (
-                      <a href={href} className="text-sm font-semibold text-foreground hover:text-primary-text transition-colors">
+                      <a
+                        href={href}
+                        className="text-sm font-semibold text-foreground hover:text-primary-text transition-colors"
+                      >
                         {value}
                       </a>
                     ) : (
@@ -103,19 +122,21 @@ export default async function ContactPage() {
                   </div>
                   {actions && (
                     <div className="flex gap-2 shrink-0">
-                      {actions.map(({ label: actionLabel, href: actionHref, icon: ActionIcon, className }) => (
-                        <a
-                          key={actionLabel}
-                          href={actionHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={actionLabel}
-                          className={`inline-flex items-center gap-1.5 h-10 rounded-xl px-3 text-xs font-bold transition-colors ${className}`}
-                        >
-                          <ActionIcon className="w-4.5 h-4.5" />
-                          <span className="hidden sm:inline">{actionLabel}</span>
-                        </a>
-                      ))}
+                      {actions.map(
+                        ({ label: actionLabel, href: actionHref, icon: ActionIcon, className }) => (
+                          <a
+                            key={actionLabel}
+                            href={actionHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={actionLabel}
+                            className={`inline-flex items-center gap-1.5 h-10 rounded-xl px-3 text-xs font-bold transition-colors ${className}`}
+                          >
+                            <ActionIcon className="w-4.5 h-4.5" />
+                            <span className="hidden sm:inline">{actionLabel}</span>
+                          </a>
+                        ),
+                      )}
                     </div>
                   )}
                 </div>
@@ -126,7 +147,10 @@ export default async function ContactPage() {
       </div>
 
       {address && (
-        <div className="mt-12 rounded-2xl overflow-hidden border border-border" style={{ height: '400px' }}>
+        <div
+          className="mt-12 rounded-2xl overflow-hidden border border-border"
+          style={{ height: '400px' }}
+        >
           <iframe
             src={`https://maps.google.com/maps?q=${encodeURIComponent(address)}&z=16&output=embed`}
             width="100%"

@@ -4,6 +4,7 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'Замовлення прийнято',
+  robots: { index: false, follow: false },
 }
 
 export default function CheckoutSuccessPage() {

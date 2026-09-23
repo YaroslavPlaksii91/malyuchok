@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef, useCallback } from 'react'
+import { useState, useRef, useCallback, useEffect } from 'react'
 import { Loader2, MapPin, ChevronDown } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
@@ -47,21 +47,40 @@ export function NovaPoshtaSelect({ onSelect, error }: Props) {
   const [warehouseLoading, setWarehouseLoading] = useState(false)
 
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const cityRequestRef = useRef<AbortController | null>(null)
+  const warehouseRequestRef = useRef<AbortController | null>(null)
+
+  useEffect(
+    () => () => {
+      if (debounceRef.current) clearTimeout(debounceRef.current)
+      cityRequestRef.current?.abort()
+      warehouseRequestRef.current?.abort()
+    },
+    [],
+  )
 
   const searchCities = useCallback((q: string) => {
     if (debounceRef.current) clearTimeout(debounceRef.current)
+    cityRequestRef.current?.abort()
     if (q.length < 2) {
       setCities([])
+      setCityLoading(false)
       return
     }
     debounceRef.current = setTimeout(async () => {
+      const controller = new AbortController()
+      cityRequestRef.current = controller
       setCityLoading(true)
       try {
-        const res = await fetch(`/api/nova-poshta?action=cities&q=${encodeURIComponent(q)}`)
-        const data = await res.json()
+        const res = await fetch(`/api/nova-poshta?action=cities&q=${encodeURIComponent(q)}`, {
+          signal: controller.signal,
+        })
+        const data = res.ok ? await res.json() : []
         setCities(Array.isArray(data) ? data : [])
+      } catch {
+        if (!controller.signal.aborted) setCities([])
       } finally {
-        setCityLoading(false)
+        if (!controller.signal.aborted) setCityLoading(false)
       }
     }, 350)
   }, [])
@@ -78,13 +97,21 @@ export function NovaPoshtaSelect({ onSelect, error }: Props) {
     setSelectedWarehouse(null)
     setWarehouses([])
     onSelect('', '', '', '')
+    warehouseRequestRef.current?.abort()
+    const controller = new AbortController()
+    warehouseRequestRef.current = controller
     setWarehouseLoading(true)
     try {
-      const res = await fetch(`/api/nova-poshta?action=warehouses&cityRef=${city.cityRef}`)
-      const data = await res.json()
+      const res = await fetch(
+        `/api/nova-poshta?action=warehouses&cityRef=${encodeURIComponent(city.cityRef)}`,
+        { signal: controller.signal },
+      )
+      const data = res.ok ? await res.json() : []
       setWarehouses(Array.isArray(data) ? data : [])
+    } catch {
+      if (!controller.signal.aborted) setWarehouses([])
     } finally {
-      setWarehouseLoading(false)
+      if (!controller.signal.aborted) setWarehouseLoading(false)
     }
   }
 
@@ -121,6 +148,7 @@ export function NovaPoshtaSelect({ onSelect, error }: Props) {
               role="combobox"
               aria-expanded={cityOpen}
               aria-invalid={cityInvalid || undefined}
+              aria-describedby={cityInvalid ? 'np-city-error' : undefined}
               className={triggerClass}
             >
               <span className={selectedCity ? 'truncate text-foreground' : 'text-muted-foreground'}>
@@ -165,7 +193,11 @@ export function NovaPoshtaSelect({ onSelect, error }: Props) {
             </Command>
           </PopoverContent>
         </Popover>
-        {cityInvalid && <p className="text-xs text-destructive mt-1">{error}</p>}
+        {cityInvalid && (
+          <p id="np-city-error" role="alert" className="text-xs text-destructive mt-1">
+            {error}
+          </p>
+        )}
       </div>
 
       {selectedCity && (
@@ -182,10 +214,15 @@ export function NovaPoshtaSelect({ onSelect, error }: Props) {
                 role="combobox"
                 aria-expanded={warehouseOpen}
                 aria-invalid={warehouseInvalid || undefined}
+                aria-describedby={warehouseInvalid ? 'np-warehouse-error' : undefined}
                 disabled={warehouseLoading}
                 className={triggerClass}
               >
-                <span className={selectedWarehouse ? 'truncate text-foreground' : 'text-muted-foreground'}>
+                <span
+                  className={
+                    selectedWarehouse ? 'truncate text-foreground' : 'text-muted-foreground'
+                  }
+                >
                   {warehouseLoading
                     ? 'Завантаження відділень...'
                     : selectedWarehouse
@@ -220,7 +257,11 @@ export function NovaPoshtaSelect({ onSelect, error }: Props) {
               </Command>
             </PopoverContent>
           </Popover>
-          {warehouseInvalid && <p className="text-xs text-destructive mt-1">{error}</p>}
+          {warehouseInvalid && (
+            <p id="np-warehouse-error" role="alert" className="text-xs text-destructive mt-1">
+              {error}
+            </p>
+          )}
         </div>
       )}
     </div>

@@ -48,9 +48,9 @@ export function ContactForm() {
 
   if (success) {
     return (
-      <div className="flex flex-col items-center justify-center py-16 text-center">
+      <div role="status" className="flex flex-col items-center justify-center py-16 text-center">
         <CheckCircle2 className="w-14 h-14 text-primary-graphic mb-4" />
-        <h3 className="text-xl font-black text-foreground mb-2">Повідомлення надіслано!</h3>
+        <p className="text-xl font-black text-foreground mb-2">Повідомлення надіслано!</p>
         <p className="text-muted-foreground text-sm">Ми зв&apos;яжемося з вами найближчим часом.</p>
       </div>
     )
@@ -60,10 +60,14 @@ export function ContactForm() {
     <form onSubmit={handleSubmit} className="flex flex-col gap-5">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
-          <Label htmlFor="contact-name" className={labelClass}>Ваше ім&apos;я *</Label>
+          <Label htmlFor="contact-name" className={labelClass}>
+            Ваше ім&apos;я *
+          </Label>
           <Input
             id="contact-name"
             type="text"
+            autoComplete="name"
+            maxLength={100}
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -71,7 +75,9 @@ export function ContactForm() {
           />
         </div>
         <div>
-          <Label htmlFor="contact-phone" className={labelClass}>Телефон *</Label>
+          <Label htmlFor="contact-phone" className={labelClass}>
+            Телефон *
+          </Label>
           <PhoneInput
             id="contact-phone"
             value={phone}
@@ -83,16 +89,25 @@ export function ContactForm() {
               if (phone.trim() && !normalizeUaPhone(phone)) setPhoneError(PHONE_ERROR)
             }}
             invalid={Boolean(phoneError)}
+            describedBy={phoneError ? 'contact-phone-error' : undefined}
           />
-          {phoneError && <p className="text-xs text-destructive mt-1">{phoneError}</p>}
+          {phoneError && (
+            <p id="contact-phone-error" role="alert" className="text-xs text-destructive mt-1">
+              {phoneError}
+            </p>
+          )}
         </div>
       </div>
 
       <div>
-        <Label htmlFor="contact-email" className={labelClass}>Email</Label>
+        <Label htmlFor="contact-email" className={labelClass}>
+          Email
+        </Label>
         <Input
           id="contact-email"
           type="email"
+          autoComplete="email"
+          maxLength={200}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="email@example.com"
@@ -100,10 +115,13 @@ export function ContactForm() {
       </div>
 
       <div>
-        <Label htmlFor="contact-message" className={labelClass}>Повідомлення *</Label>
+        <Label htmlFor="contact-message" className={labelClass}>
+          Повідомлення *
+        </Label>
         <Textarea
           id="contact-message"
           required
+          maxLength={2000}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Ваше запитання або коментар..."
@@ -112,7 +130,11 @@ export function ContactForm() {
         />
       </div>
 
-      {error && <p className="text-sm text-destructive">{error}</p>}
+      {error && (
+        <p role="alert" className="text-sm text-destructive">
+          {error}
+        </p>
+      )}
 
       <Button type="submit" disabled={submitting} size="lg" className="rounded-xl font-bold">
         {submitting ? 'Надсилаємо...' : 'Надіслати повідомлення'}

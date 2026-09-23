@@ -45,7 +45,7 @@ export const Users: CollectionConfig = {
         beforeChange: [
           ({ operation, req, value }) => {
             if (operation !== 'create' || value) return value
-            return req.user ? 'admin' : undefined
+            return req.user ? 'admin' : 'superadmin'
           },
         ],
       },

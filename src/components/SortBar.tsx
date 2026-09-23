@@ -37,6 +37,7 @@ export function SortBar({ currentSort = 'newest', count }: Props) {
 
   const handleSort = (value: string) => {
     const params = new URLSearchParams(searchParams.toString())
+    params.delete('page')
     if (value === 'newest') params.delete('sort')
     else params.set('sort', value)
     const qs = params.toString()

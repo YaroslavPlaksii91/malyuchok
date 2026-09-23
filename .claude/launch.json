@@ -1,0 +1,23 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "malyuchok-dev",
+      "runtimeExecutable": "/Users/yaroslavplaksii/.nvm/versions/node/v24.13.1/bin/npm",
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "malyuchok-prod",
+      "runtimeExecutable": "/Users/yaroslavplaksii/.nvm/versions/node/v24.13.1/bin/npm",
+      "runtimeArgs": [
+        "run",
+        "start"
+      ],
+      "port": 3000
+    }
+  ]
+}

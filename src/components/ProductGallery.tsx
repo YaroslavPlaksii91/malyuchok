@@ -17,7 +17,7 @@ interface GalleryImage {
   alt: string
 }
 
-export function ProductGallery({ images, title }: { images: GalleryImage[]; title: string }) {
+export function ProductGallery({ images }: { images: GalleryImage[] }) {
   const [api, setApi] = useState<CarouselApi>()
   const [current, setCurrent] = useState(0)
 
@@ -47,7 +47,6 @@ export function ProductGallery({ images, title }: { images: GalleryImage[]; titl
 
   return (
     <div className="flex flex-col gap-3">
-      {/* Main carousel */}
       <Carousel setApi={handleSetApi} opts={{ loop: false }} className="w-full">
         <CarouselContent>
           {images.map((img, i) => (
@@ -74,7 +73,6 @@ export function ProductGallery({ images, title }: { images: GalleryImage[]; titl
         )}
       </Carousel>
 
-      {/* Dot indicators */}
       {images.length > 1 && (
         <div className="flex justify-center gap-1.5">
           {images.map((_, i) => (
@@ -94,7 +92,6 @@ export function ProductGallery({ images, title }: { images: GalleryImage[]; titl
         </div>
       )}
 
-      {/* Thumbnail strip */}
       {images.length > 1 && (
         <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
           {images.map((img, i) => (
@@ -110,13 +107,7 @@ export function ProductGallery({ images, title }: { images: GalleryImage[]; titl
                   : 'opacity-50 hover:opacity-80'
               }`}
             >
-              <Image
-                src={img.url}
-                alt={img.alt}
-                fill
-                sizes="64px"
-                className="object-cover"
-              />
+              <Image src={img.url} alt={img.alt} fill sizes="64px" className="object-cover" />
             </Button>
           ))}
         </div>

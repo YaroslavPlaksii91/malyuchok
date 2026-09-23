@@ -39,6 +39,7 @@ function useNav() {
   const searchParams = useSearchParams()
   return (overrides: Record<string, string | undefined>) => {
     const params = new URLSearchParams(searchParams.toString())
+    params.delete('page')
     for (const [k, v] of Object.entries(overrides)) {
       if (!v) params.delete(k)
       else params.set(k, v)
@@ -57,20 +58,28 @@ function PriceFilter({ currentMin, currentMax }: { currentMin?: number; currentM
 
   const apply = useCallback(
     (nextMin: string, nextMax: string) => {
+      if (
+        nextMin === (searchParams.get('minPrice') ?? '') &&
+        nextMax === (searchParams.get('maxPrice') ?? '')
+      )
+        return
       const params = new URLSearchParams(searchParams.toString())
+      params.delete('page')
       if (nextMin) params.set('minPrice', nextMin)
       else params.delete('minPrice')
       if (nextMax) params.set('maxPrice', nextMax)
       else params.delete('maxPrice')
       const qs = params.toString()
-      const next = `${pathname}${qs ? `?${qs}` : ''}`
-      if (next !== `${pathname}${searchParams.toString() ? `?${searchParams}` : ''}`) router.push(next)
+      router.push(`${pathname}${qs ? `?${qs}` : ''}`)
     },
     [pathname, router, searchParams],
   )
 
   useEffect(() => {
-    const current = { min: currentMin ? String(currentMin) : '', max: currentMax ? String(currentMax) : '' }
+    const current = {
+      min: currentMin ? String(currentMin) : '',
+      max: currentMax ? String(currentMax) : '',
+    }
     if (min === current.min && max === current.max) return
     const timer = setTimeout(() => apply(min, max), 500)
     return () => clearTimeout(timer)
@@ -131,7 +140,12 @@ function FilterPanel({
         <div className="flex items-center justify-between mb-5">
           <p className="text-sm font-bold text-foreground">Фільтри</p>
           {hasFilters && (
-            <Button variant="ghost" size="xs" onClick={onReset} className="text-muted-foreground hover:text-foreground">
+            <Button
+              variant="ghost"
+              size="xs"
+              onClick={onReset}
+              className="text-muted-foreground hover:text-foreground"
+            >
               <X />
               Скинути
             </Button>
@@ -307,7 +321,10 @@ export function FilterSidebar(props: FilterSidebarProps) {
               <SlidersHorizontal className="w-4 h-4" />
               Фільтри
               {hasFilters && (
-                <span className="bg-foreground text-white w-4 h-4 rounded-full flex items-center justify-center" aria-label="Фільтри застосовано">
+                <span
+                  className="bg-foreground text-white w-4 h-4 rounded-full flex items-center justify-center"
+                  aria-label="Фільтри застосовано"
+                >
                   <Check className="size-3" aria-hidden="true" />
                 </span>
               )}
@@ -322,7 +339,11 @@ export function FilterSidebar(props: FilterSidebarProps) {
             </div>
             {hasFilters && (
               <div className="border-t border-border px-5 py-3">
-                <Button variant="outline" onClick={panelProps.onReset} className="w-full rounded-xl gap-2">
+                <Button
+                  variant="outline"
+                  onClick={panelProps.onReset}
+                  className="w-full rounded-xl gap-2"
+                >
                   <X className="size-4" />
                   Скинути фільтри
                 </Button>

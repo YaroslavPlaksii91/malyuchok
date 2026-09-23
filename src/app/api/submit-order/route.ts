@@ -4,6 +4,7 @@ import { NextResponse } from 'next/server'
 import { normalizeUaPhone, PHONE_ERROR } from '@/lib/phone'
 import { notifyTelegram, escapeHtml } from '@/lib/telegram'
 import { isTrustedOrigin } from '@/lib/origin'
+import { SITE_URL } from '@/lib/site'
 
 const MAX_QUANTITY = 20
 
@@ -108,11 +109,14 @@ export async function POST(request: Request) {
         if (!product) continue
         const sum = (product.price ?? 0) * item.quantity
         total += sum
-        lines.push(`\u2022 ${escapeHtml(product.title)} \u00D7 ${item.quantity} \u2014 ${sum.toLocaleString('uk-UA')} \u20B4`)
+        lines.push(
+          `\u2022 ${escapeHtml(product.title)} \u00D7 ${item.quantity} \u2014 ${sum.toLocaleString('uk-UA')} \u20B4`,
+        )
       }
       lines.push('', `\u{1F4B0} <b>${total.toLocaleString('uk-UA')} \u20B4</b>`)
-      if (typeof comment === 'string' && comment.trim()) lines.push('', escapeHtml(comment.trim().slice(0, 1000)))
-      lines.push('', `${new URL(request.url).origin}/admin/collections/orders/${order.id}`)
+      if (typeof comment === 'string' && comment.trim())
+        lines.push('', escapeHtml(comment.trim().slice(0, 1000)))
+      lines.push('', `${SITE_URL}/admin/collections/orders/${order.id}`)
       await notifyTelegram(lines.join('\n'))
     } catch (err) {
       console.error('[order telegram]', err)

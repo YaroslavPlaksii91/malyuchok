@@ -3,10 +3,14 @@
 import Link from 'next/link'
 import { Heart } from 'lucide-react'
 import { useWishlist } from '@/store/wishlistStore'
+import { useHydrated } from '@/hooks/useHydrated'
 import { ProductCard } from '@/components/ProductCard'
 
 export default function WishlistPage() {
-  const { items } = useWishlist()
+  const hydrated = useHydrated()
+  const items = useWishlist((s) => s.items)
+
+  if (!hydrated) return <div className="min-h-[60vh]" />
 
   return (
     <div className="max-w-7xl mx-auto px-6 py-12">

@@ -42,30 +42,30 @@ export async function Footer() {
     <footer className="bg-ink text-on-ink">
       <div className="max-w-7xl mx-auto px-6 py-16">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-10 pb-12 border-b border-white/8">
-          {/* Categories */}
           <div>
             <p className="text-[11px] font-bold text-on-ink-muted uppercase tracking-[0.18em] mb-5">
               Категорії
             </p>
-            <nav className="flex flex-col gap-3">
-              {categories.flatMap((c) => (c.slug ? [{ href: `/category/${c.slug}`, label: c.name }] : [])).map((l) => (
-                <Link
-                  key={l.href}
-                  href={l.href}
-                  className="text-sm text-on-ink-muted hover:text-on-ink transition-colors duration-200"
-                >
-                  {l.label}
-                </Link>
-              ))}
+            <nav aria-label="Категорії" className="flex flex-col gap-3">
+              {categories
+                .flatMap((c) => (c.slug ? [{ href: `/category/${c.slug}`, label: c.name }] : []))
+                .map((l) => (
+                  <Link
+                    key={l.href}
+                    href={l.href}
+                    className="text-sm text-on-ink-muted hover:text-on-ink transition-colors duration-200"
+                  >
+                    {l.label}
+                  </Link>
+                ))}
             </nav>
           </div>
 
-          {/* Help */}
           <div>
             <p className="text-[11px] font-bold text-on-ink-muted uppercase tracking-[0.18em] mb-5">
               Допомога
             </p>
-            <nav className="flex flex-col gap-3">
+            <nav aria-label="Допомога" className="flex flex-col gap-3">
               {[
                 { href: '/info#delivery', label: 'Доставка та оплата' },
                 { href: '/info#returns', label: 'Обмін та повернення' },
@@ -82,12 +82,11 @@ export async function Footer() {
             </nav>
           </div>
 
-          {/* Company */}
           <div>
             <p className="text-[11px] font-bold text-on-ink-muted uppercase tracking-[0.18em] mb-5">
               Компанія
             </p>
-            <nav className="flex flex-col gap-3">
+            <nav aria-label="Компанія" className="flex flex-col gap-3">
               {[
                 { href: '/about', label: 'Про нас' },
                 { href: '/contact', label: 'Контакти' },
@@ -106,7 +105,6 @@ export async function Footer() {
             </nav>
           </div>
 
-          {/* Contacts */}
           <div>
             <p className="text-[11px] font-bold text-on-ink-muted uppercase tracking-[0.18em] mb-5">
               Контакти
@@ -164,7 +162,9 @@ export async function Footer() {
           </div>
         </div>
 
-        <p className="mt-8 text-xs text-on-ink-muted">© {new Date().getFullYear()} Всі права захищені.</p>
+        <p className="mt-8 text-xs text-on-ink-muted">
+          © {new Date().getFullYear()} Всі права захищені.
+        </p>
       </div>
     </footer>
   )

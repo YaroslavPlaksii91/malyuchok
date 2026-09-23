@@ -2,6 +2,7 @@
 
 import { useCart } from '@/store/cartStore'
 import { useCartSync } from '@/hooks/useCartSync'
+import { useHydrated } from '@/hooks/useHydrated'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
@@ -10,8 +11,10 @@ import { Trash2, Plus, Minus, ShoppingBag, ArrowRight, ChevronLeft } from 'lucid
 const DELIVERY_COST = 150
 
 export default function CartPage() {
+  const hydrated = useHydrated()
   const items = useCart((s) => s.items)
-  const { removeItem, updateQuantity } = useCart()
+  const removeItem = useCart((s) => s.removeItem)
+  const updateQuantity = useCart((s) => s.updateQuantity)
   const totalPrice = useCart((s) =>
     s.items.filter((i) => !i.unavailable).reduce((sum, i) => sum + i.price * i.quantity, 0),
   )
@@ -19,6 +22,8 @@ export default function CartPage() {
   useCartSync()
 
   const total = totalPrice + DELIVERY_COST
+
+  if (!hydrated) return <div className="min-h-[60vh]" />
 
   if (!items.length) {
     return (
@@ -38,7 +43,6 @@ export default function CartPage() {
   return (
     <>
       <div className="max-w-7xl mx-auto px-6 py-10 pb-40 lg:pb-10">
-        {/* Header */}
         <div className="flex items-center gap-3 mb-8">
           <ShoppingBag className="w-6 h-6 text-primary-graphic" />
           <h1 className="text-2xl font-black text-foreground">Кошик</h1>
@@ -46,14 +50,12 @@ export default function CartPage() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* LEFT — items list */}
           <div className="lg:col-span-2 flex flex-col gap-3">
             {items.map((item) => (
               <div
                 key={item.id}
                 className="flex items-center gap-4 bg-card border border-border rounded-2xl p-4 shadow-sm"
               >
-                {/* Image */}
                 <div className="w-20 h-20 rounded-xl overflow-hidden bg-surface-subtle border border-border flex-shrink-0">
                   {item.image ? (
                     <Image
@@ -70,7 +72,6 @@ export default function CartPage() {
                   )}
                 </div>
 
-                {/* Info */}
                 <div className="flex-1 min-w-0">
                   {item.brand && (
                     <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-[0.1em] mb-0.5">
@@ -89,7 +90,6 @@ export default function CartPage() {
                   )}
                 </div>
 
-                {/* Quantity stepper */}
                 <div className="flex items-center gap-1.5 flex-shrink-0">
                   <Button
                     variant="outline"
@@ -114,7 +114,6 @@ export default function CartPage() {
                   </Button>
                 </div>
 
-                {/* Remove */}
                 <Button
                   variant="ghost"
                   size="icon"
@@ -127,7 +126,6 @@ export default function CartPage() {
               </div>
             ))}
 
-            {/* Continue shopping */}
             <Link
               href="/catalog"
               className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors duration-200 mt-2 w-fit"
@@ -137,12 +135,10 @@ export default function CartPage() {
             </Link>
           </div>
 
-          {/* RIGHT — summary card (desktop) */}
           <div className="lg:col-span-1 hidden lg:block">
             <div className="bg-card border border-border rounded-2xl p-6 sticky top-24">
               <h2 className="text-base font-black text-foreground mb-5">Ваше замовлення</h2>
 
-              {/* Line items */}
               <div className="flex flex-col gap-2 mb-5">
                 {items.map((item) => (
                   <div key={item.id} className="flex items-center justify-between gap-2 text-sm">
@@ -152,8 +148,12 @@ export default function CartPage() {
                         <span className="text-muted-foreground"> × {item.quantity}</span>
                       )}
                     </span>
-                    <span className={`font-semibold shrink-0 ${item.unavailable ? 'text-destructive' : 'text-foreground'}`}>
-                      {item.unavailable ? 'Немає' : `${(item.price * item.quantity).toLocaleString('uk-UA')} ₴`}
+                    <span
+                      className={`font-semibold shrink-0 ${item.unavailable ? 'text-destructive' : 'text-foreground'}`}
+                    >
+                      {item.unavailable
+                        ? 'Немає'
+                        : `${(item.price * item.quantity).toLocaleString('uk-UA')} ₴`}
                     </span>
                   </div>
                 ))}
@@ -189,7 +189,12 @@ export default function CartPage() {
                 </p>
               )}
 
-              <Button asChild={!hasUnavailable} disabled={hasUnavailable} className="w-full rounded-xl font-bold" size="lg">
+              <Button
+                asChild={!hasUnavailable}
+                disabled={hasUnavailable}
+                className="w-full rounded-xl font-bold"
+                size="lg"
+              >
                 {hasUnavailable ? (
                   <span>Оформити замовлення</span>
                 ) : (
@@ -204,7 +209,6 @@ export default function CartPage() {
         </div>
       </div>
 
-      {/* Mobile sticky summary bar */}
       <div className="fixed bottom-0 left-0 right-0 z-40 lg:hidden bg-card/95 backdrop-blur-sm border-t border-border shadow-lg">
         <div className="px-4 py-3">
           <div className="flex items-center justify-between mb-3">
@@ -215,7 +219,12 @@ export default function CartPage() {
               {total.toLocaleString('uk-UA')} ₴
             </span>
           </div>
-          <Button asChild={!hasUnavailable} disabled={hasUnavailable} className="w-full rounded-xl font-bold" size="lg">
+          <Button
+            asChild={!hasUnavailable}
+            disabled={hasUnavailable}
+            className="w-full rounded-xl font-bold"
+            size="lg"
+          >
             {hasUnavailable ? (
               <span>Оформити замовлення</span>
             ) : (

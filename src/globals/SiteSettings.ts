@@ -51,5 +51,11 @@ export const SiteSettings: GlobalConfig = {
       type: 'text',
       label: 'TikTok URL',
     },
+    {
+      name: 'ogImage',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'Картинка для соцмереж (рекомендовано 1200×630)',
+    },
   ],
 }

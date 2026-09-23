@@ -1,6 +1,7 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
+import { useHydrated } from '@/hooks/useHydrated'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
@@ -62,7 +63,25 @@ const sectionTitleClass = 'text-[11px] font-bold text-primary-text uppercase tra
 const radioClass =
   'flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition-colors duration-200'
 
+function loadSavedForm(): FormData {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY)
+    if (!saved) return defaultForm
+    const data = JSON.parse(saved) as Partial<FormData>
+    if (data.delivery && !(data.delivery in DELIVERY_COSTS)) delete data.delivery
+    if (data.payment && !PAYMENT_OPTIONS.some((o) => o.value === data.payment)) delete data.payment
+    return { ...defaultForm, ...data }
+  } catch {
+    return defaultForm
+  }
+}
+
 export default function CheckoutPage() {
+  const hydrated = useHydrated()
+  return hydrated ? <CheckoutForm /> : <div className="min-h-[60vh]" />
+}
+
+function CheckoutForm() {
   const router = useRouter()
   const items = useCart((s) => s.items)
   const hasUnavailable = items.some((i) => i.unavailable)
@@ -70,33 +89,20 @@ export default function CheckoutPage() {
     s.items.filter((i) => !i.unavailable).reduce((sum, i) => sum + i.price * i.quantity, 0),
   )
   useCartSync()
-  const { clearCart } = useCart()
+  const clearCart = useCart((s) => s.clearCart)
 
-  const [form, setForm] = useState<FormData>(defaultForm)
+  const [form, setForm] = useState<FormData>(loadSavedForm)
   const [errors, setErrors] = useState<FormErrors>({})
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [serverError, setServerError] = useState('')
   const [npCity, setNpCity] = useState('')
   const [npWarehouse, setNpWarehouse] = useState('')
+  const formRef = useRef<HTMLFormElement>(null)
 
   const deliveryCost = DELIVERY_COSTS[form.delivery]
   const total = totalPrice + deliveryCost
 
-  // Load saved form from localStorage
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY)
-      if (saved) {
-        const data = JSON.parse(saved) as Partial<FormData>
-        if (data.delivery && !(data.delivery in DELIVERY_COSTS)) delete data.delivery
-        if (data.payment && !PAYMENT_OPTIONS.some((o) => o.value === data.payment)) delete data.payment
-        setForm((prev) => ({ ...prev, ...data }))
-      }
-    } catch {}
-  }, [])
-
-  // Auto-save form changes
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(form))
@@ -113,9 +119,16 @@ export default function CheckoutPage() {
     if (!form.name.trim()) errs.name = "Вкажіть ваше ім'я"
     if (!form.phone.trim()) errs.phone = 'Вкажіть номер телефону'
     else if (!normalizeUaPhone(form.phone)) errs.phone = PHONE_ERROR
-    if (form.delivery === 'nova-poshta' && (!npCity || !npWarehouse)) errs.city = 'Оберіть місто та відділення'
+    if (form.delivery === 'nova-poshta' && (!npCity || !npWarehouse))
+      errs.city = 'Оберіть місто та відділення'
     setErrors(errs)
-    return Object.keys(errs).length === 0
+    const valid = Object.keys(errs).length === 0
+    if (!valid) {
+      requestAnimationFrame(() => {
+        formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
+      })
+    }
+    return valid
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -168,7 +181,9 @@ export default function CheckoutPage() {
       <div className="max-w-7xl mx-auto px-6 py-32 text-center">
         <div className="text-6xl mb-6 select-none">🛒</div>
         <h1 className="text-2xl font-black text-foreground mb-2">Кошик порожній</h1>
-        <p className="text-muted-foreground mb-8 text-sm">Додайте товари, щоб оформити замовлення</p>
+        <p className="text-muted-foreground mb-8 text-sm">
+          Додайте товари, щоб оформити замовлення
+        </p>
         <Button asChild size="lg" className="rounded-xl font-bold px-8">
           <Link href="/catalog">До магазину</Link>
         </Button>
@@ -178,7 +193,6 @@ export default function CheckoutPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-6 py-12">
-      {/* Breadcrumb */}
       <Link
         href="/cart"
         className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors duration-200 mb-8 w-fit"
@@ -192,11 +206,9 @@ export default function CheckoutPage() {
       </p>
       <h1 className="text-3xl font-black text-foreground mb-10">Оформлення замовлення</h1>
 
-      <form onSubmit={handleSubmit} noValidate>
+      <form ref={formRef} onSubmit={handleSubmit} noValidate>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* LEFT — form sections */}
           <div className="lg:col-span-2 flex flex-col gap-6">
-            {/* Step 1: Contact */}
             <div className={sectionClass}>
               <p className={sectionTitleClass}>01 — Контактні дані</p>
               <div className="flex flex-col gap-4">
@@ -207,13 +219,18 @@ export default function CheckoutPage() {
                   <Input
                     id="name"
                     type="text"
+                    autoComplete="name"
+                    maxLength={100}
                     value={form.name}
                     onChange={(e) => set('name', e.target.value)}
                     placeholder="Олена Коваленко"
                     aria-invalid={errors.name ? true : undefined}
+                    aria-describedby={errors.name ? 'name-error' : undefined}
                   />
                   {errors.name && (
-                    <p className="text-xs text-destructive mt-1">{errors.name}</p>
+                    <p id="name-error" role="alert" className="text-xs text-destructive mt-1">
+                      {errors.name}
+                    </p>
                   )}
                 </div>
                 <div>
@@ -225,9 +242,12 @@ export default function CheckoutPage() {
                     value={form.phone}
                     onChange={(v) => set('phone', v)}
                     invalid={Boolean(errors.phone)}
+                    describedBy={errors.phone ? 'phone-error' : undefined}
                   />
                   {errors.phone && (
-                    <p className="text-xs text-destructive mt-1">{errors.phone}</p>
+                    <p id="phone-error" role="alert" className="text-xs text-destructive mt-1">
+                      {errors.phone}
+                    </p>
                   )}
                 </div>
                 <div>
@@ -237,6 +257,8 @@ export default function CheckoutPage() {
                   <Input
                     id="email"
                     type="email"
+                    autoComplete="email"
+                    maxLength={200}
                     value={form.email}
                     onChange={(e) => set('email', e.target.value)}
                     placeholder="email@example.com"
@@ -245,11 +267,9 @@ export default function CheckoutPage() {
               </div>
             </div>
 
-            {/* Step 2: Delivery */}
             <div className={sectionClass}>
               <p className={sectionTitleClass}>02 — Доставка</p>
 
-              {/* Nova Poshta branch selector */}
               {form.delivery === 'nova-poshta' && (
                 <div className="mb-5">
                   <NovaPoshtaSelect
@@ -279,7 +299,11 @@ export default function CheckoutPage() {
                         : 'border-border hover:border-primary/40'
                     }`}
                   >
-                    <RadioGroupItem id={`delivery-${opt.value}`} value={opt.value} className="mt-0.5" />
+                    <RadioGroupItem
+                      id={`delivery-${opt.value}`}
+                      value={opt.value}
+                      className="mt-0.5"
+                    />
                     <span className="flex-1">
                       <span className="text-sm font-semibold text-foreground block">
                         {opt.label}
@@ -293,7 +317,6 @@ export default function CheckoutPage() {
               </RadioGroup>
             </div>
 
-            {/* Step 3: Payment */}
             <div className={sectionClass}>
               <p className={sectionTitleClass}>03 — Оплата</p>
               <RadioGroup
@@ -311,7 +334,11 @@ export default function CheckoutPage() {
                         : 'border-border hover:border-primary/40'
                     }`}
                   >
-                    <RadioGroupItem id={`payment-${opt.value}`} value={opt.value} className="mt-0.5" />
+                    <RadioGroupItem
+                      id={`payment-${opt.value}`}
+                      value={opt.value}
+                      className="mt-0.5"
+                    />
                     <span className="flex-1">
                       <span className="text-sm font-semibold text-foreground block">
                         {opt.label}
@@ -325,7 +352,6 @@ export default function CheckoutPage() {
               </RadioGroup>
             </div>
 
-            {/* Step 4: Notes */}
             <div className={sectionClass}>
               <p className={sectionTitleClass}>04 — Примітки</p>
               <Label className={labelClass} htmlFor="notes">
@@ -342,12 +368,10 @@ export default function CheckoutPage() {
             </div>
           </div>
 
-          {/* RIGHT — sticky order summary */}
           <div className="lg:col-span-1">
             <div className="bg-card border border-border rounded-2xl p-6 sticky top-24">
               <p className={sectionTitleClass}>Ваше замовлення</p>
 
-              {/* Items */}
               <div className="flex flex-col gap-3 mb-5">
                 {items.map((item) => (
                   <div key={item.id} className="flex items-center gap-3">
@@ -371,7 +395,9 @@ export default function CheckoutPage() {
                       <p className="text-xs text-muted-foreground">× {item.quantity}</p>
                     </div>
                     {item.unavailable ? (
-                      <p className="text-xs font-bold text-destructive shrink-0">Немає в наявності</p>
+                      <p className="text-xs font-bold text-destructive shrink-0">
+                        Немає в наявності
+                      </p>
                     ) : (
                       <p className="text-sm font-bold text-foreground shrink-0">
                         {(item.price * item.quantity).toLocaleString('uk-UA')} ₴
@@ -381,7 +407,6 @@ export default function CheckoutPage() {
                 ))}
               </div>
 
-              {/* Totals */}
               <div className="border-t border-border pt-4 mb-5 space-y-2">
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-muted-foreground">Підсумок</span>
@@ -407,13 +432,16 @@ export default function CheckoutPage() {
               </div>
 
               {serverError && (
-                <p className="text-sm text-destructive bg-destructive/8 rounded-xl px-4 py-2 mb-4">
+                <p
+                  role="alert"
+                  className="text-sm text-destructive bg-destructive/8 rounded-xl px-4 py-2 mb-4"
+                >
                   {serverError}
                 </p>
               )}
 
               {hasUnavailable && (
-                <p className="text-xs text-destructive mb-3">
+                <p role="alert" className="text-xs text-destructive mb-3">
                   Деяких товарів немає в наявності — видаліть їх у кошику, щоб продовжити.
                 </p>
               )}

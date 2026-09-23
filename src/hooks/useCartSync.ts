@@ -12,7 +12,15 @@ export function useCartSync() {
   useEffect(() => {
     if (!ids) return
     const controller = new AbortController()
-    const params = new URLSearchParams({ 'where[id][in]': ids, depth: '0', limit: '100', pagination: 'false' })
+    const params = new URLSearchParams({
+      'where[id][in]': ids,
+      'select[title]': 'true',
+      'select[price]': 'true',
+      'select[inStock]': 'true',
+      depth: '0',
+      limit: '100',
+      pagination: 'false',
+    })
     fetch(`/api/products?${params}`, { signal: controller.signal })
       .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
       .then((data: { docs: ProductDoc[] }) => {

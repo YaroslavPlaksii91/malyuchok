@@ -15,6 +15,7 @@ const LIMITS: Record<string, { max: number; windowMs: number }> = {
   '/api/products': { max: 120, windowMs: 60 * 1000 },
   '/api/users/login': { max: 20, windowMs: 15 * 60 * 1000 },
   '/api/users/forgot-password': { max: 5, windowMs: 60 * 60 * 1000 },
+  '/api/graphql': { max: 30, windowMs: 60 * 1000 },
 }
 
 const MAX_TRACKED_IPS = 20000
@@ -104,5 +105,6 @@ export const config = {
         { type: 'header', key: 'purpose', value: 'prefetch' },
       ],
     },
+    '/api/:path*',
   ],
 }

@@ -12,9 +12,7 @@ export async function HeroSection() {
   const hero = await fetchHero()
 
   const bgImage =
-    hero.backgroundImage && typeof hero.backgroundImage !== 'number'
-      ? hero.backgroundImage
-      : null
+    hero.backgroundImage && typeof hero.backgroundImage !== 'number' ? hero.backgroundImage : null
 
   const heading = hero.heading || ''
   const subheading = hero.subheading || ''
@@ -26,12 +24,10 @@ export async function HeroSection() {
     <section
       className="relative overflow-hidden"
       style={{
-        background:
-          'radial-gradient(120% 100% at 85% 10%, #FFE3CF 0%, #FFF8F1 55%)',
+        background: 'radial-gradient(120% 100% at 85% 10%, #FFE3CF 0%, #FFF8F1 55%)',
       }}
     >
       <div className="max-w-7xl mx-auto px-6 py-10 lg:py-14 flex flex-col lg:flex-row lg:items-start gap-10 lg:gap-14">
-        {/* Left: copy */}
         <div className="flex-1 lg:max-w-[520px] lg:pt-2">
           {hero.badge && (
             <div className="inline-flex items-center gap-2 bg-peach-deep text-accent-foreground font-extrabold text-xs px-3.5 py-[7px] rounded-full mb-5">
@@ -80,7 +76,6 @@ export async function HeroSection() {
           )}
         </div>
 
-        {/* Right: image */}
         <div className="flex-1 relative w-full">
           <div className="relative w-full h-[280px] sm:h-[400px] lg:h-[520px] rounded-[28px] lg:rounded-[32px] overflow-hidden border-[6px] lg:border-[7px] border-white shadow-[0_30px_54px_-18px_rgba(180,100,60,0.4)] bg-peach-deep">
             {imageUrl ? (

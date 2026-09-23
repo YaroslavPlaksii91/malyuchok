@@ -587,6 +587,7 @@ export interface SiteSetting {
   instagram?: string | null;
   facebook?: string | null;
   tiktok?: string | null;
+  ogImage?: (number | null) | Media;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -708,6 +709,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   instagram?: T;
   facebook?: T;
   tiktok?: T;
+  ogImage?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

@@ -1,6 +1,7 @@
 import { cachedFind } from '@/lib/payload-cache'
 import { ProductCard } from '@/components/ProductCard'
 import { toProductCardProps } from '@/lib/productCard'
+import { PRODUCT_CARD_SELECT } from '@/lib/productQuery'
 
 interface Props {
   categoryId: number
@@ -10,32 +11,27 @@ interface Props {
 const LIMIT = 4
 
 export async function RelatedProducts({ categoryId, excludeProductId }: Props) {
-
-  // Primary: products from the same category (excluding the current one)
   const { docs: sameCategory } = await cachedFind({
     collection: 'products',
     where: {
-      and: [
-        { category: { equals: categoryId } },
-        { id: { not_equals: excludeProductId } },
-      ],
+      and: [{ category: { equals: categoryId } }, { id: { not_equals: excludeProductId } }],
     },
     limit: LIMIT,
-    depth: 2,
+    select: PRODUCT_CARD_SELECT,
+    depth: 1,
     sort: '-createdAt',
   })
 
   let products = sameCategory
 
-  // Fallback: if the category has fewer than LIMIT items, top up with other
-  // products so the block stays useful (same category still comes first).
   if (products.length < LIMIT) {
     const excludeIds = [excludeProductId, ...products.map((p) => p.id)]
     const { docs: extra } = await cachedFind({
       collection: 'products',
       where: { id: { not_in: excludeIds } },
       limit: LIMIT - products.length,
-      depth: 2,
+      select: PRODUCT_CARD_SELECT,
+      depth: 1,
       sort: '-createdAt',
     })
     products = [...products, ...extra]

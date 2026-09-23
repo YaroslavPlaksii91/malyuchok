@@ -4,7 +4,16 @@ import { FilterSidebar } from '@/components/CatalogFilters'
 import { SortBar } from '@/components/SortBar'
 import { toProductCardProps } from '@/lib/productCard'
 import { resolveSort } from '@/lib/sort'
-import type { Category, Brand } from '@/payload-types'
+import {
+  PRODUCTS_PER_PAGE,
+  PRODUCT_CARD_SELECT,
+  buildProductWhere,
+  parsePage,
+  parseProductFilters,
+} from '@/lib/productQuery'
+import { Pagination, pageHref } from '@/components/Pagination'
+import { notFound } from 'next/navigation'
+import type { Metadata } from 'next'
 import type { Where } from 'payload'
 import Link from 'next/link'
 import { Suspense } from 'react'
@@ -19,55 +28,69 @@ interface Props {
     maxPrice?: string
     inStock?: string
     q?: string
+    page?: string
   }>
 }
 
-export const metadata = { title: 'Каталог' }
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const page = parsePage((await searchParams).page)
+  return {
+    title: page > 1 ? `Каталог — сторінка ${page}` : 'Каталог',
+    description:
+      'Каталог дитячих товарів: коляски, велосипеди, самокати, автокрісла. Фільтри за брендом, ціною та наявністю.',
+    alternates: { canonical: pageHref('/catalog', {}, page) },
+  }
+}
 
 export default async function CatalogPage({ searchParams }: Props) {
-  const { category, condition, sort, brand: brandSlug, minPrice, maxPrice, inStock, q } =
-    await searchParams
+  const params = await searchParams
+  const { category, sort } = params
+  const filters = parseProductFilters(params)
+  const page = parsePage(params.page)
 
   const [{ docs: allBrands }, { docs: allCategories }] = await Promise.all([
     cachedFind({ collection: 'brands', limit: 50, depth: 0 }),
     cachedFind({ collection: 'categories', limit: 50, depth: 0, sort: '_order' }),
   ])
 
-  const brandsForFilter = (allBrands as Brand[]).flatMap((b) => (b.slug ? [{ name: b.name, slug: b.slug }] : []))
-  const categoriesForFilter = (allCategories as Category[]).flatMap((c) => (c.slug ? [{ name: c.name, slug: c.slug }] : []))
+  const brandsForFilter = allBrands.flatMap((b) => (b.slug ? [{ name: b.name, slug: b.slug }] : []))
+  const categoriesForFilter = allCategories.flatMap((c) =>
+    c.slug ? [{ name: c.name, slug: c.slug }] : [],
+  )
 
-  const andClauses: Where[] = []
-  if (category) {
-    const cat = (allCategories as Category[]).find((c) => c.slug === category)
-    if (cat) andClauses.push({ category: { equals: cat.id } })
-  }
-  if (brandSlug) {
-    const matched = (allBrands as Brand[]).find((b) => b.slug === brandSlug)
-    if (matched) andClauses.push({ brand: { equals: matched.id } })
-  }
-  if (minPrice) andClauses.push({ price: { greater_than_equal: Number(minPrice) } })
-  if (maxPrice) andClauses.push({ price: { less_than_equal: Number(maxPrice) } })
-  if (inStock === '1') andClauses.push({ inStock: { equals: true } })
-  if (condition === 'new' || condition === 'used') andClauses.push({ condition: { equals: condition } })
-  if (q?.trim()) andClauses.push({ title: { like: q.trim() } })
+  const selectedCategory = category ? allCategories.find((c) => c.slug === category) : undefined
+  const base: Where[] = selectedCategory ? [{ category: { equals: selectedCategory.id } }] : []
 
-  const { docs: products } = await cachedFind({
+  const {
+    docs: products,
+    totalDocs,
+    totalPages,
+  } = await cachedFind({
     collection: 'products',
-    where: andClauses.length > 0 ? { and: andClauses } : undefined,
-    limit: 48,
-    depth: 2,
+    where: buildProductWhere(filters, allBrands, base),
+    select: PRODUCT_CARD_SELECT,
+    limit: PRODUCTS_PER_PAGE,
+    page,
+    depth: 1,
     sort: resolveSort(sort),
   })
+  if (page > 1 && page > totalPages) notFound()
 
   return (
     <div className="max-w-7xl mx-auto px-6 py-10">
-      <nav className="flex items-center gap-2 text-xs text-muted-foreground mb-8">
+      <nav
+        aria-label="Хлібні крихти"
+        className="flex items-center gap-2 text-xs text-muted-foreground mb-4"
+      >
         <Link href="/" className="hover:text-foreground transition-colors">
           Головна
         </Link>
-        <span>/</span>
-        <span className="text-foreground">Каталог</span>
+        <span aria-hidden="true">/</span>
+        <span className="text-foreground" aria-current="page">
+          Каталог
+        </span>
       </nav>
+      <h1 className="text-3xl font-black text-foreground mb-8">Каталог</h1>
 
       <div className="flex flex-col lg:flex-row gap-6 lg:gap-10 items-start">
         <Suspense>
@@ -77,26 +100,29 @@ export default async function CatalogPage({ searchParams }: Props) {
             basePath="/catalog"
             showCategory
             currentCategory={category}
-            currentBrand={brandSlug}
-            currentMinPrice={minPrice ? Number(minPrice) : undefined}
-            currentMaxPrice={maxPrice ? Number(maxPrice) : undefined}
-            currentInStock={inStock === '1'}
-            currentCondition={condition === 'new' || condition === 'used' ? condition : undefined}
+            currentBrand={filters.brandSlug}
+            currentMinPrice={filters.minPrice}
+            currentMaxPrice={filters.maxPrice}
+            currentInStock={filters.inStock}
+            currentCondition={filters.condition}
           />
         </Suspense>
 
         <div className="flex-1 min-w-0">
-          {q?.trim() && (
-            <div className="mb-4 text-sm text-muted-foreground">
+          {filters.query && (
+            <div className="mb-4 text-sm text-muted-foreground" role="status">
               Результати пошуку:{' '}
-              <span className="font-semibold text-foreground">«{q.trim()}»</span>
-              <Link href="/catalog" className="ml-3 text-xs underline underline-offset-2 hover:text-foreground transition-colors">
+              <span className="font-semibold text-foreground">«{filters.query}»</span>
+              <Link
+                href="/catalog"
+                className="ml-3 text-xs underline underline-offset-2 hover:text-foreground transition-colors"
+              >
                 Скинути
               </Link>
             </div>
           )}
           <Suspense>
-            <SortBar count={products.length} currentSort={sort ?? 'newest'} />
+            <SortBar count={totalDocs} currentSort={sort ?? 'newest'} />
           </Suspense>
 
           {products.length === 0 ? (
@@ -114,6 +140,12 @@ export default async function CatalogPage({ searchParams }: Props) {
               ))}
             </div>
           )}
+          <Pagination
+            basePath="/catalog"
+            searchParams={params}
+            page={page}
+            totalPages={totalPages}
+          />
         </div>
       </div>
     </div>

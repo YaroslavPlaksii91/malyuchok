@@ -10,9 +10,10 @@ interface Props {
     brand: string
     image?: string
   }
+  disabled?: boolean
 }
 
-export function StickyCartBar({ product }: Props) {
+export function StickyCartBar({ product, disabled = false }: Props) {
   return (
     <div className="fixed bottom-0 left-0 right-0 z-40 lg:hidden bg-card/95 backdrop-blur-sm border-t border-border shadow-lg safe-area-inset-bottom">
       <div className="flex items-center gap-4 px-4 py-3 max-w-lg mx-auto">
@@ -24,6 +25,7 @@ export function StickyCartBar({ product }: Props) {
         </div>
         <AddToCartButton
           product={product}
+          disabled={disabled}
           size="default"
           className="rounded-xl font-bold shrink-0 px-6"
         />
