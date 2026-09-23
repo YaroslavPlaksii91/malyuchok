@@ -11,6 +11,7 @@ export async function fetchSettings() {
 export interface Requisites {
   legalName: string | null
   taxCode: string | null
+  legalAddress: string | null
   address: string | null
   phone: string | null
   email: string | null
@@ -21,6 +22,7 @@ export async function fetchRequisites(): Promise<Requisites> {
   return {
     legalName: settings?.legalName || null,
     taxCode: settings?.taxCode || null,
+    legalAddress: settings?.legalAddress || null,
     address: settings?.address || null,
     phone: settings?.phone || null,
     email: settings?.email || null,
@@ -30,8 +32,9 @@ export async function fetchRequisites(): Promise<Requisites> {
 export function requisiteLines(r: Requisites): string[] {
   return [
     r.legalName,
-    r.taxCode && `Ідентифікаційний код: ${r.taxCode}`,
-    r.address && `Адреса: ${r.address}`,
+    r.taxCode && `РНОКПП: ${r.taxCode}`,
+    r.legalAddress && `Місце реєстрації та проживання: ${r.legalAddress}`,
+    r.address && `Адреса магазину: ${r.address}`,
     r.phone && `Телефон: ${r.phone}`,
     r.email && `Електронна пошта: ${r.email}`,
   ].filter((line): line is string => Boolean(line))

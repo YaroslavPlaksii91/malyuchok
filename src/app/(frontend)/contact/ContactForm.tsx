@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
@@ -139,6 +140,14 @@ export function ContactForm() {
       <Button type="submit" disabled={submitting} size="lg" className="rounded-xl font-bold">
         {submitting ? 'Надсилаємо...' : 'Надіслати повідомлення'}
       </Button>
+
+      <p className="text-xs text-muted-foreground">
+        Як ми обробляємо ваші дані, описано в{' '}
+        <Link href="/privacy" className="underline hover:text-foreground">
+          Політиці конфіденційності
+        </Link>
+        .
+      </p>
     </form>
   )
 }

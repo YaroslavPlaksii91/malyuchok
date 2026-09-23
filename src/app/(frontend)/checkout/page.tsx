@@ -456,7 +456,15 @@ function CheckoutForm() {
               </Button>
 
               <p className="text-[11px] text-muted-foreground mt-3 text-center leading-relaxed">
-                Менеджер зателефонує для підтвердження замовлення
+                Натискаючи «Підтвердити замовлення», ви приймаєте умови{' '}
+                <Link href="/offer" className="underline hover:text-foreground">
+                  Публічної оферти
+                </Link>{' '}
+                та підтверджуєте, що ознайомилися з{' '}
+                <Link href="/privacy" className="underline hover:text-foreground">
+                  Політикою конфіденційності
+                </Link>
+                . Менеджер зателефонує для підтвердження замовлення.
               </p>
             </div>
           </div>

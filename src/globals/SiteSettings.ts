@@ -14,7 +14,7 @@ export const SiteSettings: GlobalConfig = {
     {
       name: 'address',
       type: 'text',
-      label: 'Адреса',
+      label: 'Фактична адреса магазину',
     },
     {
       name: 'email',
@@ -24,12 +24,17 @@ export const SiteSettings: GlobalConfig = {
     {
       name: 'legalName',
       type: 'text',
-      label: 'Юридична назва (ФОП ПІБ або назва ТОВ)',
+      label: "ФОП (прізвище, ім'я, по батькові)",
     },
     {
       name: 'taxCode',
       type: 'text',
-      label: 'Ідентифікаційний код (РНОКПП або ЄДРПОУ)',
+      label: 'РНОКПП',
+    },
+    {
+      name: 'legalAddress',
+      type: 'text',
+      label: 'Місце реєстрації та фактичного проживання ФОП',
     },
     {
       name: 'workingHours',

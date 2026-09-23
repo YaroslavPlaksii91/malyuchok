@@ -583,6 +583,7 @@ export interface SiteSetting {
   email?: string | null;
   legalName?: string | null;
   taxCode?: string | null;
+  legalAddress?: string | null;
   workingHours?: string | null;
   instagram?: string | null;
   facebook?: string | null;
@@ -705,6 +706,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   email?: T;
   legalName?: T;
   taxCode?: T;
+  legalAddress?: T;
   workingHours?: T;
   instagram?: T;
   facebook?: T;

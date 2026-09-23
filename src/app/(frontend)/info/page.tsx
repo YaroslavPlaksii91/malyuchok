@@ -9,14 +9,13 @@ import {
   CreditCard,
   MapPin,
   Package,
-  AlertCircle,
   CheckCircle2,
 } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Доставка та оплата',
   description:
-    'Доставка Новою Поштою по Україні, самовивіз у Збаражі, оплата при отриманні, обмін і повернення протягом 14 днів.',
+    'Доставка Новою Поштою по Україні, самовивіз у Збаражі, оплата при отриманні, повернення протягом 14 днів.',
   alternates: { canonical: '/info' },
 }
 
@@ -35,7 +34,7 @@ const faq = [
   },
   {
     q: 'Яка гарантія на товари?',
-    a: 'На нові товари ми за законом відповідаємо за недоліки протягом 2 років з дня отримання, на вживані — протягом 1 року. Додатково на нові товари діє гарантія виробника: її термін залежить від бренду та вказаний у гарантійному талоні.',
+    a: 'На нові товари діє гарантія виробника: її строк вказаний у гарантійному талоні. На вживані товари ми даємо гарантію 1 місяць з дня отримання.',
   },
   {
     q: 'Чи можна замовити товар під час акції та отримати пізніше?',
@@ -162,15 +161,13 @@ export default function InfoPage() {
             <h2 className="text-2xl font-black text-foreground">Обмін та повернення</h2>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="p-6 rounded-2xl border border-border bg-card">
               <h3 className="font-black text-foreground mb-4">Умови повернення</h3>
               <ul className="flex flex-col gap-3">
                 {[
-                  'Відмова від замовлення протягом 14 днів з дня отримання, без пояснення причин',
-                  'Збережено товарний вигляд, комплектація та оригінальне пакування',
-                  'Підтвердження покупки — чек, накладна або номер замовлення',
-                  'Витрати на зворотну пересилку несе покупець (крім товару неналежної якості)',
+                  'Повернення протягом 14 днів з дня отримання, без пояснення причин',
+                  'Товар має бути в незміненому стані',
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-primary-graphic shrink-0 mt-0.5" />
@@ -184,9 +181,9 @@ export default function InfoPage() {
               <h3 className="font-black text-foreground mb-4">Як оформити повернення</h3>
               <ol className="flex flex-col gap-3">
                 {[
-                  'Зателефонуйте або напишіть нам — погодимо деталі',
-                  'Відправте товар Новою Поштою на нашу адресу',
-                  'Повертаємо кошти протягом 14 днів з дня отримання товару',
+                  'Зателефонуйте або напишіть нам — скажемо, куди і як відправити товар',
+                  'Відправте товар погодженим способом',
+                  'Повертаємо кошти протягом 14 днів з дня, коли отримаємо товар',
                 ].map((item, i) => (
                   <li key={item} className="flex items-start gap-3">
                     <span className="w-6 h-6 rounded-full bg-primary/10 text-primary-text text-xs font-black flex items-center justify-center shrink-0 mt-0.5">
@@ -197,21 +194,6 @@ export default function InfoPage() {
                 ))}
               </ol>
             </div>
-          </div>
-
-          <div className="flex items-start gap-3 p-4 rounded-2xl bg-amber-50 border border-amber-200">
-            <AlertCircle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
-            <p className="text-sm text-amber-800">
-              <span className="font-bold">Зверніть увагу:</span> з гігієнічних міркувань не
-              повертаються товари в розпечатаній упаковці — соски, пустушки, пляшечки для годування,
-              молоковідсмоктувачі, горщики, натільна та постільна білизна. Те саме стосується
-              товарів, виготовлених на індивідуальне замовлення. Якщо товар має недолік, ці
-              обмеження не діють —{' '}
-              <Link href="/offer" className="font-bold underline">
-                див. оферту
-              </Link>
-              .
-            </p>
           </div>
         </section>
 
