@@ -8,7 +8,6 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Trash2, Plus, Minus, ShoppingBag, ArrowRight, ChevronLeft } from 'lucide-react'
 
-const DELIVERY_COST = 150
 
 export default function CartPage() {
   const hydrated = useHydrated()
@@ -21,7 +20,6 @@ export default function CartPage() {
   const hasUnavailable = useCart((s) => s.items.some((i) => i.unavailable))
   useCartSync()
 
-  const total = totalPrice + DELIVERY_COST
 
   if (!hydrated) return <div className="min-h-[60vh]" />
 
@@ -168,20 +166,16 @@ export default function CartPage() {
                 </div>
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-muted-foreground">Доставка</span>
-                  <span className="font-semibold text-foreground">~{DELIVERY_COST} ₴</span>
+                  <span className="font-semibold text-foreground">За тарифами перевізника</span>
                 </div>
               </div>
 
               <div className="flex items-center justify-between mb-6">
                 <span className="font-black text-foreground">Разом</span>
                 <span className="text-2xl font-black text-primary-text">
-                  {total.toLocaleString('uk-UA')} ₴
+                  {totalPrice.toLocaleString('uk-UA')} ₴
                 </span>
               </div>
-
-              <p className="text-[11px] text-muted-foreground mb-4">
-                * Вартість доставки орієнтовна. Уточнюється при оформленні.
-              </p>
 
               {hasUnavailable && (
                 <p className="text-xs text-destructive mb-3">
@@ -213,10 +207,10 @@ export default function CartPage() {
         <div className="px-4 py-3">
           <div className="flex items-center justify-between mb-3">
             <div className="text-sm text-muted-foreground">
-              Разом <span className="text-[11px]">(+ доставка ~{DELIVERY_COST} ₴)</span>
+              Разом <span className="text-[11px]">(без доставки)</span>
             </div>
             <span className="text-xl font-black text-foreground">
-              {total.toLocaleString('uk-UA')} ₴
+              {totalPrice.toLocaleString('uk-UA')} ₴
             </span>
           </div>
           <Button

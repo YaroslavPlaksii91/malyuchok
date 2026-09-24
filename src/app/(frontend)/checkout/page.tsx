@@ -20,13 +20,8 @@ import { PhoneInput } from '@/components/PhoneInput'
 type DeliveryMethod = 'nova-poshta' | 'pickup'
 type PaymentMethod = 'cash' | 'card'
 
-const DELIVERY_COSTS: Record<DeliveryMethod, number> = {
-  'nova-poshta': 150,
-  pickup: 0,
-}
-
 const DELIVERY_OPTIONS: { value: DeliveryMethod; label: string; desc: string }[] = [
-  { value: 'nova-poshta', label: 'Нова Пошта', desc: 'Доставка 1–3 робочих дні, ~150 ₴' },
+  { value: 'nova-poshta', label: 'Нова Пошта', desc: 'Доставка 1–3 робочих дні, за тарифами перевізника' },
   { value: 'pickup', label: 'Самовивіз', desc: 'Безкоштовно, Збараж' },
 ]
 
@@ -68,7 +63,7 @@ function loadSavedForm(): FormData {
     const saved = localStorage.getItem(STORAGE_KEY)
     if (!saved) return defaultForm
     const data = JSON.parse(saved) as Partial<FormData>
-    if (data.delivery && !(data.delivery in DELIVERY_COSTS)) delete data.delivery
+    if (data.delivery && !DELIVERY_OPTIONS.some((o) => o.value === data.delivery)) delete data.delivery
     if (data.payment && !PAYMENT_OPTIONS.some((o) => o.value === data.payment)) delete data.payment
     return { ...defaultForm, ...data }
   } catch {
@@ -99,9 +94,6 @@ function CheckoutForm() {
   const [npCity, setNpCity] = useState('')
   const [npWarehouse, setNpWarehouse] = useState('')
   const formRef = useRef<HTMLFormElement>(null)
-
-  const deliveryCost = DELIVERY_COSTS[form.delivery]
-  const total = totalPrice + deliveryCost
 
   useEffect(() => {
     try {
@@ -417,9 +409,7 @@ function CheckoutForm() {
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-muted-foreground">Доставка</span>
                   <span className="font-semibold text-foreground">
-                    {deliveryCost === 0
-                      ? 'Безкоштовно'
-                      : `~${deliveryCost.toLocaleString('uk-UA')} ₴`}
+                    {form.delivery === 'pickup' ? 'Безкоштовно' : 'За тарифами перевізника'}
                   </span>
                 </div>
               </div>
@@ -427,7 +417,7 @@ function CheckoutForm() {
               <div className="flex items-center justify-between mb-6">
                 <span className="font-black text-foreground">Разом</span>
                 <span className="text-2xl font-black text-primary-text">
-                  {total.toLocaleString('uk-UA')} ₴
+                  {totalPrice.toLocaleString('uk-UA')} ₴
                 </span>
               </div>
 
