@@ -67,9 +67,9 @@ export async function Footer() {
             </p>
             <nav aria-label="Допомога" className="flex flex-col gap-3">
               {[
-                { href: '/info#delivery', label: 'Доставка та оплата' },
-                { href: '/info#returns', label: 'Обмін та повернення' },
-                { href: '/info#faq', label: 'FAQ' },
+                { href: '/info', label: 'Питання та відповіді' },
+                { href: '/offer', label: 'Публічна оферта' },
+                { href: '/privacy', label: 'Політика конфіденційності' },
               ].map((l) => (
                 <Link
                   key={l.label}
@@ -91,8 +91,6 @@ export async function Footer() {
                 { href: '/about', label: 'Про нас' },
                 { href: '/contact', label: 'Контакти' },
                 { href: '/catalog', label: 'Каталог' },
-                { href: '/offer', label: 'Публічна оферта' },
-                { href: '/privacy', label: 'Політика конфіденційності' },
               ].map((l) => (
                 <Link
                   key={l.href}

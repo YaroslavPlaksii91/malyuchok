@@ -105,6 +105,7 @@ export interface Config {
     'gallery-settings': GallerySetting;
     'about-settings': AboutSetting;
     'why-us-section': WhyUsSection;
+    faq: Faq;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
@@ -112,6 +113,7 @@ export interface Config {
     'gallery-settings': GallerySettingsSelect<false> | GallerySettingsSelect<true>;
     'about-settings': AboutSettingsSelect<false> | AboutSettingsSelect<true>;
     'why-us-section': WhyUsSectionSelect<false> | WhyUsSectionSelect<true>;
+    faq: FaqSelect<false> | FaqSelect<true>;
   };
   locale: null;
   widgets: {
@@ -698,6 +700,28 @@ export interface WhyUsSection {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faq".
+ */
+export interface Faq {
+  id: number;
+  groups?:
+    | {
+        title: string;
+        items?:
+          | {
+              question: string;
+              answer: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings_select".
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
@@ -811,6 +835,28 @@ export interface WhyUsSectionSelect<T extends boolean = true> {
         color?: T;
         title?: T;
         description?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faq_select".
+ */
+export interface FaqSelect<T extends boolean = true> {
+  groups?:
+    | T
+    | {
+        title?: T;
+        items?:
+          | T
+          | {
+              question?: T;
+              answer?: T;
+              id?: T;
+            };
         id?: T;
       };
   updatedAt?: T;

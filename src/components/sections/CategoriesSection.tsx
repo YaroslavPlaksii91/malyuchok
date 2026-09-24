@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react'
 import { cachedFind } from '@/lib/payload-cache'
 import type { Media } from '@/payload-types'
 
-const BG_COLORS = [
+export const CATEGORY_BG_COLORS = [
   'bg-peach-deep',
   'bg-tint-blue-soft',
   'bg-tint-amber-soft',
@@ -63,7 +63,7 @@ export async function CategoriesSection() {
                 href={`/category/${cat.slug}`}
                 className={`relative group overflow-hidden rounded-[26px] ${
                   isBig ? 'col-span-2 row-span-2' : ''
-                } ${!cat.imageUrl ? BG_COLORS[i % BG_COLORS.length] : ''}`}
+                } ${!cat.imageUrl ? CATEGORY_BG_COLORS[i % CATEGORY_BG_COLORS.length] : ''}`}
               >
                 {cat.imageUrl ? (
                   <Image

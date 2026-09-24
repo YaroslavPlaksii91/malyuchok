@@ -95,18 +95,6 @@ export function ProductCard({
         >
           <Heart className={`size-3.5 ${wishlisted ? 'fill-current' : ''}`} />
         </Button>
-
-        {inStock && qty === 0 && (
-          <div className="absolute inset-x-0 bottom-0 z-10 translate-y-full group-hover:translate-y-0 group-focus-within:translate-y-0 transition-transform duration-300">
-            <Button
-              onClick={() => addItem(snapshot)}
-              tabIndex={-1}
-              className="w-full h-auto py-3 rounded-none bg-ink text-white text-sm font-bold gap-2 hover:bg-primary hover:text-primary-foreground"
-            >
-              <ShoppingCart className="size-4" />В кошик
-            </Button>
-          </div>
-        )}
       </div>
 
       <div className="flex flex-col flex-1 p-4 gap-1">

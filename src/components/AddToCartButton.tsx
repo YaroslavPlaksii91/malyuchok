@@ -1,7 +1,9 @@
 'use client'
 
+import Link from 'next/link'
 import { ShoppingCart, Check } from 'lucide-react'
 import { useCart } from '@/store/cartStore'
+import { useHydrated } from '@/hooks/useHydrated'
 import { Button } from '@/components/ui/button'
 import { useEffect, useState } from 'react'
 
@@ -20,6 +22,9 @@ interface Props {
 
 export function AddToCartButton({ product, size = 'default', className, disabled = false }: Props) {
   const addItem = useCart((s) => s.addItem)
+  const storedInCart = useCart((s) => s.items.some((i) => i.id === product.id))
+  const hydrated = useHydrated()
+  const inCart = hydrated && storedInCart
   const [added, setAdded] = useState(false)
 
   useEffect(() => {
@@ -31,6 +36,16 @@ export function AddToCartButton({ product, size = 'default', className, disabled
   const handleAdd = () => {
     addItem(product)
     setAdded(true)
+  }
+
+  if (inCart && !added && !disabled) {
+    return (
+      <Button asChild size={size} className={className}>
+        <Link href="/cart">
+          <Check className="w-4 h-4 mr-2" />У кошику
+        </Link>
+      </Button>
+    )
   }
 
   return (

@@ -13,7 +13,6 @@ import { openGraph } from '@/lib/metadata'
 import { cache } from 'react'
 import { SITE_URL } from '@/lib/site'
 import { productImageAlt } from '@/lib/alt'
-import { Package, Clock, RotateCcw } from 'lucide-react'
 
 interface Props {
   params: Promise<{ id: string }>
@@ -130,7 +129,7 @@ export default async function ProductPage({ params }: Props) {
     <>
       <JsonLd data={productJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
-      <div className="max-w-6xl mx-auto px-6 py-10 pb-28 lg:pb-16">
+      <div className="max-w-7xl mx-auto px-6 py-10 pb-28 lg:pb-16">
         <nav
           aria-label="Хлібні крихти"
           className="flex items-center gap-2 text-xs text-muted-foreground mb-8"
@@ -249,41 +248,6 @@ export default async function ProductPage({ params }: Props) {
                 </div>
               </div>
             )}
-
-            <div className="border-t border-border mb-8" />
-
-            <div className="grid grid-cols-3 gap-3 text-center">
-              <div className="flex flex-col items-center gap-2">
-                <div className="w-10 h-10 rounded-full bg-peach flex items-center justify-center">
-                  <Package className="w-4 h-4 text-foreground" />
-                </div>
-                <span className="text-xs text-muted-foreground leading-tight">
-                  Нова Пошта
-                  <br />
-                  або Укрпошта
-                </span>
-              </div>
-              <div className="flex flex-col items-center gap-2">
-                <div className="w-10 h-10 rounded-full bg-peach flex items-center justify-center">
-                  <Clock className="w-4 h-4 text-foreground" />
-                </div>
-                <span className="text-xs text-muted-foreground leading-tight">
-                  Доставка
-                  <br />
-                  1–3 дні
-                </span>
-              </div>
-              <div className="flex flex-col items-center gap-2">
-                <div className="w-10 h-10 rounded-full bg-peach flex items-center justify-center">
-                  <RotateCcw className="w-4 h-4 text-foreground" />
-                </div>
-                <span className="text-xs text-muted-foreground leading-tight">
-                  Повернення
-                  <br />
-                  14 днів
-                </span>
-              </div>
-            </div>
           </div>
         </div>
       </div>

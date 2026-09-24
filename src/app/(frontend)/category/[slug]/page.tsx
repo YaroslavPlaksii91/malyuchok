@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { ProductCard } from '@/components/ProductCard'
 import { FilterSidebar } from '@/components/CatalogFilters'
 import { SortBar } from '@/components/SortBar'
-import { PageSuggestions } from '@/components/PageSuggestions'
+import { OtherCategories } from '@/components/OtherCategories'
 import { toProductCardProps } from '@/lib/productCard'
 import { resolveSort } from '@/lib/sort'
 import {
@@ -167,23 +167,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
         </div>
       </div>
 
-      <PageSuggestions
-        heading="Дивіться також"
-        suggestions={[
-          {
-            href: '/catalog',
-            title: 'Весь каталог',
-            description: 'Переглянути всі категорії дитячих товарів в одному місці.',
-            sections: ['Коляски', 'Велосипеди', 'Самокати', 'Автокрісла'],
-          },
-          {
-            href: '/cart',
-            title: 'Кошик',
-            description: 'Перевірте обрані товари та оформіть заявку на замовлення.',
-            sections: ['Список товарів', 'Форма замовлення'],
-          },
-        ]}
-      />
+      <OtherCategories currentId={category.id} />
     </>
   )
 }

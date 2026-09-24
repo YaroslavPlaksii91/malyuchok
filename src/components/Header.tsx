@@ -12,8 +12,8 @@ import { useHydrated } from '@/hooks/useHydrated'
 import { useRouter, usePathname } from 'next/navigation'
 
 const NAV_LINKS = [
-  { href: '/', label: 'Головна' },
   { href: '/catalog', label: 'Каталог' },
+  { href: '/info', label: 'Доставка' },
   { href: '/about', label: 'Про нас' },
   { href: '/contact', label: 'Контакти' },
 ]
@@ -89,7 +89,7 @@ export function Header() {
               className="hidden md:flex items-center gap-7 text-sm font-bold text-muted-foreground"
             >
               {NAV_LINKS.map((link) => {
-                const active = link.href === '/' ? pathname === '/' : pathname.startsWith(link.href)
+                const active = pathname.startsWith(link.href)
                 return (
                   <Link
                     key={link.href}
