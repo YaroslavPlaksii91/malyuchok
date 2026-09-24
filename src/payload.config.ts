@@ -39,7 +39,10 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  csrf: process.env.NODE_ENV === 'production' ? [SITE_URL] : [SITE_URL, 'http://localhost:3000'],
+  csrf:
+    process.env.NODE_ENV === 'production'
+      ? [SITE_URL, 'https://malyuchok.vercel.app']
+      : [SITE_URL, 'https://malyuchok.vercel.app', 'http://localhost:3000'],
   collections: [Users, Media, Categories, Brands, Products, Reviews, Orders, Messages],
   globals: [SiteSettings, HeroSection, GallerySettings, AboutSettings, WhyUsSection, FaqSettings],
   editor: lexicalEditor(),
