@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "malyuchok-test",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      "binding": "D1",
+      "database_name": "malyuchok-test",
+      "database_id": "74856a0f-137f-4522-941b-0b7496380b07",
+    },
+  ],
+}

@@ -1,4 +1,4 @@
-import { postgresAdapter } from '@payloadcms/db-postgres'
+import { sqliteD1Adapter } from '@payloadcms/db-d1-sqlite'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import { uk } from '@payloadcms/translations/languages/uk'
@@ -21,6 +21,7 @@ import { GallerySettings } from './globals/GallerySettings'
 import { AboutSettings } from './globals/AboutSettings'
 import { WhyUsSection } from './globals/WhyUsSection'
 import { FaqSettings } from './globals/FaqSettings'
+import { getCloudflareEnv } from './lib/cloudflare'
 import { SITE_URL } from './lib/site'
 
 const filename = fileURLToPath(import.meta.url)
@@ -31,6 +32,8 @@ function requireEnv(name: string): string {
   if (!value) throw new Error(`Missing required environment variable: ${name}`)
   return value
 }
+
+const env = await getCloudflareEnv()
 
 export default buildConfig({
   admin: {
@@ -55,11 +58,7 @@ export default buildConfig({
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
-  db: postgresAdapter({
-    pool: {
-      connectionString: requireEnv('DATABASE_URL'),
-    },
-  }),
+  db: sqliteD1Adapter({ binding: env.D1 }),
   sharp,
   plugins: [
     vercelBlobStorage({

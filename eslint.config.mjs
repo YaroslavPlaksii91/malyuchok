@@ -24,7 +24,12 @@ const eslintConfig = [
     },
   },
   {
-    ignores: ['.next/', 'src/payload-types.ts', 'src/app/(payload)/admin/importMap.js'],
+    ignores: [
+      '.next/',
+      'src/payload-types.ts',
+      'src/migrations/',
+      'src/app/(payload)/admin/importMap.js',
+    ],
   },
 ]
 
