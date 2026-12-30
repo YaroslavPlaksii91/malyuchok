@@ -26,6 +26,8 @@ const eslintConfig = [
   {
     ignores: [
       '.next/',
+      '.open-next/',
+      '.wrangler/',
       'src/payload-types.ts',
       'src/migrations/',
       'src/app/(payload)/admin/importMap.js',

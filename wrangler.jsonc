@@ -1,13 +1,20 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "malyuchok-test",
+  "main": "src/worker.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "images": { "binding": "IMAGES" },
+  "observability": { "enabled": true },
+  "vars": { "SITE_URL": "https://malyuchok-test.plaksii-yaroslav.workers.dev" },
   "d1_databases": [
     {
       "binding": "D1",
       "database_name": "malyuchok-test",
       "database_id": "74856a0f-137f-4522-941b-0b7496380b07",
+      // Lets the deploy workflow run migrations; local commands still use the local database
+      "remote": true,
     },
   ],
   "r2_buckets": [

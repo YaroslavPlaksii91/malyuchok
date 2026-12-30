@@ -15,10 +15,15 @@ The local database and photos live in `.wrangler/` and are created on first run.
 
 Environment variables are listed in `.env.example`.
 
+## Deployment
+
+Every push to `cloudflare` runs `.github/workflows/deploy.yml`: lint, build, migrate the database, deploy to Cloudflare Workers. Keys are stored in GitHub repository secrets.
+
 ## Scripts
 
 - `npm run dev` — dev server
 - `npm run build` / `npm run start` — production build and start
+- `npm run build:cloudflare` — build the Cloudflare worker
 - `npm run lint` — ESLint
 - `npm run generate:types` — update `src/payload-types.ts`
 - `npm run payload -- migrate:create <name>` — create a migration after changing collections
