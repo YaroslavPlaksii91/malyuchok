@@ -14,7 +14,6 @@ const securityHeaders = [
 ]
 
 const nextConfig: NextConfig = {
-  serverExternalPackages: ['sharp'],
   async headers() {
     return [{ source: '/(.*)', headers: securityHeaders }]
   },
@@ -25,12 +24,6 @@ const nextConfig: NextConfig = {
       },
       {
         pathname: '/**',
-      },
-    ],
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: '*.public.blob.vercel-storage.com',
       },
     ],
   },

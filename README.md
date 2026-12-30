@@ -1,25 +1,25 @@
-# Малючок
+# Malyuchok
 
-Інтернет-магазин дитячих товарів на Next.js 16 і Payload CMS 3 (Cloudflare D1, Vercel Blob).
+Online store for kids' goods built with Next.js 16 and Payload CMS 3 (Cloudflare D1, R2).
 
-## Розробка
+## Development
 
 ```bash
 npm install
 npm run dev
 ```
 
-Сайт: http://localhost:3000, адмінка: http://localhost:3000/admin.
+Site: http://localhost:3000, admin: http://localhost:3000/admin.
 
-Локальна база лежить у `.wrangler/` і створюється під час першого запуску. Щоб почати з чистої, видаліть цю папку.
+The local database and photos live in `.wrangler/` and are created on first run. Delete that folder to start from scratch.
 
-Змінні оточення описані в `.env.example`.
+Environment variables are listed in `.env.example`.
 
-## Скрипти
+## Scripts
 
-- `npm run dev` — dev-сервер
-- `npm run build` / `npm run start` — продакшн-збірка і запуск
+- `npm run dev` — dev server
+- `npm run build` / `npm run start` — production build and start
 - `npm run lint` — ESLint
-- `npm run generate:types` — оновити `src/payload-types.ts`
-- `npm run payload -- migrate:create <name>` — створити міграцію після змін у колекціях
-- `npm run generate:importmap` — оновити import map адмінки
+- `npm run generate:types` — update `src/payload-types.ts`
+- `npm run payload -- migrate:create <name>` — create a migration after changing collections
+- `npm run generate:importmap` — update the admin import map

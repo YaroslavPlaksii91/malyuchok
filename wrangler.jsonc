@@ -10,4 +10,10 @@
       "database_id": "74856a0f-137f-4522-941b-0b7496380b07",
     },
   ],
+  "r2_buckets": [
+    {
+      "binding": "R2",
+      "bucket_name": "malyuchok-media-test",
+    },
+  ],
 }

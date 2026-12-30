@@ -1,9 +1,15 @@
 import * as migration_20261230_120715_init from './20261230_120715_init';
+import * as migration_20261230_162529_media_object_key from './20261230_162529_media_object_key';
 
 export const migrations = [
   {
     up: migration_20261230_120715_init.up,
     down: migration_20261230_120715_init.down,
-    name: '20261230_120715_init'
+    name: '20261230_120715_init',
+  },
+  {
+    up: migration_20261230_162529_media_object_key.up,
+    down: migration_20261230_162529_media_object_key.down,
+    name: '20261230_162529_media_object_key'
   },
 ];
