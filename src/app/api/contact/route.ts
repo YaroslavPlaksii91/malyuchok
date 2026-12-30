@@ -4,10 +4,15 @@ import config from '@payload-config'
 import { normalizeUaPhone, PHONE_ERROR } from '@/lib/phone'
 import { notifyTelegram, escapeHtml } from '@/lib/telegram'
 import { isTrustedOrigin } from '@/lib/origin'
+import { isRateLimited } from '@/lib/rate-limit'
 
 export async function POST(req: Request) {
   if (!isTrustedOrigin(req)) {
     return NextResponse.json({ error: 'Невірний формат запиту' }, { status: 403 })
+  }
+
+  if (await isRateLimited(req, 'FORM_RATE_LIMIT')) {
+    return NextResponse.json({ error: 'Забагато запитів. Спробуйте пізніше.' }, { status: 429 })
   }
 
   let body: unknown

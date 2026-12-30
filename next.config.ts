@@ -2,6 +2,7 @@ import { withPayload } from '@payloadcms/next/withPayload'
 import type { NextConfig } from 'next'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import { adminCsp, apiCsp, frontendCsp } from './src/lib/csp'
 
 const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
@@ -14,8 +15,17 @@ const securityHeaders = [
 ]
 
 const nextConfig: NextConfig = {
+  // Stop `next dev` from generating AGENTS.md
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   async headers() {
-    return [{ source: '/(.*)', headers: securityHeaders }]
+    const csp = (value: string) => [{ key: 'Content-Security-Policy', value }]
+    return [
+      { source: '/(.*)', headers: securityHeaders },
+      { source: '/((?!admin|api/).*)', headers: csp(frontendCsp()) },
+      { source: '/admin/:path*', headers: csp(adminCsp()) },
+      { source: '/api/:path*', headers: csp(apiCsp()) },
+    ]
   },
   images: {
     localPatterns: [

@@ -16,4 +16,16 @@
       "bucket_name": "malyuchok-media-test",
     },
   ],
+  "ratelimits": [
+    {
+      "name": "FORM_RATE_LIMIT",
+      "namespace_id": "1001",
+      "simple": { "limit": 5, "period": 60 },
+    },
+    {
+      "name": "NOVA_POSHTA_RATE_LIMIT",
+      "namespace_id": "1002",
+      "simple": { "limit": 60, "period": 60 },
+    },
+  ],
 }

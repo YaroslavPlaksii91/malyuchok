@@ -52,6 +52,7 @@ export default buildConfig({
     supportedLanguages: { uk },
     fallbackLanguage: 'uk',
   },
+  graphQL: { disable: true },
   maxDepth: 2,
   secret: requireEnv('PAYLOAD_SECRET'),
   typescript: {

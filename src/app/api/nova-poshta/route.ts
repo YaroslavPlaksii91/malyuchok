@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { isRateLimited } from '@/lib/rate-limit'
 
 const NP_URL = 'https://api.novaposhta.ua/v2.0/json/'
 const API_KEY = process.env.NOVA_POSHTA_API_KEY ?? ''
@@ -14,6 +15,10 @@ async function npRequest(body: object) {
 }
 
 export async function GET(req: Request) {
+  if (await isRateLimited(req, 'NOVA_POSHTA_RATE_LIMIT')) {
+    return NextResponse.json({ error: 'Забагато запитів. Спробуйте пізніше.' }, { status: 429 })
+  }
+
   const { searchParams } = new URL(req.url)
   const action = searchParams.get('action')
 
@@ -55,7 +60,6 @@ export async function GET(req: Request) {
         })),
       )
     }
-
   } catch {
     return NextResponse.json({ error: 'NP API error' }, { status: 500 })
   }

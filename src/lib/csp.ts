@@ -6,10 +6,10 @@ function build(directives: Record<string, string[]>): string {
     .join('; ')
 }
 
-export function frontendCsp(nonce: string): string {
+export function frontendCsp(): string {
   return build({
     'default-src': ["'none'"],
-    'script-src': ["'self'", `'nonce-${nonce}'`, "'strict-dynamic'", ...(isDev ? ["'unsafe-eval'"] : [])],
+    'script-src': ["'self'", "'unsafe-inline'", ...(isDev ? ["'unsafe-eval'"] : [])],
     'style-src': ["'self'", "'unsafe-inline'"],
     'img-src': ["'self'", 'data:', 'blob:'],
     'font-src': ["'self'"],

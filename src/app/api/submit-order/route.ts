@@ -4,6 +4,7 @@ import { NextResponse } from 'next/server'
 import { normalizeUaPhone, PHONE_ERROR } from '@/lib/phone'
 import { notifyTelegram, escapeHtml } from '@/lib/telegram'
 import { isTrustedOrigin } from '@/lib/origin'
+import { isRateLimited } from '@/lib/rate-limit'
 import { SITE_URL } from '@/lib/site'
 
 const MAX_QUANTITY = 20
@@ -31,6 +32,10 @@ function parseItems(raw: unknown): OrderItem[] | null {
 export async function POST(request: Request) {
   if (!isTrustedOrigin(request)) {
     return NextResponse.json({ error: 'Невірні дані запиту' }, { status: 403 })
+  }
+
+  if (await isRateLimited(request, 'FORM_RATE_LIMIT')) {
+    return NextResponse.json({ error: 'Забагато запитів. Спробуйте пізніше.' }, { status: 429 })
   }
 
   try {
