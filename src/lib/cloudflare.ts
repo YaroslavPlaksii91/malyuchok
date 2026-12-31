@@ -11,6 +11,8 @@ async function getLocalContext(): Promise<CloudflareContext> {
   return getPlatformProxy<CloudflareEnv>({
     // Only the deploy workflow turns this on, to migrate the deployed database
     remoteBindings: process.env.CLOUDFLARE_REMOTE === 'true',
+    // Build workers run in parallel and would lock the shared local database, which they never read
+    ...(process.env.NEXT_PHASE === 'phase-production-build' && { persist: false }),
   })
 }
 
