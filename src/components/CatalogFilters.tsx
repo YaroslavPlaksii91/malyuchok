@@ -11,7 +11,7 @@ import {
 import { Checkbox } from '@/components/ui/checkbox'
 import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { Button } from '@/components/ui/button'
 import { SlidersHorizontal, X, Check } from 'lucide-react'
 
@@ -96,7 +96,7 @@ function PriceFilter({ currentMin, currentMax }: { currentMin?: number; currentM
         value={min}
         onChange={(e) => setMin(e.target.value)}
         onKeyDown={(e) => e.key === 'Enter' && apply(min, max)}
-        className="h-8 rounded-lg px-3 text-sm"
+        className="h-12 px-4 text-base"
       />
       <span className="text-muted-foreground text-sm">—</span>
       <Input
@@ -108,7 +108,7 @@ function PriceFilter({ currentMin, currentMax }: { currentMin?: number; currentM
         value={max}
         onChange={(e) => setMax(e.target.value)}
         onKeyDown={(e) => e.key === 'Enter' && apply(min, max)}
-        className="h-8 rounded-lg px-3 text-sm"
+        className="h-12 px-4 text-base"
       />
     </div>
   )
@@ -140,12 +140,7 @@ function FilterPanel({
         <div className="flex items-center justify-between mb-5">
           <p className="text-sm font-bold text-foreground">Фільтри</p>
           {hasFilters && (
-            <Button
-              variant="ghost"
-              size="xs"
-              onClick={onReset}
-              className="text-muted-foreground hover:text-foreground"
-            >
+            <Button variant="link" onClick={onReset}>
               <X />
               Скинути
             </Button>
@@ -160,9 +155,7 @@ function FilterPanel({
       >
         {showCategory && categories.length > 0 && (
           <AccordionItem value="category" className="border-b border-border/60">
-            <AccordionTrigger className="text-xs font-bold uppercase tracking-[0.14em] text-foreground py-3 hover:no-underline">
-              Категорія
-            </AccordionTrigger>
+            <AccordionTrigger>Категорія</AccordionTrigger>
             <AccordionContent className="pb-4">
               <div className="flex flex-col gap-3">
                 {categories.map((c) => (
@@ -174,10 +167,7 @@ function FilterPanel({
                         navigate({ category: currentCategory === c.slug ? undefined : c.slug })
                       }
                     />
-                    <Label
-                      htmlFor={`cat-${c.slug}`}
-                      className="text-sm font-normal text-foreground cursor-pointer leading-none"
-                    >
+                    <Label htmlFor={`cat-${c.slug}`} className="font-bold">
                       {c.name}
                     </Label>
                   </div>
@@ -189,9 +179,7 @@ function FilterPanel({
 
         {brands.length > 0 && (
           <AccordionItem value="brand" className="border-b border-border/60">
-            <AccordionTrigger className="text-xs font-bold uppercase tracking-[0.14em] text-foreground py-3 hover:no-underline">
-              Бренд
-            </AccordionTrigger>
+            <AccordionTrigger>Бренд</AccordionTrigger>
             <AccordionContent className="pb-4">
               <div className="flex flex-col gap-3">
                 {brands.map((b) => (
@@ -203,10 +191,7 @@ function FilterPanel({
                         navigate({ brand: currentBrand === b.slug ? undefined : b.slug })
                       }
                     />
-                    <Label
-                      htmlFor={`brand-${b.slug}`}
-                      className="text-sm font-normal text-foreground cursor-pointer leading-none"
-                    >
+                    <Label htmlFor={`brand-${b.slug}`} className="font-bold">
                       {b.name}
                     </Label>
                   </div>
@@ -217,18 +202,14 @@ function FilterPanel({
         )}
 
         <AccordionItem value="price" className="border-b border-border/60">
-          <AccordionTrigger className="text-xs font-bold uppercase tracking-[0.14em] text-foreground py-3 hover:no-underline">
-            Ціна
-          </AccordionTrigger>
+          <AccordionTrigger>Ціна</AccordionTrigger>
           <AccordionContent className="pb-4">
             <PriceFilter currentMin={currentMinPrice} currentMax={currentMaxPrice} />
           </AccordionContent>
         </AccordionItem>
 
         <AccordionItem value="condition" className="border-b border-border/60">
-          <AccordionTrigger className="text-xs font-bold uppercase tracking-[0.14em] text-foreground py-3 hover:no-underline">
-            Стан
-          </AccordionTrigger>
+          <AccordionTrigger>Стан</AccordionTrigger>
           <AccordionContent className="pb-4">
             <div className="flex flex-col gap-3">
               {CONDITIONS.map((c) => (
@@ -240,10 +221,7 @@ function FilterPanel({
                       navigate({ condition: currentCondition === c.value ? undefined : c.value })
                     }
                   />
-                  <Label
-                    htmlFor={`cond-${c.value}`}
-                    className="text-sm font-normal text-foreground cursor-pointer leading-none"
-                  >
+                  <Label htmlFor={`cond-${c.value}`} className="font-bold">
                     {c.label}
                   </Label>
                 </div>
@@ -253,9 +231,7 @@ function FilterPanel({
         </AccordionItem>
 
         <AccordionItem value="stock" className="border-b border-border/60">
-          <AccordionTrigger className="text-xs font-bold uppercase tracking-[0.14em] text-foreground py-3 hover:no-underline">
-            Наявність
-          </AccordionTrigger>
+          <AccordionTrigger>Наявність</AccordionTrigger>
           <AccordionContent className="pb-4">
             <div className="flex items-center gap-2.5">
               <Checkbox
@@ -263,10 +239,7 @@ function FilterPanel({
                 checked={!!currentInStock}
                 onCheckedChange={() => navigate({ inStock: currentInStock ? undefined : '1' })}
               />
-              <Label
-                htmlFor="instock"
-                className="text-sm font-normal text-foreground cursor-pointer leading-none"
-              >
+              <Label htmlFor="instock" className="font-bold">
                 Тільки в наявності
               </Label>
             </div>
@@ -317,8 +290,8 @@ export function FilterSidebar(props: FilterSidebarProps) {
       <div className="lg:hidden w-full">
         <Sheet>
           <SheetTrigger asChild>
-            <Button variant="outline" size="sm" className="rounded-xl gap-2">
-              <SlidersHorizontal className="w-4 h-4" />
+            <Button variant="outline" size="sm">
+              <SlidersHorizontal />
               Фільтри
               {hasFilters && (
                 <span
@@ -330,30 +303,20 @@ export function FilterSidebar(props: FilterSidebarProps) {
               )}
             </Button>
           </SheetTrigger>
-          <SheetContent side="left" className="data-[side=left]:w-full flex flex-col gap-0 p-0">
-            <SheetHeader className="px-5 py-4 border-b border-border">
-              <SheetTitle>Фільтри</SheetTitle>
-            </SheetHeader>
-            <div className="flex-1 overflow-y-auto px-5 py-2">
-              <FilterPanel {...panelProps} showHeading={false} />
-            </div>
+          <SheetContent>
+            <SheetTitle>Фільтри</SheetTitle>
+            <FilterPanel {...panelProps} showHeading={false} />
             {hasFilters && (
-              <div className="border-t border-border px-5 py-3">
-                <Button
-                  variant="outline"
-                  onClick={panelProps.onReset}
-                  className="w-full rounded-xl gap-2"
-                >
-                  <X className="size-4" />
-                  Скинути фільтри
-                </Button>
-              </div>
+              <Button variant="outline" onClick={panelProps.onReset}>
+                <X />
+                Скинути фільтри
+              </Button>
             )}
           </SheetContent>
         </Sheet>
       </div>
 
-      <aside className="hidden lg:block w-56 shrink-0">
+      <aside className="hidden lg:block w-64 shrink-0">
         <div className="sticky top-24">
           <FilterPanel {...panelProps} />
         </div>

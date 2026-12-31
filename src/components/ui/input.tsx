@@ -1,13 +1,20 @@
 import * as React from 'react'
+
 import { cn } from '@/lib/utils'
 
-function Input({ className, type, ...props }: React.ComponentProps<'input'>) {
+/* Shared by every control that looks like a text field */
+const fieldBox =
+  'w-full min-w-0 rounded-lg bg-card text-lg font-bold text-input-foreground inset-ring-[1.5px] inset-ring-input transition-shadow duration-200 hover:inset-ring-input-foreground'
+const fieldFocus =
+  'outline-none focus-visible:inset-ring-[2.5px] focus-visible:inset-ring-input-foreground aria-invalid:inset-ring-2 aria-invalid:inset-ring-destructive'
+
+function Input({ className, ...props }: React.ComponentProps<'input'>) {
   return (
     <input
-      type={type}
-      data-slot="input"
       className={cn(
-        'h-11 w-full min-w-0 rounded-xl border border-border bg-white px-4 py-2 text-base transition-all duration-200 outline-none file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40',
+        fieldBox,
+        fieldFocus,
+        'h-15 px-5 disabled:cursor-not-allowed disabled:opacity-50',
         className,
       )}
       {...props}
@@ -15,4 +22,4 @@ function Input({ className, type, ...props }: React.ComponentProps<'input'>) {
   )
 }
 
-export { Input }
+export { Input, fieldBox, fieldFocus }

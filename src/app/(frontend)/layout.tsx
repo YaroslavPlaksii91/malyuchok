@@ -1,5 +1,5 @@
 import React from 'react'
-import { Nunito, Manrope } from 'next/font/google'
+import { Nunito, Philosopher } from 'next/font/google'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { SITE_NAME, SITE_URL } from '@/lib/site'
@@ -9,16 +9,13 @@ import './styles.css'
 
 const nunito = Nunito({
   subsets: ['latin', 'cyrillic'],
-  weight: ['400', '600', '700', '800', '900'],
   variable: '--font-nunito',
-  display: 'swap',
 })
 
-const manrope = Manrope({
+const philosopher = Philosopher({
   subsets: ['latin', 'cyrillic'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-manrope',
-  display: 'swap',
+  weight: '700',
+  variable: '--font-philosopher',
 })
 
 export const dynamic = 'force-dynamic'
@@ -45,7 +42,7 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
   const { children } = props
 
   return (
-    <html lang="uk" className={`${nunito.variable} ${manrope.variable}`}>
+    <html lang="uk" className={`${nunito.variable} ${philosopher.variable}`}>
       <body>
         <Header />
         <main>{children}</main>

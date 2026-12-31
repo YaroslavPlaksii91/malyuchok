@@ -2,7 +2,8 @@
 
 import { useState, useRef, useCallback, useEffect } from 'react'
 import { Loader2, MapPin, ChevronDown } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
+import { fieldBox, fieldFocus } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import {
@@ -31,8 +32,11 @@ interface Props {
   error?: string
 }
 
-const triggerClass =
-  'h-11 w-full justify-between rounded-xl border-border bg-white px-4 font-normal text-sm hover:bg-white aria-expanded:bg-white aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20'
+const triggerClass = cn(
+  fieldBox,
+  fieldFocus,
+  'flex h-15 items-center justify-between gap-3 px-5 text-left disabled:opacity-50',
+)
 
 export function NovaPoshtaSelect({ onSelect, error }: Props) {
   const [cityQuery, setCityQuery] = useState('')
@@ -127,7 +131,7 @@ export function NovaPoshtaSelect({ onSelect, error }: Props) {
   return (
     <div className="flex flex-col gap-4">
       <div>
-        <Label htmlFor="np-city" className="text-sm font-semibold text-foreground mb-1.5">
+        <Label htmlFor="np-city" className="mb-2">
           Місто *
         </Label>
         <Popover
@@ -141,32 +145,32 @@ export function NovaPoshtaSelect({ onSelect, error }: Props) {
           }}
         >
           <PopoverTrigger asChild>
-            <Button
+            <button
               id="np-city"
               type="button"
-              variant="outline"
               role="combobox"
+              aria-controls="np-city-list"
               aria-expanded={cityOpen}
               aria-invalid={cityInvalid || undefined}
               aria-describedby={cityInvalid ? 'np-city-error' : undefined}
               className={triggerClass}
             >
-              <span className={selectedCity ? 'truncate text-foreground' : 'text-muted-foreground'}>
+              <span className={selectedCity ? 'truncate text-foreground' : 'text-placeholder'}>
                 {selectedCity ? selectedCity.label : 'Почніть вводити місто...'}
               </span>
               <ChevronDown className="text-muted-foreground" />
-            </Button>
+            </button>
           </PopoverTrigger>
-          <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0" align="start">
+          <PopoverContent>
             <Command shouldFilter={false}>
               <CommandInput
                 value={cityQuery}
                 onValueChange={handleCityInput}
                 placeholder="Назва міста..."
               />
-              <CommandList>
+              <CommandList id="np-city-list">
                 {cityLoading && (
-                  <div className="flex items-center gap-2 px-3 py-2.5 text-sm text-muted-foreground">
+                  <div className="flex items-center gap-2 px-4 py-3 text-muted-foreground">
                     <Loader2 className="size-4 animate-spin" />
                     Шукаємо...
                   </div>
@@ -194,7 +198,7 @@ export function NovaPoshtaSelect({ onSelect, error }: Props) {
           </PopoverContent>
         </Popover>
         {cityInvalid && (
-          <p id="np-city-error" role="alert" className="text-xs text-destructive mt-1">
+          <p id="np-city-error" role="alert" className="mt-2 text-sm font-bold text-destructive">
             {error}
           </p>
         )}
@@ -202,16 +206,16 @@ export function NovaPoshtaSelect({ onSelect, error }: Props) {
 
       {selectedCity && (
         <div>
-          <Label htmlFor="np-warehouse" className="text-sm font-semibold text-foreground mb-1.5">
+          <Label htmlFor="np-warehouse" className="mb-2">
             Відділення *
           </Label>
           <Popover open={warehouseOpen} onOpenChange={setWarehouseOpen}>
             <PopoverTrigger asChild>
-              <Button
+              <button
                 id="np-warehouse"
                 type="button"
-                variant="outline"
                 role="combobox"
+                aria-controls="np-warehouse-list"
                 aria-expanded={warehouseOpen}
                 aria-invalid={warehouseInvalid || undefined}
                 aria-describedby={warehouseInvalid ? 'np-warehouse-error' : undefined}
@@ -219,9 +223,7 @@ export function NovaPoshtaSelect({ onSelect, error }: Props) {
                 className={triggerClass}
               >
                 <span
-                  className={
-                    selectedWarehouse ? 'truncate text-foreground' : 'text-muted-foreground'
-                  }
+                  className={selectedWarehouse ? 'truncate text-foreground' : 'text-placeholder'}
                 >
                   {warehouseLoading
                     ? 'Завантаження відділень...'
@@ -234,12 +236,12 @@ export function NovaPoshtaSelect({ onSelect, error }: Props) {
                 ) : (
                   <ChevronDown className="text-muted-foreground" />
                 )}
-              </Button>
+              </button>
             </PopoverTrigger>
-            <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0" align="start">
+            <PopoverContent>
               <Command>
                 <CommandInput placeholder="Пошук за номером або адресою..." />
-                <CommandList className="max-h-72">
+                <CommandList id="np-warehouse-list">
                   <CommandEmpty>Не знайдено</CommandEmpty>
                   <CommandGroup>
                     {warehouses.map((w) => (
@@ -258,7 +260,11 @@ export function NovaPoshtaSelect({ onSelect, error }: Props) {
             </PopoverContent>
           </Popover>
           {warehouseInvalid && (
-            <p id="np-warehouse-error" role="alert" className="text-xs text-destructive mt-1">
+            <p
+              id="np-warehouse-error"
+              role="alert"
+              className="mt-2 text-sm font-bold text-destructive"
+            >
               {error}
             </p>
           )}

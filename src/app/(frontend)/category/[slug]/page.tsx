@@ -85,7 +85,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
 
   return (
     <>
-      <div className="bg-surface-subtle border-b border-border py-12 px-6">
+      <div className="bg-muted border-b border-border py-12 px-6">
         <div className="max-w-7xl mx-auto">
           <nav
             aria-label="Хлібні крихти"
@@ -103,7 +103,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
               {category.name}
             </span>
           </nav>
-          <p className="text-[11px] font-bold text-primary-text uppercase tracking-[0.22em] mb-2">
+          <p className="text-[11px] font-bold text-link uppercase tracking-[0.22em] mb-2">
             Категорія
           </p>
           <h1 className="text-3xl sm:text-4xl font-black text-foreground leading-tight">
@@ -143,10 +143,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
                 <p className="text-sm text-muted-foreground mb-5">
                   Спробуйте змінити або скинути фільтри.
                 </p>
-                <Link
-                  href={basePath}
-                  className="text-sm font-semibold text-primary-text hover:underline"
-                >
+                <Link href={basePath} className="text-sm font-semibold text-link hover:underline">
                   Скинути фільтри
                 </Link>
               </div>

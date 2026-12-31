@@ -8,7 +8,7 @@ function Stars({ rating }: { rating: number }) {
         <Star
           key={i}
           aria-hidden="true"
-          className={`size-4 ${i < rating ? 'fill-star text-star' : 'fill-border text-border'}`}
+          className={`size-4 ${i < rating ? 'fill-link text-link' : 'fill-border text-border'}`}
         />
       ))}
     </div>
@@ -32,10 +32,10 @@ export async function ReviewsSection() {
   }))
 
   return (
-    <section className="py-16 lg:py-20 bg-cream-accent border-t border-border">
+    <section className="py-16 lg:py-20 bg-muted border-t border-border">
       <div className="max-w-7xl mx-auto px-6">
         <div className="mb-8">
-          <p className="text-[11px] font-extrabold text-primary-text uppercase tracking-[0.18em] mb-2">
+          <p className="text-[11px] font-extrabold text-link uppercase tracking-[0.18em] mb-2">
             Відгуки
           </p>
           <h2 className="text-3xl font-black text-foreground">Що кажуть батьки</h2>
@@ -45,14 +45,14 @@ export async function ReviewsSection() {
           {list.map((r) => (
             <div
               key={r.id}
-              className="bg-card border border-[#F5E3D2] rounded-[22px] p-[26px] flex flex-col gap-3.5 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
+              className="bg-card border border-border rounded-[22px] p-[26px] flex flex-col gap-3.5 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
             >
               <Stars rating={r.rating} />
-              <p className="text-text-tertiary text-[13px] leading-relaxed flex-1">
+              <p className="text-muted-foreground text-[13px] leading-relaxed flex-1">
                 &laquo;{r.text}&raquo;
               </p>
-              <div className="flex items-center gap-2.5 pt-3.5 border-t border-[#F5E3D2]">
-                <div className="w-8 h-8 rounded-full bg-peach-deep flex items-center justify-center text-xs font-black text-accent-foreground">
+              <div className="flex items-center gap-2.5 pt-3.5 border-t border-border">
+                <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-xs font-black text-link">
                   {r.authorName[0]}
                 </div>
                 <span className="text-[13px] font-bold text-foreground">{r.authorName}</span>

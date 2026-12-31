@@ -57,7 +57,7 @@ function Quote({ text, highlight }: { text: string; highlight: string | null }) 
   return (
     <>
       {before}
-      <span className="text-primary-text font-bold italic">{highlight}</span>
+      <span className="text-link font-bold italic">{highlight}</span>
       {rest.join(highlight)}
     </>
   )
@@ -93,7 +93,7 @@ export default async function AboutPage() {
               Головна
             </Link>
             <ChevronRight className="w-4 h-4" />
-            <span className="text-primary-text font-semibold">Про нас</span>
+            <span className="text-link font-semibold">Про нас</span>
           </nav>
           {heading && (
             <h1 className="text-5xl sm:text-6xl font-black text-foreground leading-[1.05] mb-6">
@@ -106,7 +106,7 @@ export default async function AboutPage() {
         </div>
 
         <div className="relative">
-          <div className="relative aspect-[4/3] rounded-3xl bg-peach-deep overflow-hidden">
+          <div className="relative aspect-[4/3] rounded-3xl bg-muted overflow-hidden">
             {image?.url ? (
               <Image
                 src={image.url}
@@ -177,7 +177,7 @@ export default async function AboutPage() {
           </div>
 
           <div>
-            <p className="text-[11px] font-bold text-primary-text uppercase tracking-[0.22em] mb-3">
+            <p className="text-[11px] font-bold text-link uppercase tracking-[0.22em] mb-3">
               Місія
             </p>
             {missionHeading && (
@@ -190,7 +190,7 @@ export default async function AboutPage() {
               <ul className="flex flex-col gap-4">
                 {missionPoints.map((point) => (
                   <li key={point.id ?? point.text} className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-primary-graphic shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-5 h-5 text-link shrink-0 mt-0.5" />
                     <span className="text-foreground text-sm leading-relaxed">{point.text}</span>
                   </li>
                 ))}
@@ -203,7 +203,7 @@ export default async function AboutPage() {
       {showValues && (
         <section className="py-16 border-t border-border">
           <div className="mb-12">
-            <p className="text-[11px] font-bold text-primary-text uppercase tracking-[0.22em] mb-3">
+            <p className="text-[11px] font-bold text-link uppercase tracking-[0.22em] mb-3">
               Принципи
             </p>
             {valuesHeading && (
@@ -219,7 +219,7 @@ export default async function AboutPage() {
                   className="p-6 rounded-2xl border border-border bg-card hover:border-primary/30 hover:shadow-sm transition-all duration-200"
                 >
                   <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center mb-5">
-                    <Icon className="w-5 h-5 text-primary-graphic" />
+                    <Icon className="w-5 h-5 text-link" />
                   </div>
                   <h3 className="font-black text-foreground text-lg mb-3">{item.title}</h3>
                   <p className="text-muted-foreground text-sm leading-relaxed">
@@ -242,7 +242,7 @@ export default async function AboutPage() {
         <div className="flex flex-wrap gap-3 shrink-0">
           <Link
             href="/catalog"
-            className="inline-flex items-center gap-2 bg-ink text-white font-bold px-8 py-4 rounded-xl hover:bg-ink-soft transition-colors duration-200 text-sm"
+            className="inline-flex items-center gap-2 bg-night text-white font-bold px-8 py-4 rounded-xl hover:bg-night-raised transition-colors duration-200 text-sm"
           >
             До каталогу →
           </Link>

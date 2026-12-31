@@ -6,7 +6,7 @@ import { useCart } from '@/store/cartStore'
 import { useWishlist } from '@/store/wishlistStore'
 import { Logo } from './Logo'
 import { Button } from '@/components/ui/button'
-import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
+import { InputGroup, InputGroupInput } from '@/components/ui/input-group'
 import { useState, useRef, useEffect } from 'react'
 import { useHydrated } from '@/hooks/useHydrated'
 import { useRouter, usePathname } from 'next/navigation'
@@ -56,7 +56,7 @@ export function Header() {
   }
 
   const iconChip =
-    'flex w-[38px] h-[38px] items-center justify-center rounded-xl bg-peach text-foreground hover:bg-peach-deep transition-colors duration-200'
+    'flex w-[38px] h-[38px] items-center justify-center rounded-xl bg-muted text-foreground hover:bg-muted transition-colors duration-200'
 
   return (
     <header className="sticky top-0 z-50 bg-background border-b border-border">
@@ -68,10 +68,8 @@ export function Header() {
         <div className="flex items-center gap-3 md:gap-9">
           {searchOpen ? (
             <form onSubmit={handleSearch} role="search" className="hidden md:flex">
-              <InputGroup className="w-64 h-[38px]">
-                <InputGroupAddon className="pl-3">
-                  <Search className="text-muted-foreground" />
-                </InputGroupAddon>
+              <InputGroup className="h-11 w-72">
+                <Search className="text-muted-foreground" />
                 <InputGroupInput
                   ref={searchRef}
                   type="search"
@@ -79,7 +77,6 @@ export function Header() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Шукати товари…"
-                  className="pl-1"
                 />
               </InputGroup>
             </form>
@@ -106,7 +103,7 @@ export function Header() {
             </nav>
           )}
 
-          <span className="hidden md:block w-px h-5 bg-input" />
+          <span className="hidden md:block w-px h-5 bg-border" />
 
           <div className="flex items-center gap-1.5">
             <Button
@@ -146,7 +143,7 @@ export function Header() {
             >
               <Heart className="w-[18px] h-[18px]" />
               {mounted && wishlistCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-[#FF3D7A] text-white text-[11px] font-black rounded-full min-w-[18px] h-[18px] px-1 flex items-center justify-center leading-none">
+                <span className="absolute -top-1 -right-1 bg-destructive text-white text-[11px] font-black rounded-full min-w-[18px] h-[18px] px-1 flex items-center justify-center leading-none">
                   {wishlistCount > 9 ? '9+' : wishlistCount}
                 </span>
               )}
@@ -172,16 +169,13 @@ export function Header() {
           <div className="max-w-7xl mx-auto px-4 py-3">
             <form onSubmit={handleSearch} role="search" className="mb-3">
               <InputGroup>
-                <InputGroupAddon>
-                  <Search className="text-muted-foreground" />
-                </InputGroupAddon>
+                <Search className="text-muted-foreground" />
                 <InputGroupInput
                   type="search"
                   aria-label="Пошук товарів"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Пошук…"
-                  className="pl-1"
                 />
               </InputGroup>
             </form>
@@ -191,7 +185,7 @@ export function Header() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
-                  className="py-3 text-sm font-bold text-ink-soft hover:text-foreground border-b border-border last:border-0 transition-colors duration-200"
+                  className="py-3 text-sm font-bold text-foreground hover:text-foreground border-b border-border last:border-0 transition-colors duration-200"
                 >
                   {link.label}
                 </Link>

@@ -1,40 +1,31 @@
-# Frontend (Next.js) Skill
+---
+name: next
+description: Frontend conventions for the Malyuchok store. Use when building or changing pages, components or styles.
+---
 
-This project uses Next.js (App Router) with TypeScript.
+# Frontend
 
-## UI Stack
-- UI components: shadcn/ui
-- Styling: Tailwind CSS
-- Icons: lucide-react (preferred)
+Next.js App Router, TypeScript, Tailwind CSS 4, Radix primitives, lucide-react icons.
 
-If a required shadcn component is missing, install it using:
-- `npx shadcn@latest add <component>`
+## Structure
 
-## Code Quality Rules
+- `src/app/(frontend)/` — pages
+- `src/components/` — site components
+- `src/components/ui/` — design system components
+- `src/lib/`, `src/hooks/`, `src/store/` — helpers, hooks, Zustand stores
 
-- Write clean, modular, and highly reusable components
-- Prefer composition over duplication
-- Keep components small and single-responsibility
-- Use TypeScript strictly (avoid `any`)
-- Avoid inline styles
+## Design system
 
-## Project Structure
+- Tokens live in `src/app/(frontend)/styles.css` under `@theme`. Use them through Tailwind classes, add a new token there before using a new color.
+- Every component and token is shown at `/ui-kit` in development. Add new `ui` components to that page.
+- Headings: `heading-1`, `heading-2`, `heading-3`. `h1`–`h3` get them by default.
+- Layout: `page-container` for page width, `panel` for white cards, `surface-night` for dark blocks. `surface-night` remaps text, border and focus colors for everything inside.
+- Forms: wrap controls in `Field`, it links the label, hint and error.
+- Breakpoints: phone by default, `md` tablet, `lg` desktop.
+- Interactive targets are at least 44 px high.
 
-- `app/` — routes and pages
-- `components/` — reusable UI components
-- `components/ui/` — shadcn components
-- `lib/` — utilities and helpers
-- `constants/` — global constants (colors, config, enums)
-- `hooks/` — custom React hooks
+## Code
 
-## Styling Rules (Tailwind)
-
-- Use Tailwind for all styling
-- Avoid custom CSS unless absolutely necessary
-- Do not hardcode colors in components
-
-### Colors
-
-- All colors must be defined in constants
-- Never use raw hex values in JSX or Tailwind arbitrary values unless explicitly required
-- Prefer semantic naming (e.g. `primary`, `background`, `muted`, `danger`)
+- Build pages from `ui` components, keep components small.
+- Server Components by default, `'use client'` only for interactivity.
+- Interface text in Ukrainian, code and comments in English.

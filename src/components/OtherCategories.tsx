@@ -34,14 +34,14 @@ export async function OtherCategories({ currentId }: { currentId: number }) {
       <div className="max-w-7xl mx-auto px-6 py-16">
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 mb-8">
           <div>
-            <p className="text-[11px] font-extrabold text-primary-text uppercase tracking-[0.18em] mb-2">
+            <p className="text-[11px] font-extrabold text-link uppercase tracking-[0.18em] mb-2">
               Каталог
             </p>
             <h2 className="text-3xl font-black text-foreground">Вас також може зацікавити</h2>
           </div>
           <Link
             href="/catalog"
-            className="text-sm font-bold text-text-tertiary hover:text-foreground transition-colors duration-200 whitespace-nowrap"
+            className="text-sm font-bold text-muted-foreground hover:text-foreground transition-colors duration-200 whitespace-nowrap"
           >
             Весь каталог →
           </Link>

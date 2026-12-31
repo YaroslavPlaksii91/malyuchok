@@ -25,8 +25,8 @@ export default function WishlistPage() {
 
       {items.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-24 text-center">
-          <div className="w-20 h-20 rounded-full bg-[#FFE1EC] flex items-center justify-center mb-6">
-            <Heart className="w-9 h-9 text-[#FF3D7A]" />
+          <div className="w-20 h-20 rounded-full bg-muted flex items-center justify-center mb-6">
+            <Heart className="w-9 h-9 text-destructive" />
           </div>
           <h2 className="text-xl font-black text-foreground mb-2">Список обраного порожній</h2>
           <p className="text-muted-foreground text-sm mb-8 max-w-xs">

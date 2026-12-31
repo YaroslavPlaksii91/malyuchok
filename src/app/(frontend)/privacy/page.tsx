@@ -75,7 +75,7 @@ export default async function PrivacyPage() {
           Головна
         </Link>
         <ChevronRight className="w-4 h-4" />
-        <span className="text-primary-text font-semibold">Політика конфіденційності</span>
+        <span className="text-link font-semibold">Політика конфіденційності</span>
       </nav>
 
       <div className="mb-12">
@@ -104,11 +104,11 @@ export default async function PrivacyPage() {
       <div className="mt-12 p-6 rounded-2xl bg-muted/40 border border-border">
         <p className="text-sm text-muted-foreground">
           Маєте запитання? Зверніться до нас через{' '}
-          <Link href="/contact" className="text-primary-text font-semibold hover:underline">
+          <Link href="/contact" className="text-link font-semibold hover:underline">
             сторінку контактів
           </Link>{' '}
           або ознайомтесь з{' '}
-          <Link href="/offer" className="text-primary-text font-semibold hover:underline">
+          <Link href="/offer" className="text-link font-semibold hover:underline">
             Публічною офертою
           </Link>
           .

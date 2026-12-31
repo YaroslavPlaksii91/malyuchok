@@ -58,7 +58,7 @@ const defaultForm: FormData = {
 
 const labelClass = 'text-sm font-semibold text-foreground mb-1.5'
 const sectionClass = 'bg-card border border-border rounded-2xl p-6'
-const sectionTitleClass = 'text-[11px] font-bold text-primary-text uppercase tracking-[0.22em] mb-5'
+const sectionTitleClass = 'text-[11px] font-bold text-link uppercase tracking-[0.22em] mb-5'
 const radioClass =
   'flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition-colors duration-200'
 
@@ -198,9 +198,7 @@ function CheckoutForm() {
         Назад до кошика
       </Link>
 
-      <p className="text-[11px] font-bold text-primary-text uppercase tracking-[0.22em] mb-2">
-        Замовлення
-      </p>
+      <p className="text-[11px] font-bold text-link uppercase tracking-[0.22em] mb-2">Замовлення</p>
       <h1 className="text-3xl font-black text-foreground mb-10">Оформлення замовлення</h1>
 
       <form ref={formRef} onSubmit={handleSubmit} noValidate>
@@ -372,7 +370,7 @@ function CheckoutForm() {
               <div className="flex flex-col gap-3 mb-5">
                 {items.map((item) => (
                   <div key={item.id} className="flex items-center gap-3">
-                    <div className="w-11 h-11 rounded-xl overflow-hidden bg-surface-subtle border border-border flex-shrink-0">
+                    <div className="w-11 h-11 rounded-xl overflow-hidden bg-muted border border-border flex-shrink-0">
                       {item.image ? (
                         <Image
                           src={item.image}
@@ -421,7 +419,7 @@ function CheckoutForm() {
 
               <div className="flex items-center justify-between mb-6">
                 <span className="font-black text-foreground">Разом</span>
-                <span className="text-2xl font-black text-primary-text">
+                <span className="text-2xl font-black text-link">
                   {totalPrice.toLocaleString('uk-UA')} ₴
                 </span>
               </div>

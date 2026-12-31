@@ -5,15 +5,15 @@ export function CTASection() {
   return (
     <section className="py-14 lg:py-16 bg-background">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="bg-peach-deep rounded-[28px] p-10 lg:p-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+        <div className="bg-muted rounded-[28px] p-10 lg:p-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
           <div className="flex-1 max-w-xl">
-            <p className="text-[11px] font-extrabold text-accent-foreground uppercase tracking-[0.18em] mb-3">
+            <p className="text-[11px] font-extrabold text-link uppercase tracking-[0.18em] mb-3">
               Безкоштовна консультація
             </p>
-            <h2 className="text-2xl lg:text-[26px] font-black text-ink leading-tight">
+            <h2 className="text-2xl lg:text-[26px] font-black text-foreground leading-tight">
               Потрібна допомога у виборі коляски або автокрісла?
             </h2>
-            <p className="mt-3 text-ink-soft text-sm leading-relaxed">
+            <p className="mt-3 text-foreground text-sm leading-relaxed">
               Наші спеціалісти підберуть ідеальний варіант з урахуванням віку дитини, бюджету та
               умов використання.
             </p>

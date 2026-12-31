@@ -52,7 +52,7 @@ export function SortBar({ currentSort = 'newest', count }: Props) {
       <div className="flex items-center gap-2">
         <span className="text-xs text-muted-foreground hidden sm:block">Сортування:</span>
         <Select value={currentSort} onValueChange={handleSort}>
-          <SelectTrigger className="w-44 text-sm rounded-xl h-9 border-border">
+          <SelectTrigger className="w-56">
             <SelectValue>{SORT_OPTIONS.find((o) => o.value === currentSort)?.label}</SelectValue>
           </SelectTrigger>
           <SelectContent>

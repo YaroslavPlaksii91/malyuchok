@@ -42,13 +42,13 @@ export default async function ContactPage() {
       label: 'Телефон (Viber)',
       value: phone,
       href: `tel:+${phoneDigits}`,
-      color: 'bg-tint-green-soft text-tint-green',
+      color: 'bg-muted text-link',
       actions: [
         {
           label: 'Telegram',
           href: `https://t.me/+${phoneDigits}`,
           icon: TelegramIcon,
-          className: 'bg-tint-blue-soft text-tint-blue hover:bg-tint-blue-soft/80',
+          className: 'bg-muted text-link hover:bg-muted',
         },
       ],
     })
@@ -59,7 +59,7 @@ export default async function ContactPage() {
       icon: MapPin,
       label: 'Адреса',
       value: address,
-      color: 'bg-tint-pink-soft text-tint-pink',
+      color: 'bg-muted text-link',
     })
   }
 
@@ -68,16 +68,14 @@ export default async function ContactPage() {
       icon: Clock,
       label: 'Графік роботи',
       value: workingHours,
-      color: 'bg-tint-amber-soft text-tint-amber',
+      color: 'bg-muted text-link',
     })
   }
 
   return (
     <div className="max-w-7xl mx-auto px-6 py-16">
       <div className="mb-14">
-        <p className="text-[11px] font-bold text-primary-text uppercase tracking-[0.22em] mb-3">
-          Контакти
-        </p>
+        <p className="text-[11px] font-bold text-link uppercase tracking-[0.22em] mb-3">Контакти</p>
         <h1 className="text-4xl font-black text-foreground">Зв&apos;яжіться з нами</h1>
         <p className="mt-3 text-muted-foreground max-w-md">
           Раді допомогти підібрати ідеальний товар для вашої дитини
@@ -112,7 +110,7 @@ export default async function ContactPage() {
                     {href ? (
                       <a
                         href={href}
-                        className="text-sm font-semibold text-foreground hover:text-primary-text transition-colors"
+                        className="text-sm font-semibold text-foreground hover:text-link transition-colors"
                       >
                         {value}
                       </a>

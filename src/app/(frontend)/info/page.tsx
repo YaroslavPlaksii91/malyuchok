@@ -42,7 +42,7 @@ export default async function InfoPage() {
             Головна
           </Link>
           <ChevronRight className="w-4 h-4" />
-          <span className="text-primary-text font-semibold">Питання та відповіді</span>
+          <span className="text-link font-semibold">Питання та відповіді</span>
         </nav>
 
         <h1 className="text-4xl font-black text-foreground mb-3">Питання та відповіді</h1>
@@ -70,9 +70,9 @@ export default async function InfoPage() {
           ))}
         </div>
 
-        <div className="mt-12 p-8 rounded-2xl bg-ink text-white text-center">
+        <div className="mt-12 p-8 rounded-2xl bg-night text-white text-center">
           <h2 className="text-xl font-black mb-2">Не знайшли відповідь?</h2>
-          <p className="text-on-ink-muted text-sm mb-6">
+          <p className="text-night-muted text-sm mb-6">
             Напишіть нам — відповімо протягом кількох годин
           </p>
           <Link

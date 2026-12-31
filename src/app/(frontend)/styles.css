@@ -1,289 +1,216 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant data-open (&:where([data-state='open']));
+@custom-variant data-closed (&:where([data-state='closed']));
+@custom-variant data-checked (&:where([data-state='checked']));
+@custom-variant data-selected (&:where([data-selected='true']));
 
-@custom-variant data-open {
-  &:where([data-state='open']),
-  &:where([data-open]:not([data-open='false'])) {
-    @slot;
-  }
-}
+@theme {
+  --font-heading: var(--font-philosopher), Georgia, serif;
+  --font-sans: var(--font-nunito), system-ui, sans-serif;
 
-@custom-variant data-closed {
-  &:where([data-state='closed']),
-  &:where([data-closed]:not([data-closed='false'])) {
-    @slot;
-  }
-}
+  /* Light surfaces */
+  --color-background: #f7f0e5;
+  --color-foreground: #2a2118;
+  --color-card: #ffffff;
+  --color-muted: #efe6d8;
+  --color-muted-hover: #dfcfb3;
+  --color-muted-foreground: #5f5140;
+  --color-link: #8a5200;
+  --color-border: #dccfb9;
+  --color-outline: #9c8868;
+  --color-ring: #b87414;
 
-@custom-variant data-checked {
-  &:where([data-state='checked']),
-  &:where([data-checked]:not([data-checked='false'])) {
-    @slot;
-  }
-}
+  /* Main action, the lantern light */
+  --color-primary: #f5c26b;
+  --color-primary-hover: #ffd78e;
+  --color-primary-active: #dda548;
+  --color-primary-foreground: #1b1208;
 
-@custom-variant data-unchecked {
-  &:where([data-state='unchecked']),
-  &:where([data-unchecked]:not([data-unchecked='false'])) {
-    @slot;
-  }
-}
+  /* Form fields */
+  --color-input: #8a92a1;
+  --color-input-foreground: #1d2838;
+  --color-placeholder: #697180;
+  --color-option-hover: #eef0f4;
 
-@custom-variant data-selected {
-  &:where([data-selected='true']) {
-    @slot;
-  }
-}
+  /* Night surfaces, use them through surface-night */
+  --color-night: #111a27;
+  --color-night-deep: #0b121c;
+  --color-night-raised: #1d2838;
+  --color-night-control: #26334a;
+  --color-night-control-hover: #33425c;
+  --color-night-border: #2b384d;
+  --color-night-foreground: #fff6e6;
+  --color-night-muted: #c9bda9;
 
-@custom-variant data-disabled {
-  &:where([data-disabled='true']),
-  &:where([data-disabled]:not([data-disabled='false'])) {
-    @slot;
-  }
-}
+  /* Statuses */
+  --color-destructive: #b3341f;
+  --color-success: #dce9dc;
+  --color-success-foreground: #24492f;
+  --color-warning: #ffe0b8;
+  --color-warning-foreground: #6b3a00;
+  --color-disabled: #e3d8c6;
+  --color-disabled-foreground: #6b5d49;
 
-@custom-variant data-active {
-  &:where([data-state='active']),
-  &:where([data-active]:not([data-active='false'])) {
-    @slot;
-  }
-}
+  --text-xs: 0.9375rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.45;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.5;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.5;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.5;
+  --text-2xl: 1.625rem;
+  --text-2xl--line-height: 1.2;
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 1.15;
+  --text-4xl: 2.5rem;
+  --text-4xl--line-height: 1.1;
 
-@custom-variant data-horizontal {
-  &:where([data-orientation='horizontal']) {
-    @slot;
-  }
-}
+  --radius-sm: 0.75rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.125rem;
+  --radius-xl: 1.375rem;
+  --radius-2xl: 1.75rem;
+  --radius-3xl: 2.25rem;
+  --radius-4xl: 3rem;
 
-@custom-variant data-vertical {
-  &:where([data-orientation='vertical']) {
-    @slot;
-  }
-}
+  --shadow-card: 0 14px 38px #4a35141f;
+  --shadow-popover: 0 18px 50px #4a351440;
+  --shadow-glow: 0 0 0 5px #f5c26b3d, 0 8px 24px #c98a2240;
+  --shadow-glow-hover: 0 0 0 8px #f5c26b4d, 0 10px 34px #c98a2266;
 
-@utility no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
 
-  &::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-@theme inline {
   @keyframes accordion-down {
     from {
       height: 0;
     }
     to {
-      height: var(--radix-accordion-content-height, var(--accordion-panel-height, auto));
+      height: var(--radix-accordion-content-height);
     }
   }
 
   @keyframes accordion-up {
     from {
-      height: var(--radix-accordion-content-height, var(--accordion-panel-height, auto));
+      height: var(--radix-accordion-content-height);
     }
     to {
       height: 0;
     }
   }
-}
-
-:root {
-  /* Surfaces — warm cream ("Персик і крем") */
-  --background: #fff8f1;
-  --foreground: #3a2a1d;
-  --card: #ffffff;
-  --card-foreground: #3a2a1d;
-  --popover: #ffffff;
-  --popover-foreground: #3a2a1d;
-
-  /* Brand — warm coral. --primary is a FILL only; text on it must be dark */
-  --primary: #ff6b45;
-  --primary-foreground: #3a2a1d;
-  --primary-text: #b04522;
-  --primary-graphic: #e04a22;
-
-  /* Neutrals — peach tints */
-  --secondary: #fdefdf;
-  --secondary-foreground: #3a2a1d;
-  --muted: #fff1e6;
-  --muted-foreground: #6e5a47;
-  --accent: #ffe3cf;
-  --accent-foreground: #b04522;
-
-  /* Semantic */
-  --destructive: #c9363b;
-  --success: #26744c;
-  --warning: #ffb020;
-
-  /* Structure */
-  --border: #f0dfcf;
-  --input: #e3cdb6;
-  --ring: #e04a22;
-  --radius: 0.75rem;
-
-  /* Brand extras */
-  --ink: #3a2a1d;
-  --ink-soft: #5a4636;
-  --surface-subtle: #fdefdf;
-  --warm-amber: #ffb020;
-  --sky: #dceafb;
-
-  /* Peach accents used across the redesign */
-  --peach: #ffeee1;
-  --peach-deep: #ffe3cf;
-  --cream-accent: #fdefdf;
-  --text-tertiary: #7e6350;
-  --star: #b27a05;
-
-  /* Tinted icon chips: solid color ≥3:1 on its soft fill */
-  --tint-green: #26744c;
-  --tint-green-soft: #d7f3e3;
-  --tint-blue: #2a6399;
-  --tint-blue-soft: #dceafb;
-  --tint-pink: #b8397f;
-  --tint-pink-soft: #f5dcec;
-  --tint-amber: #9c6a1e;
-  --tint-amber-soft: #fde8c8;
-  --tint-violet: #5a48c9;
-  --tint-violet-soft: #ede4f7;
-
-  /* Text on dark (ink) surfaces */
-  --on-ink: #fafaf7;
-  --on-ink-muted: #c4b4a5;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-html {
-  height: 100%;
-}
-
-body {
-  min-height: 100%;
-}
-
-svg {
-  vertical-align: middle;
-}
-
-@theme inline {
-  --font-heading: var(--font-nunito), 'Nunito', system-ui, sans-serif;
-  --font-sans: var(--font-manrope), 'Manrope', system-ui, sans-serif;
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-primary-text: var(--primary-text);
-  --color-primary-graphic: var(--primary-graphic);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --color-foreground: var(--foreground);
-  --color-background: var(--background);
-  --radius-sm: calc(var(--radius) * 0.67);
-  --radius-md: calc(var(--radius) * 0.85);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.33);
-  --radius-2xl: calc(var(--radius) * 2);
-  --radius-3xl: calc(var(--radius) * 2.67);
-
-  /* Custom brand tokens available as Tailwind utilities */
-  --color-ink: var(--ink);
-  --color-ink-soft: var(--ink-soft);
-  --color-surface-subtle: var(--surface-subtle);
-  --color-warm-amber: var(--warm-amber);
-  --color-success: var(--success);
-  --color-warning: var(--warning);
-  --color-sky: var(--sky);
-  --color-peach: var(--peach);
-  --color-peach-deep: var(--peach-deep);
-  --color-cream-accent: var(--cream-accent);
-  --color-text-tertiary: var(--text-tertiary);
-  --color-star: var(--star);
-  --color-tint-green: var(--tint-green);
-  --color-tint-green-soft: var(--tint-green-soft);
-  --color-tint-blue: var(--tint-blue);
-  --color-tint-blue-soft: var(--tint-blue-soft);
-  --color-tint-pink: var(--tint-pink);
-  --color-tint-pink-soft: var(--tint-pink-soft);
-  --color-tint-amber: var(--tint-amber);
-  --color-tint-amber-soft: var(--tint-amber-soft);
-  --color-tint-violet: var(--tint-violet);
-  --color-tint-violet-soft: var(--tint-violet-soft);
-  --color-on-ink: var(--on-ink);
-  --color-on-ink-muted: var(--on-ink-muted);
 }
 
 @layer base {
   * {
     @apply border-border;
   }
+
   body {
-    @apply bg-background text-foreground;
-    font-family: var(--font-sans);
+    @apply min-h-dvh bg-background font-sans text-base font-semibold text-foreground antialiased;
   }
-  h1,
-  h2,
+
+  h1 {
+    @apply heading-1;
+  }
+
+  h2 {
+    @apply heading-2;
+  }
+
   h3 {
-    font-family: var(--font-heading);
+    @apply heading-3;
   }
-  img {
-    max-width: 100%;
-    height: auto;
-    display: block;
-  }
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
+
   button:not(:disabled),
-  [role='button']:not([aria-disabled='true']),
-  [role='checkbox'],
-  [role='radio'],
-  [role='switch'],
-  [role='tab'],
   [role='option'],
-  [role='menuitem'],
-  select:not(:disabled),
-  summary,
   label[for],
-  input[type='checkbox']:not(:disabled),
-  input[type='radio']:not(:disabled) {
+  summary {
     cursor: pointer;
   }
+
   ::placeholder {
-    color: var(--muted-foreground);
-    opacity: 1;
+    @apply font-semibold text-placeholder opacity-100;
   }
+
   :focus-visible {
-    outline: 2px solid var(--ink);
-    outline-offset: 2px;
+    outline: 3px solid var(--color-ring);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-@utility scrollbar-hide {
+@utility heading-1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.25rem, 1.75rem + 2vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.08;
+}
+
+@utility heading-2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+@utility heading-3 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 1.125rem + 0.5vw, 1.5625rem);
+  font-weight: 700;
+  line-height: 1.18;
+}
+
+@utility page-container {
+  width: 100%;
+  max-width: 85rem;
+  margin-inline: auto;
+  padding-inline: --spacing(4);
+
+  @variant md {
+    padding-inline: --spacing(10);
+  }
+}
+
+@utility panel {
+  padding: --spacing(6) --spacing(5);
+  border-radius: var(--radius-2xl);
+  background-color: var(--color-card);
+  box-shadow: var(--shadow-card);
+
+  @variant md {
+    padding: --spacing(9) --spacing(10);
+    border-radius: var(--radius-3xl);
+  }
+}
+
+/* Remaps the text, border and focus colors, so the same components work on dark surfaces */
+@utility surface-night {
+  --color-foreground: var(--color-night-foreground);
+  --color-muted-foreground: var(--color-night-muted);
+  --color-link: var(--color-primary);
+  --color-border: var(--color-night-border);
+  --color-ring: var(--color-primary);
+  color: var(--color-night-foreground);
+  background-color: var(--color-night);
+}
+
+@utility no-scrollbar {
   scrollbar-width: none;
+
   &::-webkit-scrollbar {
     display: none;
   }

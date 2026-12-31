@@ -17,10 +17,10 @@ const ICONS: Record<Item['icon'], LucideIcon> = {
 }
 
 const COLORS: Record<Item['color'], { icon: string; bg: string }> = {
-  green: { icon: 'text-tint-green', bg: 'bg-tint-green-soft' },
-  blue: { icon: 'text-tint-blue', bg: 'bg-tint-blue-soft' },
-  peach: { icon: 'text-primary-graphic', bg: 'bg-peach-deep' },
-  pink: { icon: 'text-tint-pink', bg: 'bg-tint-pink-soft' },
+  green: { icon: 'text-link', bg: 'bg-muted' },
+  blue: { icon: 'text-link', bg: 'bg-muted' },
+  peach: { icon: 'text-link', bg: 'bg-muted' },
+  pink: { icon: 'text-link', bg: 'bg-muted' },
 }
 
 async function fetchWhyUs(): Promise<WhyUsSectionData> {
@@ -34,12 +34,12 @@ export async function WhyUsSection() {
   if (items.length === 0) return null
 
   return (
-    <section className="py-16 lg:py-20 bg-cream-accent">
+    <section className="py-16 lg:py-20 bg-muted">
       <div className="max-w-7xl mx-auto px-6">
         {(data.label || data.heading) && (
           <div className="text-center mb-12">
             {data.label && (
-              <p className="text-[11px] font-extrabold text-primary-text uppercase tracking-[0.18em] mb-2">
+              <p className="text-[11px] font-extrabold text-link uppercase tracking-[0.18em] mb-2">
                 {data.label}
               </p>
             )}
@@ -56,7 +56,7 @@ export async function WhyUsSection() {
             return (
               <div
                 key={item.id ?? item.title}
-                className="bg-card border border-[#F5E3D2] rounded-[22px] p-7 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
+                className="bg-card border border-border rounded-[22px] p-7 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
               >
                 <div
                   className={`w-12 h-12 rounded-2xl ${color.bg} flex items-center justify-center mb-[18px]`}
@@ -66,7 +66,9 @@ export async function WhyUsSection() {
                 <h3 className="font-extrabold text-foreground mb-2 text-[15px] leading-snug">
                   {item.title}
                 </h3>
-                <p className="text-text-tertiary text-[13px] leading-relaxed">{item.description}</p>
+                <p className="text-muted-foreground text-[13px] leading-relaxed">
+                  {item.description}
+                </p>
               </div>
             )
           })}

@@ -187,7 +187,7 @@ export default async function ProductPage({ params }: Props) {
                 {product.price.toLocaleString('uk-UA')} ₴
               </span>
               {inStock ? (
-                <span className="text-sm text-success font-bold">В наявності</span>
+                <span className="text-sm text-success-foreground font-bold">В наявності</span>
               ) : (
                 <span className="text-sm text-muted-foreground">Немає в наявності</span>
               )}
@@ -211,14 +211,14 @@ export default async function ProductPage({ params }: Props) {
                   Опис
                 </h2>
                 {product.description && (
-                  <p className="text-sm text-ink-soft leading-relaxed mb-4">
+                  <p className="text-sm text-foreground leading-relaxed mb-4">
                     {product.description}
                   </p>
                 )}
                 {product.features && product.features.length > 0 && (
                   <ul className="flex flex-col gap-2">
                     {product.features.map((f, i) => (
-                      <li key={i} className="flex items-start gap-2.5 text-sm text-ink-soft">
+                      <li key={i} className="flex items-start gap-2.5 text-sm text-foreground">
                         <span className="mt-1 w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
                         {f.text}
                       </li>
@@ -238,7 +238,7 @@ export default async function ProductPage({ params }: Props) {
                     <div
                       key={i}
                       className={`flex justify-between items-center px-4 py-3 text-sm ${
-                        i % 2 === 0 ? 'bg-cream-accent' : 'bg-transparent'
+                        i % 2 === 0 ? 'bg-muted' : 'bg-transparent'
                       }`}
                     >
                       <span className="text-muted-foreground">{char.key}</span>

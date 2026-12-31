@@ -5,13 +5,13 @@ import { cachedFind } from '@/lib/payload-cache'
 import type { Media } from '@/payload-types'
 
 export const CATEGORY_BG_COLORS = [
-  'bg-peach-deep',
-  'bg-tint-blue-soft',
-  'bg-tint-amber-soft',
-  'bg-[#D7EFE3]',
-  'bg-tint-pink-soft',
-  'bg-tint-blue-soft',
-  'bg-[#D7EFE3]',
+  'bg-muted',
+  'bg-muted',
+  'bg-muted',
+  'bg-success',
+  'bg-muted',
+  'bg-muted',
+  'bg-success',
 ]
 
 export async function CategoriesSection() {
@@ -40,14 +40,14 @@ export async function CategoriesSection() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 mb-8">
           <div>
-            <p className="text-[11px] font-extrabold text-primary-text uppercase tracking-[0.18em] mb-2">
+            <p className="text-[11px] font-extrabold text-link uppercase tracking-[0.18em] mb-2">
               Каталог
             </p>
             <h2 className="text-3xl font-black text-foreground">Оберіть категорію</h2>
           </div>
           <Link
             href="/catalog"
-            className="text-sm font-bold text-text-tertiary hover:text-foreground transition-colors duration-200 whitespace-nowrap"
+            className="text-sm font-bold text-muted-foreground hover:text-foreground transition-colors duration-200 whitespace-nowrap"
           >
             Всі категорії →
           </Link>

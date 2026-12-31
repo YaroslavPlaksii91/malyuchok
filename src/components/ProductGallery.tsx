@@ -3,14 +3,7 @@
 import { useState, useCallback } from 'react'
 import Image from 'next/image'
 import { Button } from '@/components/ui/button'
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-  type CarouselApi,
-} from '@/components/ui/carousel'
+import { Carousel, type CarouselApi } from '@/components/ui/carousel'
 
 interface GalleryImage {
   url: string
@@ -39,7 +32,7 @@ export function ProductGallery({ images }: { images: GalleryImage[] }) {
 
   if (!images.length) {
     return (
-      <div className="aspect-square rounded-2xl bg-peach flex items-center justify-center text-7xl opacity-20">
+      <div className="aspect-square rounded-2xl bg-muted flex items-center justify-center text-7xl opacity-20">
         🧸
       </div>
     )
@@ -47,30 +40,19 @@ export function ProductGallery({ images }: { images: GalleryImage[] }) {
 
   return (
     <div className="flex flex-col gap-3">
-      <Carousel setApi={handleSetApi} opts={{ loop: false }} className="w-full">
-        <CarouselContent>
-          {images.map((img, i) => (
-            <CarouselItem key={i}>
-              <div className="relative aspect-square rounded-2xl overflow-hidden bg-peach">
-                <Image
-                  src={img.url}
-                  alt={img.alt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                  priority={i === 0}
-                />
-              </div>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-
-        {images.length > 1 && (
-          <>
-            <CarouselPrevious className="left-3" />
-            <CarouselNext className="right-3" />
-          </>
-        )}
+      <Carousel setApi={handleSetApi}>
+        {images.map((img, i) => (
+          <div key={i} className="relative aspect-square rounded-2xl overflow-hidden bg-muted">
+            <Image
+              src={img.url}
+              alt={img.alt}
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
+              priority={i === 0}
+            />
+          </div>
+        ))}
       </Carousel>
 
       {images.length > 1 && (
@@ -79,7 +61,7 @@ export function ProductGallery({ images }: { images: GalleryImage[] }) {
             <Button
               key={i}
               variant="ghost"
-              size="icon-xs"
+              size="icon-sm"
               onClick={() => api?.scrollTo(i)}
               className={`h-1.5 min-w-0 rounded-full p-0 ${
                 i === current
@@ -93,7 +75,7 @@ export function ProductGallery({ images }: { images: GalleryImage[] }) {
       )}
 
       {images.length > 1 && (
-        <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
+        <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
           {images.map((img, i) => (
             <Button
               key={i}
@@ -101,7 +83,7 @@ export function ProductGallery({ images }: { images: GalleryImage[] }) {
               size="icon"
               onClick={() => api?.scrollTo(i)}
               aria-label={`Фото ${i + 1}`}
-              className={`relative shrink-0 size-16 rounded-xl overflow-hidden bg-peach p-0 hover:bg-peach ${
+              className={`relative shrink-0 size-16 rounded-xl overflow-hidden bg-muted p-0 hover:bg-muted ${
                 i === current
                   ? 'ring-2 ring-foreground ring-offset-1'
                   : 'opacity-50 hover:opacity-80'

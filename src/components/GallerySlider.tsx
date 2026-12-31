@@ -30,7 +30,7 @@ export function GallerySlider({ images }: { images: GalleryImage[] }) {
         {images.map((img) => (
           <div
             key={img.id}
-            className="snap-start shrink-0 relative overflow-hidden rounded-2xl bg-surface-subtle"
+            className="snap-start shrink-0 relative overflow-hidden rounded-2xl bg-muted"
             style={{ width: 'calc(33.333% - 8px)', aspectRatio: '4 / 3' }}
           >
             <Image
@@ -49,7 +49,7 @@ export function GallerySlider({ images }: { images: GalleryImage[] }) {
         size="icon"
         onClick={() => scroll('prev')}
         aria-label="Попереднє фото"
-        className="absolute left-3 top-1/2 -translate-y-1/2 z-10 size-10 rounded-full bg-white/90 backdrop-blur-sm shadow-md opacity-0 group-hover/slider:opacity-100 group-focus-within/slider:opacity-100 focus-visible:opacity-100 hover:bg-white"
+        className="absolute left-3 top-1/2 -translate-y-1/2 z-10 size-10 rounded-full bg-card/90 backdrop-blur-sm shadow-md opacity-0 group-hover/slider:opacity-100 group-focus-within/slider:opacity-100 focus-visible:opacity-100 hover:bg-card"
       >
         <ChevronLeft className="size-5" />
       </Button>
@@ -58,7 +58,7 @@ export function GallerySlider({ images }: { images: GalleryImage[] }) {
         size="icon"
         onClick={() => scroll('next')}
         aria-label="Наступне фото"
-        className="absolute right-3 top-1/2 -translate-y-1/2 z-10 size-10 rounded-full bg-white/90 backdrop-blur-sm shadow-md opacity-0 group-hover/slider:opacity-100 group-focus-within/slider:opacity-100 focus-visible:opacity-100 hover:bg-white"
+        className="absolute right-3 top-1/2 -translate-y-1/2 z-10 size-10 rounded-full bg-card/90 backdrop-blur-sm shadow-md opacity-0 group-hover/slider:opacity-100 group-focus-within/slider:opacity-100 focus-visible:opacity-100 hover:bg-card"
       >
         <ChevronRight className="size-5" />
       </Button>

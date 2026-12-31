@@ -50,7 +50,7 @@ export function ContactForm() {
   if (success) {
     return (
       <div role="status" className="flex flex-col items-center justify-center py-16 text-center">
-        <CheckCircle2 className="w-14 h-14 text-primary-graphic mb-4" />
+        <CheckCircle2 className="w-14 h-14 text-link mb-4" />
         <p className="text-xl font-black text-foreground mb-2">Повідомлення надіслано!</p>
         <p className="text-muted-foreground text-sm">Ми зв&apos;яжемося з вами найближчим часом.</p>
       </div>

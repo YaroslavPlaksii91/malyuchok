@@ -1,11 +1,6 @@
 'use client'
 
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-  InputGroupText,
-} from '@/components/ui/input-group'
+import { InputGroup, InputGroupInput } from '@/components/ui/input-group'
 import { PHONE_PREFIX, phoneDigits, formatPhoneDigits } from '@/lib/phone'
 
 type Props = {
@@ -31,9 +26,7 @@ export function PhoneInput({
 
   return (
     <InputGroup className={className}>
-      <InputGroupAddon>
-        <InputGroupText className="font-semibold text-foreground">{PHONE_PREFIX}</InputGroupText>
-      </InputGroupAddon>
+      <span>{PHONE_PREFIX}</span>
       <InputGroupInput
         id={id}
         type="tel"
@@ -45,7 +38,6 @@ export function PhoneInput({
         placeholder="67 123 45 67"
         aria-invalid={invalid || undefined}
         aria-describedby={describedBy}
-        className="pl-1"
       />
     </InputGroup>
   )

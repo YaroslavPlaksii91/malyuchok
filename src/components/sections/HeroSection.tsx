@@ -24,13 +24,14 @@ export async function HeroSection() {
     <section
       className="relative overflow-hidden"
       style={{
-        background: 'radial-gradient(120% 100% at 85% 10%, #FFE3CF 0%, #FFF8F1 55%)',
+        background:
+          'radial-gradient(120% 100% at 85% 10%, var(--color-muted) 0%, var(--color-background) 55%)',
       }}
     >
       <div className="max-w-7xl mx-auto px-6 py-10 lg:py-14 flex flex-col lg:flex-row lg:items-start gap-10 lg:gap-14">
         <div className="flex-1 lg:max-w-[520px] lg:pt-2">
           {hero.badge && (
-            <div className="inline-flex items-center gap-2 bg-peach-deep text-accent-foreground font-extrabold text-xs px-3.5 py-[7px] rounded-full mb-5">
+            <div className="inline-flex items-center gap-2 bg-muted text-link font-extrabold text-xs px-3.5 py-[7px] rounded-full mb-5">
               {hero.badge}
             </div>
           )}
@@ -57,7 +58,7 @@ export async function HeroSection() {
             </Link>
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center gap-2 bg-white text-foreground font-bold text-[15px] px-6 py-4 rounded-2xl border border-border hover:bg-peach/40 transition-all duration-200"
+              className="inline-flex items-center justify-center gap-2 bg-card text-foreground font-bold text-[15px] px-6 py-4 rounded-2xl border border-border hover:bg-muted/40 transition-all duration-200"
             >
               <MessageCircle className="w-4 h-4" />
               Допомогти з вибором
@@ -69,7 +70,7 @@ export async function HeroSection() {
               {stats.map((s, i) => (
                 <div key={i}>
                   <div className="text-2xl font-black text-foreground">{s.value}</div>
-                  <div className="text-xs text-text-tertiary mt-0.5">{s.label}</div>
+                  <div className="text-xs text-muted-foreground mt-0.5">{s.label}</div>
                 </div>
               ))}
             </div>
@@ -77,7 +78,7 @@ export async function HeroSection() {
         </div>
 
         <div className="flex-1 relative w-full">
-          <div className="relative w-full h-[280px] sm:h-[400px] lg:h-[520px] rounded-[28px] lg:rounded-[32px] overflow-hidden border-[6px] lg:border-[7px] border-white shadow-[0_30px_54px_-18px_rgba(180,100,60,0.4)] bg-peach-deep">
+          <div className="relative w-full h-[280px] sm:h-[400px] lg:h-[520px] rounded-[28px] lg:rounded-[32px] overflow-hidden border-[6px] lg:border-[7px] border-white shadow-[0_30px_54px_-18px_rgba(180,100,60,0.4)] bg-muted">
             {imageUrl ? (
               <>
                 <Image

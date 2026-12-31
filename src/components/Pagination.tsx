@@ -52,7 +52,7 @@ export function Pagination({ basePath, searchParams, page, totalPages }: Props) 
           href={href(page - 1)}
           rel="prev"
           aria-label="Попередня сторінка"
-          className={`${itemClass} hover:bg-peach`}
+          className={`${itemClass} hover:bg-muted`}
         >
           <ChevronLeft className="size-4" />
         </Link>
@@ -68,7 +68,7 @@ export function Pagination({ basePath, searchParams, page, totalPages }: Props) 
             …
           </span>
         ) : item === page ? (
-          <span key={item} aria-current="page" className={`${itemClass} bg-ink text-white`}>
+          <span key={item} aria-current="page" className={`${itemClass} bg-night text-white`}>
             {item}
           </span>
         ) : (
@@ -76,7 +76,7 @@ export function Pagination({ basePath, searchParams, page, totalPages }: Props) 
             key={item}
             href={href(item)}
             aria-label={`Сторінка ${item}`}
-            className={`${itemClass} text-foreground hover:bg-peach`}
+            className={`${itemClass} text-foreground hover:bg-muted`}
           >
             {item}
           </Link>
@@ -88,7 +88,7 @@ export function Pagination({ basePath, searchParams, page, totalPages }: Props) 
           href={href(page + 1)}
           rel="next"
           aria-label="Наступна сторінка"
-          className={`${itemClass} hover:bg-peach`}
+          className={`${itemClass} hover:bg-muted`}
         >
           <ChevronRight className="size-4" />
         </Link>

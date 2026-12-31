@@ -40,7 +40,7 @@ export default function CartPage() {
     <>
       <div className="max-w-7xl mx-auto px-6 py-10 pb-40 lg:pb-10">
         <div className="flex items-center gap-3 mb-8">
-          <ShoppingBag className="w-6 h-6 text-primary-graphic" />
+          <ShoppingBag className="w-6 h-6 text-link" />
           <h1 className="text-2xl font-black text-foreground">Кошик</h1>
           <span className="text-sm text-muted-foreground">({items.length})</span>
         </div>
@@ -52,7 +52,7 @@ export default function CartPage() {
                 key={item.id}
                 className="flex items-center gap-4 bg-card border border-border rounded-2xl p-4 shadow-sm"
               >
-                <div className="w-20 h-20 rounded-xl overflow-hidden bg-surface-subtle border border-border flex-shrink-0">
+                <div className="w-20 h-20 rounded-xl overflow-hidden bg-muted border border-border flex-shrink-0">
                   {item.image ? (
                     <Image
                       src={item.image}
@@ -80,7 +80,7 @@ export default function CartPage() {
                   {item.unavailable ? (
                     <p className="text-destructive font-bold mt-1.5 text-sm">Немає в наявності</p>
                   ) : (
-                    <p className="text-primary-text font-black mt-1.5 text-base">
+                    <p className="text-link font-black mt-1.5 text-base">
                       {(item.price * item.quantity).toLocaleString('uk-UA')} ₴
                     </p>
                   )}
@@ -170,7 +170,7 @@ export default function CartPage() {
 
               <div className="flex items-center justify-between mb-6">
                 <span className="font-black text-foreground">Разом</span>
-                <span className="text-2xl font-black text-primary-text">
+                <span className="text-2xl font-black text-link">
                   {totalPrice.toLocaleString('uk-UA')} ₴
                 </span>
               </div>

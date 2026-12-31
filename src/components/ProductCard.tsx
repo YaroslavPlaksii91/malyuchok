@@ -45,8 +45,8 @@ export function ProductCard({
   const snapshot = { id, title, price, brand, image: imageUrl }
 
   return (
-    <div className="group flex flex-col bg-white rounded-[22px] border border-[#F5E3D2] overflow-hidden hover:border-primary/30 hover:shadow-lg transition-all duration-300">
-      <div className="relative aspect-square bg-peach overflow-hidden">
+    <div className="group flex flex-col bg-card rounded-[22px] border border-border overflow-hidden hover:border-primary/30 hover:shadow-lg transition-all duration-300">
+      <div className="relative aspect-square bg-muted overflow-hidden">
         <Link href={`/product/${id}`} tabIndex={-1} aria-hidden="true" className="absolute inset-0">
           {imageUrl ? (
             <Image
@@ -90,7 +90,7 @@ export function ProductCard({
           className={`absolute top-3 right-3 z-10 rounded-full ${
             wishlisted
               ? 'bg-rose-500 text-white shadow-md hover:bg-rose-500 hover:text-white'
-              : 'bg-white/70 backdrop-blur-sm text-muted-foreground opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100 hover:text-rose-500 hover:bg-white'
+              : 'bg-card/70 backdrop-blur-sm text-muted-foreground opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100 hover:text-rose-500 hover:bg-card'
           }`}
         >
           <Heart className={`size-3.5 ${wishlisted ? 'fill-current' : ''}`} />
@@ -100,22 +100,19 @@ export function ProductCard({
       <div className="flex flex-col flex-1 p-4 gap-1">
         <div className="flex items-center justify-between gap-2">
           {brand && (
-            <span className="text-[11px] font-extrabold uppercase tracking-[0.1em] text-text-tertiary">
+            <span className="text-[11px] font-extrabold uppercase tracking-[0.1em] text-muted-foreground">
               {brand}
             </span>
           )}
           {ageRecommendation && (
-            <span className="text-[11px] font-bold text-text-tertiary shrink-0">
+            <span className="text-[11px] font-bold text-muted-foreground shrink-0">
               {ageRecommendation} р.
             </span>
           )}
         </div>
 
         <h3 className="text-sm font-bold text-foreground line-clamp-2 leading-snug mt-0.5">
-          <Link
-            href={`/product/${id}`}
-            className="hover:text-primary-text transition-colors duration-150"
-          >
+          <Link href={`/product/${id}`} className="hover:text-link transition-colors duration-150">
             {title}
           </Link>
         </h3>
@@ -126,12 +123,12 @@ export function ProductCard({
           </p>
 
           {qty > 0 ? (
-            <div className="flex items-center gap-0.5 bg-ink rounded-xl p-0.5 shrink-0">
+            <div className="flex items-center gap-0.5 bg-night rounded-xl p-0.5 shrink-0">
               <Button
                 variant="ghost"
                 size="icon-sm"
                 onClick={() => updateQuantity(id, qty - 1)}
-                className="rounded-lg text-white hover:bg-white/10 hover:text-white"
+                className="rounded-lg text-white hover:bg-card/10 hover:text-white"
                 aria-label="Зменшити кількість"
               >
                 <Minus className="size-3" />
@@ -143,7 +140,7 @@ export function ProductCard({
                 variant="ghost"
                 size="icon-sm"
                 onClick={() => updateQuantity(id, qty + 1)}
-                className="rounded-lg text-white hover:bg-white/10 hover:text-white"
+                className="rounded-lg text-white hover:bg-card/10 hover:text-white"
                 aria-label="Збільшити кількість"
               >
                 <Plus className="size-3" />
@@ -155,7 +152,7 @@ export function ProductCard({
               onClick={() => addItem(snapshot)}
               disabled={!inStock}
               aria-label="В кошик"
-              className="rounded-xl bg-ink text-white hover:bg-primary hover:text-primary-foreground disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100"
+              className="rounded-xl bg-night text-white hover:bg-primary hover:text-primary-foreground disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100"
             >
               <ShoppingCart className="size-4" />
             </Button>
