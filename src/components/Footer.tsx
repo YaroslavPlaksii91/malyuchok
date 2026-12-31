@@ -68,7 +68,6 @@ export async function Footer() {
             <nav aria-label="Допомога" className="flex flex-col gap-3">
               {[
                 { href: '/info', label: 'Питання та відповіді' },
-                { href: '/offer', label: 'Публічна оферта' },
                 { href: '/privacy', label: 'Політика конфіденційності' },
               ].map((l) => (
                 <Link

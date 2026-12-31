@@ -1,5 +1,6 @@
 import * as migration_20261230_120715_init from './20261230_120715_init';
 import * as migration_20261230_162529_media_object_key from './20261230_162529_media_object_key';
+import * as migration_20261231_104851_drop_reviews_and_brands from './20261231_104851_drop_reviews_and_brands';
 
 export const migrations = [
   {
@@ -10,6 +11,11 @@ export const migrations = [
   {
     up: migration_20261230_162529_media_object_key.up,
     down: migration_20261230_162529_media_object_key.down,
-    name: '20261230_162529_media_object_key'
+    name: '20261230_162529_media_object_key',
+  },
+  {
+    up: migration_20261231_104851_drop_reviews_and_brands.up,
+    down: migration_20261231_104851_drop_reviews_and_brands.down,
+    name: '20261231_104851_drop_reviews_and_brands'
   },
 ];

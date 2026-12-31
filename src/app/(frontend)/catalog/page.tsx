@@ -23,7 +23,6 @@ interface Props {
     category?: string
     condition?: string
     sort?: string
-    brand?: string
     minPrice?: string
     maxPrice?: string
     inStock?: string
@@ -37,7 +36,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   return {
     title: page > 1 ? `Каталог — сторінка ${page}` : 'Каталог',
     description:
-      'Каталог дитячих товарів: коляски, велосипеди, самокати, автокрісла. Фільтри за брендом, ціною та наявністю.',
+      'Каталог дитячих товарів: коляски, велосипеди, самокати, автокрісла. Фільтри за ціною, станом та наявністю.',
     alternates: { canonical: pageHref('/catalog', {}, page) },
   }
 }
@@ -48,12 +47,13 @@ export default async function CatalogPage({ searchParams }: Props) {
   const filters = parseProductFilters(params)
   const page = parsePage(params.page)
 
-  const [{ docs: allBrands }, { docs: allCategories }] = await Promise.all([
-    cachedFind({ collection: 'brands', limit: 50, depth: 0 }),
-    cachedFind({ collection: 'categories', limit: 50, depth: 0, sort: '_order' }),
-  ])
+  const { docs: allCategories } = await cachedFind({
+    collection: 'categories',
+    limit: 50,
+    depth: 0,
+    sort: '_order',
+  })
 
-  const brandsForFilter = allBrands.flatMap((b) => (b.slug ? [{ name: b.name, slug: b.slug }] : []))
   const categoriesForFilter = allCategories.flatMap((c) =>
     c.slug ? [{ name: c.name, slug: c.slug }] : [],
   )
@@ -67,7 +67,7 @@ export default async function CatalogPage({ searchParams }: Props) {
     totalPages,
   } = await cachedFind({
     collection: 'products',
-    where: buildProductWhere(filters, allBrands, base),
+    where: buildProductWhere(filters, base),
     select: PRODUCT_CARD_SELECT,
     limit: PRODUCTS_PER_PAGE,
     page,
@@ -95,12 +95,10 @@ export default async function CatalogPage({ searchParams }: Props) {
       <div className="flex flex-col lg:flex-row gap-6 lg:gap-10 items-start">
         <Suspense>
           <FilterSidebar
-            brands={brandsForFilter}
             categories={categoriesForFilter}
             basePath="/catalog"
             showCategory
             currentCategory={category}
-            currentBrand={filters.brandSlug}
             currentMinPrice={filters.minPrice}
             currentMaxPrice={filters.maxPrice}
             currentInStock={filters.inStock}

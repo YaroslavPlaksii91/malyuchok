@@ -58,13 +58,8 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   const filters = parseProductFilters(query)
   const page = parsePage(query.page)
 
-  const [category, { docs: allBrands }] = await Promise.all([
-    getCategory(slug),
-    cachedFind({ collection: 'brands', limit: 50, depth: 0 }),
-  ])
+  const category = await getCategory(slug)
   if (!category) notFound()
-
-  const brandsForFilter = allBrands.flatMap((b) => (b.slug ? [{ name: b.name, slug: b.slug }] : []))
 
   const {
     docs: products,
@@ -72,7 +67,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
     totalPages,
   } = await cachedFind({
     collection: 'products',
-    where: buildProductWhere(filters, allBrands, [{ category: { equals: category.id } }]),
+    where: buildProductWhere(filters, [{ category: { equals: category.id } }]),
     select: PRODUCT_CARD_SELECT,
     limit: PRODUCTS_PER_PAGE,
     page,
@@ -121,9 +116,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
         <div className="lg:flex lg:gap-10 lg:items-start">
           <Suspense>
             <FilterSidebar
-              brands={brandsForFilter}
               basePath={basePath}
-              currentBrand={filters.brandSlug}
               currentMinPrice={filters.minPrice}
               currentMaxPrice={filters.maxPrice}
               currentInStock={filters.inStock}

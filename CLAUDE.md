@@ -9,3 +9,9 @@ Start with `.claude/skills/payload/SKILL.md` for backend/CMS tasks, or
 `.claude/skills/next/SKILL.md` for frontend tasks.
 
 Then see the Payload skill's `reference/` folder for detailed docs.
+
+## Migrations
+
+Every collection change needs `npm run generate:types` and a migration. The local and the deployed database are both updated by migrations only.
+
+D1 always enforces foreign keys and ignores `PRAGMA foreign_keys=OFF`. When a generated migration rebuilds a table (`__new_…`, then `DROP TABLE`), its child rows get deleted. Keep them the way `drop_reviews_and_brands` does and test on a database with data.

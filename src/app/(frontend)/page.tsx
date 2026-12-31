@@ -3,9 +3,7 @@ import { HeroSection } from '@/components/sections/HeroSection'
 import { CategoriesSection } from '@/components/sections/CategoriesSection'
 import { FeaturedProducts } from '@/components/sections/FeaturedProducts'
 import { WhyUsSection } from '@/components/sections/WhyUsSection'
-import { BrandsStrip } from '@/components/sections/BrandsStrip'
 import { CTASection } from '@/components/sections/CTASection'
-import { ReviewsSection } from '@/components/sections/ReviewsSection'
 import { GallerySection } from '@/components/sections/GallerySection'
 import { JsonLd } from '@/components/JsonLd'
 import { fetchSettings } from '@/lib/site-settings'
@@ -53,9 +51,7 @@ export default async function HomePage() {
       <CategoriesSection />
       <WhyUsSection />
       <FeaturedProducts />
-      <BrandsStrip />
       <CTASection />
-      <ReviewsSection />
       <GallerySection />
     </>
   )

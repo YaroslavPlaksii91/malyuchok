@@ -7,7 +7,7 @@ export const Products: CollectionConfig = {
   labels: { singular: 'Товар', plural: 'Товари' },
   admin: {
     useAsTitle: 'title',
-    defaultColumns: ['title', 'category', 'brand', 'price', 'condition', 'isPopular', 'inStock'],
+    defaultColumns: ['title', 'category', 'price', 'condition', 'isPopular', 'inStock'],
   },
   access: {
     read: () => true,
@@ -28,12 +28,6 @@ export const Products: CollectionConfig = {
       relationTo: 'categories',
       required: true,
       label: 'Категорія',
-    },
-    {
-      name: 'brand',
-      type: 'relationship',
-      relationTo: 'brands',
-      label: 'Бренд',
     },
     {
       name: 'price',

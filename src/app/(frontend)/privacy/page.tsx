@@ -106,10 +106,6 @@ export default async function PrivacyPage() {
           Маєте запитання? Зверніться до нас через{' '}
           <Link href="/contact" className="text-link font-semibold hover:underline">
             сторінку контактів
-          </Link>{' '}
-          або ознайомтесь з{' '}
-          <Link href="/offer" className="text-link font-semibold hover:underline">
-            Публічною офертою
           </Link>
           .
         </p>

@@ -11,10 +11,8 @@ import type {
 import config from '@payload-config'
 
 const DEPENDENCIES: Partial<Record<CollectionSlug, CollectionSlug[]>> = {
-  products: ['categories', 'brands', 'media'],
+  products: ['categories', 'media'],
   categories: ['media'],
-  brands: ['media'],
-  reviews: ['products'],
 }
 
 export function collectionTag(slug: CollectionSlug): string {

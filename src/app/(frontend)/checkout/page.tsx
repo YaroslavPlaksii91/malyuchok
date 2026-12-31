@@ -449,11 +449,7 @@ function CheckoutForm() {
               </Button>
 
               <p className="text-[11px] text-muted-foreground mt-3 text-center leading-relaxed">
-                Натискаючи «Підтвердити замовлення», ви приймаєте умови{' '}
-                <Link href="/offer" className="underline hover:text-foreground">
-                  Публічної оферти
-                </Link>{' '}
-                та підтверджуєте, що ознайомилися з{' '}
+                Натискаючи «Підтвердити замовлення», ви підтверджуєте, що ознайомилися з{' '}
                 <Link href="/privacy" className="underline hover:text-foreground">
                   Політикою конфіденційності
                 </Link>

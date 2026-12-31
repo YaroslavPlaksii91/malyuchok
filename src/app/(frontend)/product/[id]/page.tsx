@@ -5,7 +5,6 @@ import { ProductGallery } from '@/components/ProductGallery'
 import { RelatedProducts } from '@/components/RelatedProducts'
 import { StickyCartBar } from '@/components/StickyCartBar'
 import { AddToCartButton } from '@/components/AddToCartButton'
-import { WishlistButton } from '@/components/WishlistButton'
 import { JsonLd } from '@/components/JsonLd'
 import type { Media, Product } from '@/payload-types'
 import type { Metadata } from 'next'
@@ -70,7 +69,6 @@ export default async function ProductPage({ params }: Props) {
     .filter((img): img is Media => typeof img === 'object' && img !== null && Boolean(img.url))
     .map((img, i) => ({ url: img.url!, alt: productImageAlt(product.title, i) }))
 
-  const brandName = typeof product.brand === 'object' && product.brand ? product.brand.name : ''
   const cat = typeof product.category === 'object' ? product.category : null
   const catName = cat?.name ?? ''
   const catSlug = cat?.slug ?? ''
@@ -81,7 +79,6 @@ export default async function ProductPage({ params }: Props) {
     id: String(product.id),
     title: product.title,
     price: product.price,
-    brand: brandName,
     image: images[0]?.url,
   }
 
@@ -92,7 +89,6 @@ export default async function ProductPage({ params }: Props) {
     name: product.title,
     description: product.description ?? undefined,
     image: images.map((img) => new URL(img.url, SITE_URL).href),
-    brand: brandName ? { '@type': 'Brand', name: brandName } : undefined,
     category: catName || undefined,
     itemCondition:
       product.condition === 'used'
@@ -176,11 +172,9 @@ export default async function ProductPage({ params }: Props) {
               )}
             </div>
 
-            <h1 className="text-2xl lg:text-3xl font-black text-foreground leading-snug mb-1">
+            <h1 className="text-2xl lg:text-3xl font-black text-foreground leading-snug mb-5">
               {product.title}
             </h1>
-
-            {brandName && <p className="text-sm text-muted-foreground mb-5">{brandName}</p>}
 
             <div className="flex items-baseline gap-3 mb-6">
               <span className="text-4xl font-black text-foreground">
@@ -200,7 +194,6 @@ export default async function ProductPage({ params }: Props) {
                 size="lg"
                 className="flex-1 h-14 rounded-xl text-base font-bold"
               />
-              <WishlistButton product={cartProduct} />
             </div>
 
             <div className="border-t border-border mb-8" />

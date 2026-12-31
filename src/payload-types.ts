@@ -70,9 +70,7 @@ export interface Config {
     users: User;
     media: Media;
     categories: Category;
-    brands: Brand;
     products: Product;
-    reviews: Review;
     orders: Order;
     messages: Message;
     'payload-kv': PayloadKv;
@@ -85,9 +83,7 @@ export interface Config {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
-    brands: BrandsSelect<false> | BrandsSelect<true>;
     products: ProductsSelect<false> | ProductsSelect<true>;
-    reviews: ReviewsSelect<false> | ReviewsSelect<true>;
     orders: OrdersSelect<false> | OrdersSelect<true>;
     messages: MessagesSelect<false> | MessagesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -206,28 +202,12 @@ export interface Category {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "brands".
- */
-export interface Brand {
-  id: number;
-  name: string;
-  slug?: string | null;
-  /**
-   * Відображати у стрічці брендів на головній сторінці
-   */
-  featured?: boolean | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "products".
  */
 export interface Product {
   id: number;
   title: string;
   category: number | Category;
-  brand?: (number | null) | Brand;
   price: number;
   images?: (number | Media)[] | null;
   description?: string | null;
@@ -249,18 +229,6 @@ export interface Product {
   condition: 'new' | 'used';
   isPopular?: boolean | null;
   inStock?: boolean | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "reviews".
- */
-export interface Review {
-  id: number;
-  authorName: string;
-  rating: '5' | '4' | '3' | '2' | '1';
-  text: string;
   updatedAt: string;
   createdAt: string;
 }
@@ -335,16 +303,8 @@ export interface PayloadLockedDocument {
         value: number | Category;
       } | null)
     | ({
-        relationTo: 'brands';
-        value: number | Brand;
-      } | null)
-    | ({
         relationTo: 'products';
         value: number | Product;
-      } | null)
-    | ({
-        relationTo: 'reviews';
-        value: number | Review;
       } | null)
     | ({
         relationTo: 'orders';
@@ -454,23 +414,11 @@ export interface CategoriesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "brands_select".
- */
-export interface BrandsSelect<T extends boolean = true> {
-  name?: T;
-  slug?: T;
-  featured?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "products_select".
  */
 export interface ProductsSelect<T extends boolean = true> {
   title?: T;
   category?: T;
-  brand?: T;
   price?: T;
   images?: T;
   description?: T;
@@ -492,17 +440,6 @@ export interface ProductsSelect<T extends boolean = true> {
   condition?: T;
   isPopular?: T;
   inStock?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "reviews_select".
- */
-export interface ReviewsSelect<T extends boolean = true> {
-  authorName?: T;
-  rating?: T;
-  text?: T;
   updatedAt?: T;
   createdAt?: T;
 }

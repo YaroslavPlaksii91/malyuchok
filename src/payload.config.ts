@@ -9,9 +9,7 @@ import { fileURLToPath } from 'url'
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Categories } from './collections/Categories'
-import { Brands } from './collections/Brands'
 import { Products } from './collections/Products'
-import { Reviews } from './collections/Reviews'
 import { Orders } from './collections/Orders'
 import { Messages } from './collections/Messages'
 import { SiteSettings } from './globals/SiteSettings'
@@ -42,7 +40,7 @@ export default buildConfig({
     },
   },
   csrf: [SITE_URL],
-  collections: [Users, Media, Categories, Brands, Products, Reviews, Orders, Messages],
+  collections: [Users, Media, Categories, Products, Orders, Messages],
   globals: [SiteSettings, HeroSection, GallerySettings, AboutSettings, WhyUsSection, FaqSettings],
   editor: lexicalEditor(),
   i18n: {
@@ -57,7 +55,7 @@ export default buildConfig({
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
-  db: sqliteD1Adapter({ binding: env.D1 }),
+  db: sqliteD1Adapter({ binding: env.D1, push: false }),
   plugins: [
     r2Storage({
       bucket: env.R2,

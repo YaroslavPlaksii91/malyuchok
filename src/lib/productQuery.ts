@@ -1,11 +1,9 @@
 import type { Where } from 'payload'
-import type { Brand } from '@/payload-types'
 
 export const PRODUCT_CARD_SELECT = {
   title: true,
   price: true,
   images: true,
-  brand: true,
   inStock: true,
   isPopular: true,
   condition: true,
@@ -21,7 +19,6 @@ export function parsePage(value?: string): number {
 }
 
 export type ProductFilterParams = {
-  brand?: string
   minPrice?: string
   maxPrice?: string
   inStock?: string
@@ -30,7 +27,6 @@ export type ProductFilterParams = {
 }
 
 export interface ProductFilters {
-  brandSlug?: string
   minPrice?: number
   maxPrice?: number
   inStock: boolean
@@ -46,7 +42,6 @@ function toPrice(value?: string): number | undefined {
 
 export function parseProductFilters(params: ProductFilterParams): ProductFilters {
   return {
-    brandSlug: params.brand || undefined,
     minPrice: toPrice(params.minPrice),
     maxPrice: toPrice(params.maxPrice),
     inStock: params.inStock === '1',
@@ -56,16 +51,8 @@ export function parseProductFilters(params: ProductFilterParams): ProductFilters
   }
 }
 
-export function buildProductWhere(
-  filters: ProductFilters,
-  brands: Brand[],
-  base: Where[] = [],
-): Where | undefined {
+export function buildProductWhere(filters: ProductFilters, base: Where[] = []): Where | undefined {
   const and: Where[] = [...base]
-  if (filters.brandSlug) {
-    const brand = brands.find((b) => b.slug === filters.brandSlug)
-    if (brand) and.push({ brand: { equals: brand.id } })
-  }
   if (filters.minPrice !== undefined) and.push({ price: { greater_than_equal: filters.minPrice } })
   if (filters.maxPrice !== undefined) and.push({ price: { less_than_equal: filters.maxPrice } })
   if (filters.inStock) and.push({ inStock: { equals: true } })

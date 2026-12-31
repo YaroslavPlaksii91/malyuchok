@@ -4,7 +4,7 @@ import { SITE_URL } from '@/lib/site'
 
 export const dynamic = 'force-dynamic'
 
-const STATIC_PATHS = ['', '/catalog', '/about', '/contact', '/info', '/offer', '/privacy']
+const STATIC_PATHS = ['', '/catalog', '/about', '/contact', '/info', '/privacy']
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [{ docs: categories }, { docs: products }] = await Promise.all([

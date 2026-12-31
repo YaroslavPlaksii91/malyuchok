@@ -69,11 +69,6 @@ export default function CartPage() {
                 </div>
 
                 <div className="flex-1 min-w-0">
-                  {item.brand && (
-                    <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-[0.1em] mb-0.5">
-                      {item.brand}
-                    </p>
-                  )}
                   <p className="font-semibold text-foreground text-sm line-clamp-2 leading-snug">
                     {item.title}
                   </p>

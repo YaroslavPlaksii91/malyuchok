@@ -21,12 +21,10 @@ const CONDITIONS = [
 ]
 
 export interface FilterSidebarProps {
-  brands: { name: string; slug: string }[]
   categories?: { name: string; slug: string }[]
   basePath: string
   showCategory?: boolean
   currentCategory?: string
-  currentBrand?: string
   currentMinPrice?: number
   currentMaxPrice?: number
   currentInStock?: boolean
@@ -115,11 +113,9 @@ function PriceFilter({ currentMin, currentMax }: { currentMin?: number; currentM
 }
 
 function FilterPanel({
-  brands,
   categories = [],
   showCategory,
   currentCategory,
-  currentBrand,
   currentMinPrice,
   currentMaxPrice,
   currentInStock,
@@ -150,7 +146,7 @@ function FilterPanel({
 
       <Accordion
         type="multiple"
-        defaultValue={['category', 'brand', 'price', 'condition', 'stock']}
+        defaultValue={['category', 'price', 'condition', 'stock']}
         className="space-y-0"
       >
         {showCategory && categories.length > 0 && (
@@ -169,30 +165,6 @@ function FilterPanel({
                     />
                     <Label htmlFor={`cat-${c.slug}`} className="font-bold">
                       {c.name}
-                    </Label>
-                  </div>
-                ))}
-              </div>
-            </AccordionContent>
-          </AccordionItem>
-        )}
-
-        {brands.length > 0 && (
-          <AccordionItem value="brand" className="border-b border-border/60">
-            <AccordionTrigger>Бренд</AccordionTrigger>
-            <AccordionContent className="pb-4">
-              <div className="flex flex-col gap-3">
-                {brands.map((b) => (
-                  <div key={b.slug} className="flex items-center gap-2.5">
-                    <Checkbox
-                      id={`brand-${b.slug}`}
-                      checked={currentBrand === b.slug}
-                      onCheckedChange={() =>
-                        navigate({ brand: currentBrand === b.slug ? undefined : b.slug })
-                      }
-                    />
-                    <Label htmlFor={`brand-${b.slug}`} className="font-bold">
-                      {b.name}
                     </Label>
                   </div>
                 ))}
@@ -252,18 +224,11 @@ function FilterPanel({
 
 export function FilterSidebar(props: FilterSidebarProps) {
   const navigate = useNav()
-  const {
-    currentCategory,
-    currentBrand,
-    currentMinPrice,
-    currentMaxPrice,
-    currentInStock,
-    currentCondition,
-  } = props
+  const { currentCategory, currentMinPrice, currentMaxPrice, currentInStock, currentCondition } =
+    props
 
   const hasFilters = !!(
     currentCategory ||
-    currentBrand ||
     currentMinPrice ||
     currentMaxPrice ||
     currentInStock ||
@@ -277,7 +242,6 @@ export function FilterSidebar(props: FilterSidebarProps) {
     onReset: () =>
       navigate({
         category: undefined,
-        brand: undefined,
         minPrice: undefined,
         maxPrice: undefined,
         inStock: undefined,

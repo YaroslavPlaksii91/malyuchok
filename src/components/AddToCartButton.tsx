@@ -12,7 +12,6 @@ interface Props {
     id: string
     title: string
     price: number
-    brand: string
     image?: string
   }
   size?: 'sm' | 'default' | 'lg'

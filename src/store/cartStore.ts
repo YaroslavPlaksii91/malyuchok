@@ -5,7 +5,6 @@ export interface CartItem {
   id: string
   title: string
   price: number
-  brand: string
   image?: string
   quantity: number
   unavailable?: boolean

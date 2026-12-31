@@ -1,9 +1,8 @@
 'use client'
 
 import Link from 'next/link'
-import { ShoppingBag, Menu, X, Search, Heart } from 'lucide-react'
+import { ShoppingBag, Menu, X, Search } from 'lucide-react'
 import { useCart } from '@/store/cartStore'
-import { useWishlist } from '@/store/wishlistStore'
 import { Logo } from './Logo'
 import { Button } from '@/components/ui/button'
 import { InputGroup, InputGroupInput } from '@/components/ui/input-group'
@@ -20,7 +19,6 @@ const NAV_LINKS = [
 
 export function Header() {
   const totalItems = useCart((s) => s.items.reduce((sum, i) => sum + i.quantity, 0))
-  const wishlistCount = useWishlist((s) => s.items.length)
   const mounted = useHydrated()
   const [menuOpen, setMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
@@ -130,21 +128,6 @@ export function Header() {
               {mounted && totalItems > 0 && (
                 <span className="absolute -top-1 -right-1 bg-primary text-primary-foreground text-[11px] font-black rounded-full min-w-[18px] h-[18px] px-1 flex items-center justify-center leading-none">
                   {totalItems > 9 ? '9+' : totalItems}
-                </span>
-              )}
-            </Link>
-
-            <Link
-              href="/wishlist"
-              className={`relative ${iconChip}`}
-              aria-label={
-                mounted && wishlistCount > 0 ? `Обране, товарів: ${wishlistCount}` : 'Обране'
-              }
-            >
-              <Heart className="w-[18px] h-[18px]" />
-              {mounted && wishlistCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-destructive text-white text-[11px] font-black rounded-full min-w-[18px] h-[18px] px-1 flex items-center justify-center leading-none">
-                  {wishlistCount > 9 ? '9+' : wishlistCount}
                 </span>
               )}
             </Link>

@@ -2,9 +2,8 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { Heart, ShoppingCart, Minus, Plus } from 'lucide-react'
+import { ShoppingCart, Minus, Plus } from 'lucide-react'
 import { useCart } from '@/store/cartStore'
-import { useWishlist } from '@/store/wishlistStore'
 import { useHydrated } from '@/hooks/useHydrated'
 import { Button } from '@/components/ui/button'
 
@@ -12,7 +11,6 @@ interface ProductCardProps {
   id: string
   title: string
   price: number
-  brand: string
   imageUrl?: string
   imageAlt: string
   inStock?: boolean
@@ -25,7 +23,6 @@ export function ProductCard({
   id,
   title,
   price,
-  brand,
   imageUrl,
   imageAlt,
   inStock = true,
@@ -37,12 +34,9 @@ export function ProductCard({
   const storedQty = useCart((s) => s.items.find((i) => i.id === id)?.quantity ?? 0)
   const addItem = useCart((s) => s.addItem)
   const updateQuantity = useCart((s) => s.updateQuantity)
-  const storedWishlisted = useWishlist((s) => s.items.some((i) => i.id === id))
-  const toggle = useWishlist((s) => s.toggle)
 
   const qty = hydrated ? storedQty : 0
-  const wishlisted = hydrated && storedWishlisted
-  const snapshot = { id, title, price, brand, image: imageUrl }
+  const snapshot = { id, title, price, image: imageUrl }
 
   return (
     <div className="group flex flex-col bg-card rounded-[22px] border border-border overflow-hidden hover:border-primary/30 hover:shadow-lg transition-all duration-300">
@@ -80,36 +74,14 @@ export function ProductCard({
             </span>
           )}
         </div>
-
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={() => toggle(snapshot)}
-          aria-label={wishlisted ? 'Прибрати з обраного' : 'Додати в обране'}
-          aria-pressed={wishlisted}
-          className={`absolute top-3 right-3 z-10 rounded-full ${
-            wishlisted
-              ? 'bg-rose-500 text-white shadow-md hover:bg-rose-500 hover:text-white'
-              : 'bg-card/70 backdrop-blur-sm text-muted-foreground opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100 hover:text-rose-500 hover:bg-card'
-          }`}
-        >
-          <Heart className={`size-3.5 ${wishlisted ? 'fill-current' : ''}`} />
-        </Button>
       </div>
 
       <div className="flex flex-col flex-1 p-4 gap-1">
-        <div className="flex items-center justify-between gap-2">
-          {brand && (
-            <span className="text-[11px] font-extrabold uppercase tracking-[0.1em] text-muted-foreground">
-              {brand}
-            </span>
-          )}
-          {ageRecommendation && (
-            <span className="text-[11px] font-bold text-muted-foreground shrink-0">
-              {ageRecommendation} р.
-            </span>
-          )}
-        </div>
+        {ageRecommendation && (
+          <span className="text-[11px] font-bold text-muted-foreground shrink-0">
+            {ageRecommendation} р.
+          </span>
+        )}
 
         <h3 className="text-sm font-bold text-foreground line-clamp-2 leading-snug mt-0.5">
           <Link href={`/product/${id}`} className="hover:text-link transition-colors duration-150">

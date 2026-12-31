@@ -7,7 +7,6 @@ interface Props {
     id: string
     title: string
     price: number
-    brand: string
     image?: string
   }
   disabled?: boolean
