@@ -49,6 +49,8 @@ export default buildConfig({
     supportedLanguages: { uk },
     fallbackLanguage: 'uk',
   },
+  // Cloudflare Workers reject more than 100000 PBKDF2 iterations; Payload defaults to 600000
+  auth: { passwordHashIterations: 100000 },
   graphQL: { disable: true },
   maxDepth: 2,
   secret: requireEnv('PAYLOAD_SECRET'),
