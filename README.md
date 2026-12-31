@@ -24,7 +24,8 @@ Every push to `cloudflare` runs `.github/workflows/deploy.yml`: lint, build, mig
 - `npm run dev` — dev server
 - `npm run build` / `npm run start` — production build and start
 - `npm run build:cloudflare` — build the Cloudflare worker
-- `npm run lint` — ESLint
+- `npm run check` — ESLint, TypeScript and formatting, the same check runs before every deploy
+- `npm run format` — format the code with Prettier
 - `npm run generate:types` — update `src/payload-types.ts`
 - `npm run payload -- migrate:create <name>` — create a migration after changing collections
 - `npm run generate:importmap` — update the admin import map
