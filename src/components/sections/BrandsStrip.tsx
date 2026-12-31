@@ -1,7 +1,6 @@
 import { cachedFind } from '@/lib/payload-cache'
 
 export async function BrandsStrip() {
-
   const { docs: dbBrands } = await cachedFind({
     collection: 'brands',
     where: { featured: { equals: true } },

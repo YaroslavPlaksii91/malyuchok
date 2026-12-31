@@ -40,8 +40,7 @@ export const useCart = create<CartStore>()(
           return { items: [...state.items, { ...item, quantity: 1 }] }
         }),
 
-      removeItem: (id) =>
-        set((state) => ({ items: state.items.filter((i) => i.id !== id) })),
+      removeItem: (id) => set((state) => ({ items: state.items.filter((i) => i.id !== id) })),
 
       updateQuantity: (id, quantity) =>
         set((state) => {

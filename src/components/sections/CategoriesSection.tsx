@@ -40,7 +40,9 @@ export async function CategoriesSection() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 mb-8">
           <div>
-            <p className="text-[11px] font-extrabold text-primary-text uppercase tracking-[0.18em] mb-2">Каталог</p>
+            <p className="text-[11px] font-extrabold text-primary-text uppercase tracking-[0.18em] mb-2">
+              Каталог
+            </p>
             <h2 className="text-3xl font-black text-foreground">Оберіть категорію</h2>
           </div>
           <Link
@@ -51,10 +53,7 @@ export async function CategoriesSection() {
           </Link>
         </div>
 
-        <div
-          className="grid grid-cols-2 sm:grid-cols-3 gap-3.5"
-          style={{ gridAutoRows: '230px' }}
-        >
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5" style={{ gridAutoRows: '230px' }}>
           {categories.map((cat, i) => {
             const isBig = i === 0
             return (
@@ -80,11 +79,15 @@ export async function CategoriesSection() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/40 to-transparent" />
 
                 <div className="absolute bottom-0 left-0 right-0 p-5">
-                  <div className={`text-white font-black leading-tight ${isBig ? 'text-2xl' : 'text-base'}`}>
+                  <div
+                    className={`text-white font-black leading-tight ${isBig ? 'text-2xl' : 'text-base'}`}
+                  >
                     {cat.name}
                   </div>
                   {isBig && cat.desc && (
-                    <div className="text-white text-sm mt-1 leading-snug line-clamp-2">{cat.desc}</div>
+                    <div className="text-white text-sm mt-1 leading-snug line-clamp-2">
+                      {cat.desc}
+                    </div>
                   )}
                   <div className="mt-2 inline-flex items-center gap-1.5 text-white text-xs font-semibold transition-colors duration-200">
                     Дивитись <ArrowRight className="w-3 h-3" />

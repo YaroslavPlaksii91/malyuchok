@@ -8,7 +8,6 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Trash2, Plus, Minus, ShoppingBag, ArrowRight, ChevronLeft } from 'lucide-react'
 
-
 export default function CartPage() {
   const hydrated = useHydrated()
   const items = useCart((s) => s.items)
@@ -19,7 +18,6 @@ export default function CartPage() {
   )
   const hasUnavailable = useCart((s) => s.items.some((i) => i.unavailable))
   useCartSync()
-
 
   if (!hydrated) return <div className="min-h-[60vh]" />
 

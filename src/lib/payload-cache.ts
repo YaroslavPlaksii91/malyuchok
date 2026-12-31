@@ -29,14 +29,20 @@ type FindArgs<TSlug extends CollectionSlug> = Omit<Parameters<Payload['find']>[0
   collection: TSlug
 }
 
-type FindGlobalArgs<TSlug extends GlobalSlug> = Omit<Parameters<Payload['findGlobal']>[0], 'slug'> & {
+type FindGlobalArgs<TSlug extends GlobalSlug> = Omit<
+  Parameters<Payload['findGlobal']>[0],
+  'slug'
+> & {
   slug: TSlug
 }
 
 export function cachedFind<TSlug extends CollectionSlug>(
   args: FindArgs<TSlug>,
 ): Promise<PaginatedDocs<DataFromCollectionSlug<TSlug>>> {
-  const tags = [collectionTag(args.collection), ...(DEPENDENCIES[args.collection] ?? []).map(collectionTag)]
+  const tags = [
+    collectionTag(args.collection),
+    ...(DEPENDENCIES[args.collection] ?? []).map(collectionTag),
+  ]
   return unstable_cache(
     async () => {
       const payload = await getPayload({ config })

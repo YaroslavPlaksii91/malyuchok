@@ -43,7 +43,9 @@ export async function WhyUsSection() {
                 {data.label}
               </p>
             )}
-            {data.heading && <h2 className="text-3xl font-black text-foreground">{data.heading}</h2>}
+            {data.heading && (
+              <h2 className="text-3xl font-black text-foreground">{data.heading}</h2>
+            )}
           </div>
         )}
 
@@ -56,10 +58,14 @@ export async function WhyUsSection() {
                 key={item.id ?? item.title}
                 className="bg-card border border-[#F5E3D2] rounded-[22px] p-7 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
               >
-                <div className={`w-12 h-12 rounded-2xl ${color.bg} flex items-center justify-center mb-[18px]`}>
+                <div
+                  className={`w-12 h-12 rounded-2xl ${color.bg} flex items-center justify-center mb-[18px]`}
+                >
                   <Icon className={`w-[22px] h-[22px] ${color.icon}`} />
                 </div>
-                <h3 className="font-extrabold text-foreground mb-2 text-[15px] leading-snug">{item.title}</h3>
+                <h3 className="font-extrabold text-foreground mb-2 text-[15px] leading-snug">
+                  {item.title}
+                </h3>
                 <p className="text-text-tertiary text-[13px] leading-relaxed">{item.description}</p>
               </div>
             )

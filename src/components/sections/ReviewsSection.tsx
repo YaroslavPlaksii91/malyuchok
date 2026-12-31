@@ -24,13 +24,20 @@ export async function ReviewsSection() {
 
   if (reviews.length === 0) return null
 
-  const list = reviews.map((r) => ({ id: r.id, authorName: r.authorName, rating: Number(r.rating), text: r.text }))
+  const list = reviews.map((r) => ({
+    id: r.id,
+    authorName: r.authorName,
+    rating: Number(r.rating),
+    text: r.text,
+  }))
 
   return (
     <section className="py-16 lg:py-20 bg-cream-accent border-t border-border">
       <div className="max-w-7xl mx-auto px-6">
         <div className="mb-8">
-          <p className="text-[11px] font-extrabold text-primary-text uppercase tracking-[0.18em] mb-2">Відгуки</p>
+          <p className="text-[11px] font-extrabold text-primary-text uppercase tracking-[0.18em] mb-2">
+            Відгуки
+          </p>
           <h2 className="text-3xl font-black text-foreground">Що кажуть батьки</h2>
         </div>
 
@@ -41,7 +48,9 @@ export async function ReviewsSection() {
               className="bg-card border border-[#F5E3D2] rounded-[22px] p-[26px] flex flex-col gap-3.5 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
             >
               <Stars rating={r.rating} />
-              <p className="text-text-tertiary text-[13px] leading-relaxed flex-1">&laquo;{r.text}&raquo;</p>
+              <p className="text-text-tertiary text-[13px] leading-relaxed flex-1">
+                &laquo;{r.text}&raquo;
+              </p>
               <div className="flex items-center gap-2.5 pt-3.5 border-t border-[#F5E3D2]">
                 <div className="w-8 h-8 rounded-full bg-peach-deep flex items-center justify-center text-xs font-black text-accent-foreground">
                   {r.authorName[0]}

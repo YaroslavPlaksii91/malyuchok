@@ -8,7 +8,8 @@ export const Media: CollectionConfig = {
     ...revalidateCollection('media'),
     beforeChange: [
       ({ data }) => {
-        if (!data.alt?.trim() && typeof data.filename === 'string') data.alt = altFromFilename(data.filename)
+        if (!data.alt?.trim() && typeof data.filename === 'string')
+          data.alt = altFromFilename(data.filename)
         return data
       },
     ],

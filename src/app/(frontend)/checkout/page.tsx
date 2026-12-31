@@ -21,7 +21,11 @@ type DeliveryMethod = 'nova-poshta' | 'pickup'
 type PaymentMethod = 'cash' | 'card'
 
 const DELIVERY_OPTIONS: { value: DeliveryMethod; label: string; desc: string }[] = [
-  { value: 'nova-poshta', label: 'Нова Пошта', desc: 'Доставка 1–3 робочих дні, за тарифами перевізника' },
+  {
+    value: 'nova-poshta',
+    label: 'Нова Пошта',
+    desc: 'Доставка 1–3 робочих дні, за тарифами перевізника',
+  },
   { value: 'pickup', label: 'Самовивіз', desc: 'Безкоштовно, Збараж' },
 ]
 
@@ -63,7 +67,8 @@ function loadSavedForm(): FormData {
     const saved = localStorage.getItem(STORAGE_KEY)
     if (!saved) return defaultForm
     const data = JSON.parse(saved) as Partial<FormData>
-    if (data.delivery && !DELIVERY_OPTIONS.some((o) => o.value === data.delivery)) delete data.delivery
+    if (data.delivery && !DELIVERY_OPTIONS.some((o) => o.value === data.delivery))
+      delete data.delivery
     if (data.payment && !PAYMENT_OPTIONS.some((o) => o.value === data.payment)) delete data.payment
     return { ...defaultForm, ...data }
   } catch {

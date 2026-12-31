@@ -1,64 +1,64 @@
-@import "tailwindcss";
-@import "tw-animate-css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
 
 @custom-variant data-open {
-  &:where([data-state="open"]),
-  &:where([data-open]:not([data-open="false"])) {
+  &:where([data-state='open']),
+  &:where([data-open]:not([data-open='false'])) {
     @slot;
   }
 }
 
 @custom-variant data-closed {
-  &:where([data-state="closed"]),
-  &:where([data-closed]:not([data-closed="false"])) {
+  &:where([data-state='closed']),
+  &:where([data-closed]:not([data-closed='false'])) {
     @slot;
   }
 }
 
 @custom-variant data-checked {
-  &:where([data-state="checked"]),
-  &:where([data-checked]:not([data-checked="false"])) {
+  &:where([data-state='checked']),
+  &:where([data-checked]:not([data-checked='false'])) {
     @slot;
   }
 }
 
 @custom-variant data-unchecked {
-  &:where([data-state="unchecked"]),
-  &:where([data-unchecked]:not([data-unchecked="false"])) {
+  &:where([data-state='unchecked']),
+  &:where([data-unchecked]:not([data-unchecked='false'])) {
     @slot;
   }
 }
 
 @custom-variant data-selected {
-  &:where([data-selected="true"]) {
+  &:where([data-selected='true']) {
     @slot;
   }
 }
 
 @custom-variant data-disabled {
-  &:where([data-disabled="true"]),
-  &:where([data-disabled]:not([data-disabled="false"])) {
+  &:where([data-disabled='true']),
+  &:where([data-disabled]:not([data-disabled='false'])) {
     @slot;
   }
 }
 
 @custom-variant data-active {
-  &:where([data-state="active"]),
-  &:where([data-active]:not([data-active="false"])) {
+  &:where([data-state='active']),
+  &:where([data-active]:not([data-active='false'])) {
     @slot;
   }
 }
 
 @custom-variant data-horizontal {
-  &:where([data-orientation="horizontal"]) {
+  &:where([data-orientation='horizontal']) {
     @slot;
   }
 }
 
 @custom-variant data-vertical {
-  &:where([data-orientation="vertical"]) {
+  &:where([data-orientation='vertical']) {
     @slot;
   }
 }
@@ -78,19 +78,13 @@
       height: 0;
     }
     to {
-      height: var(
-        --radix-accordion-content-height,
-        var(--accordion-panel-height, auto)
-      );
+      height: var(--radix-accordion-content-height, var(--accordion-panel-height, auto));
     }
   }
 
   @keyframes accordion-up {
     from {
-      height: var(
-        --radix-accordion-content-height,
-        var(--accordion-panel-height, auto)
-      );
+      height: var(--radix-accordion-content-height, var(--accordion-panel-height, auto));
     }
     to {
       height: 0;
@@ -100,67 +94,67 @@
 
 :root {
   /* Surfaces — warm cream ("Персик і крем") */
-  --background: #FFF8F1;
-  --foreground: #3A2A1D;
-  --card: #FFFFFF;
-  --card-foreground: #3A2A1D;
-  --popover: #FFFFFF;
-  --popover-foreground: #3A2A1D;
+  --background: #fff8f1;
+  --foreground: #3a2a1d;
+  --card: #ffffff;
+  --card-foreground: #3a2a1d;
+  --popover: #ffffff;
+  --popover-foreground: #3a2a1d;
 
   /* Brand — warm coral. --primary is a FILL only; text on it must be dark */
-  --primary: #FF6B45;
-  --primary-foreground: #3A2A1D;
-  --primary-text: #B04522;
-  --primary-graphic: #E04A22;
+  --primary: #ff6b45;
+  --primary-foreground: #3a2a1d;
+  --primary-text: #b04522;
+  --primary-graphic: #e04a22;
 
   /* Neutrals — peach tints */
-  --secondary: #FDEFDF;
-  --secondary-foreground: #3A2A1D;
-  --muted: #FFF1E6;
-  --muted-foreground: #6E5A47;
-  --accent: #FFE3CF;
-  --accent-foreground: #B04522;
+  --secondary: #fdefdf;
+  --secondary-foreground: #3a2a1d;
+  --muted: #fff1e6;
+  --muted-foreground: #6e5a47;
+  --accent: #ffe3cf;
+  --accent-foreground: #b04522;
 
   /* Semantic */
-  --destructive: #C9363B;
-  --success: #26744C;
-  --warning: #FFB020;
+  --destructive: #c9363b;
+  --success: #26744c;
+  --warning: #ffb020;
 
   /* Structure */
-  --border: #F0DFCF;
-  --input: #E3CDB6;
-  --ring: #E04A22;
+  --border: #f0dfcf;
+  --input: #e3cdb6;
+  --ring: #e04a22;
   --radius: 0.75rem;
 
   /* Brand extras */
-  --ink: #3A2A1D;
-  --ink-soft: #5A4636;
-  --surface-subtle: #FDEFDF;
-  --warm-amber: #FFB020;
-  --sky: #DCEAFB;
+  --ink: #3a2a1d;
+  --ink-soft: #5a4636;
+  --surface-subtle: #fdefdf;
+  --warm-amber: #ffb020;
+  --sky: #dceafb;
 
   /* Peach accents used across the redesign */
-  --peach: #FFEEE1;
-  --peach-deep: #FFE3CF;
-  --cream-accent: #FDEFDF;
-  --text-tertiary: #7E6350;
-  --star: #B27A05;
+  --peach: #ffeee1;
+  --peach-deep: #ffe3cf;
+  --cream-accent: #fdefdf;
+  --text-tertiary: #7e6350;
+  --star: #b27a05;
 
   /* Tinted icon chips: solid color ≥3:1 on its soft fill */
-  --tint-green: #26744C;
-  --tint-green-soft: #D7F3E3;
-  --tint-blue: #2A6399;
-  --tint-blue-soft: #DCEAFB;
-  --tint-pink: #B8397F;
-  --tint-pink-soft: #F5DCEC;
-  --tint-amber: #9C6A1E;
-  --tint-amber-soft: #FDE8C8;
-  --tint-violet: #5A48C9;
-  --tint-violet-soft: #EDE4F7;
+  --tint-green: #26744c;
+  --tint-green-soft: #d7f3e3;
+  --tint-blue: #2a6399;
+  --tint-blue-soft: #dceafb;
+  --tint-pink: #b8397f;
+  --tint-pink-soft: #f5dcec;
+  --tint-amber: #9c6a1e;
+  --tint-amber-soft: #fde8c8;
+  --tint-violet: #5a48c9;
+  --tint-violet-soft: #ede4f7;
 
   /* Text on dark (ink) surfaces */
-  --on-ink: #FAFAF7;
-  --on-ink-muted: #C4B4A5;
+  --on-ink: #fafaf7;
+  --on-ink-muted: #c4b4a5;
 }
 
 * {
@@ -249,7 +243,9 @@ svg {
     @apply bg-background text-foreground;
     font-family: var(--font-sans);
   }
-  h1, h2, h3 {
+  h1,
+  h2,
+  h3 {
     font-family: var(--font-heading);
   }
   img {
