@@ -7,9 +7,11 @@ import { isAvailable } from '@/lib/availability'
 import { isTrustedOrigin } from '@/lib/origin'
 import { isRateLimited } from '@/lib/rate-limit'
 import { SITE_URL } from '@/lib/site'
+import type { Order } from '@/payload-types'
 
 const MAX_QUANTITY = 20
 
+type Delivery = Pick<Order, 'delivery' | 'city' | 'branch'>
 type OrderItem = { product: number; quantity: number }
 
 function parseItems(raw: unknown): OrderItem[] | null {
@@ -30,6 +32,16 @@ function parseItems(raw: unknown): OrderItem[] | null {
   return Array.from(merged, ([product, quantity]) => ({ product, quantity }))
 }
 
+function parseDelivery(body: Record<string, unknown>): Delivery | null {
+  if (body.delivery === 'pickup') return { delivery: 'pickup' }
+  if (body.delivery !== 'nova_poshta') return null
+
+  const city = typeof body.city === 'string' ? body.city.trim() : ''
+  const branch = typeof body.branch === 'string' ? body.branch.trim() : ''
+  if (!city || !branch || city.length > 200 || branch.length > 300) return null
+  return { delivery: 'nova_poshta', city, branch }
+}
+
 export async function POST(request: Request) {
   if (!isTrustedOrigin(request)) {
     return NextResponse.json({ error: 'Невірні дані запиту' }, { status: 403 })
@@ -40,9 +52,9 @@ export async function POST(request: Request) {
   }
 
   try {
-    const body = await request.json()
-
-    const { customerName, phone, comment, items: rawItems } = body as Record<string, unknown>
+    const body = (await request.json()) as Record<string, unknown>
+    const { customerName, phone, items: rawItems } = body
+    const comment = typeof body.comment === 'string' ? body.comment.trim().slice(0, 1000) : ''
 
     if (
       typeof customerName !== 'string' ||
@@ -60,6 +72,11 @@ export async function POST(request: Request) {
     const normalizedPhone = normalizeUaPhone(phone)
     if (!normalizedPhone) {
       return NextResponse.json({ error: PHONE_ERROR }, { status: 400 })
+    }
+
+    const delivery = parseDelivery(body)
+    if (!delivery) {
+      return NextResponse.json({ error: 'Вкажіть місто та відділення' }, { status: 400 })
     }
 
     const items = parseItems(rawItems)
@@ -95,7 +112,8 @@ export async function POST(request: Request) {
       data: {
         customerName: customerName.trim(),
         phone: normalizedPhone,
-        comment: typeof comment === 'string' ? comment.slice(0, 2000) : '',
+        ...delivery,
+        comment,
         items,
         status: 'new',
       },
@@ -109,19 +127,21 @@ export async function POST(request: Request) {
         `\u{1F4DE} ${normalizedPhone}`,
         '',
       ]
-      let total = 0
-      for (const item of items) {
-        const product = available.get(item.product)
-        if (!product) continue
-        const sum = (product.price ?? 0) * item.quantity
-        total += sum
+      for (const { title, price, quantity } of order.items ?? []) {
+        const sum = (price ?? 0) * quantity
         lines.push(
-          `\u2022 ${escapeHtml(product.title)} \u00D7 ${item.quantity} \u2014 ${sum.toLocaleString('uk-UA')} \u20B4`,
+          `\u2022 ${escapeHtml(title ?? '')} \u00D7 ${quantity} \u2014 ${sum.toLocaleString('uk-UA')} \u20B4`,
         )
       }
-      lines.push('', `\u{1F4B0} <b>${total.toLocaleString('uk-UA')} \u20B4</b>`)
-      if (typeof comment === 'string' && comment.trim())
-        lines.push('', escapeHtml(comment.trim().slice(0, 1000)))
+      lines.push('', `\u{1F4B0} <b>${(order.total ?? 0).toLocaleString('uk-UA')} \u20B4</b>`, '')
+      if (delivery.delivery === 'pickup') lines.push('\u{1F3EA} Самовивіз')
+      else
+        lines.push(
+          '\u{1F69A} Нова пошта',
+          escapeHtml(delivery.city ?? ''),
+          escapeHtml(delivery.branch ?? ''),
+        )
+      if (comment) lines.push('', `\u{1F4AC} ${escapeHtml(comment)}`)
       lines.push('', `${SITE_URL}/admin/collections/orders/${order.id}`)
       await notifyTelegram(lines.join('\n'))
     } catch (err) {

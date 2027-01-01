@@ -268,15 +268,24 @@ export interface Order {
   id: number;
   customerName: string;
   phone: string;
+  delivery: 'nova_poshta' | 'pickup';
+  city?: string | null;
+  branch?: string | null;
   comment?: string | null;
+  /**
+   * An empty title and price are filled from the product on save
+   */
   items?:
     | {
-        product: number | Product;
+        product?: (number | null) | Product;
+        title?: string | null;
+        price?: number | null;
         quantity: number;
         id?: string | null;
       }[]
     | null;
   status?: ('new' | 'processing' | 'completed' | 'cancelled') | null;
+  total?: number | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -488,15 +497,21 @@ export interface ProductsSelect<T extends boolean = true> {
 export interface OrdersSelect<T extends boolean = true> {
   customerName?: T;
   phone?: T;
+  delivery?: T;
+  city?: T;
+  branch?: T;
   comment?: T;
   items?:
     | T
     | {
         product?: T;
+        title?: T;
+        price?: T;
         quantity?: T;
         id?: T;
       };
   status?: T;
+  total?: T;
   updatedAt?: T;
   createdAt?: T;
 }

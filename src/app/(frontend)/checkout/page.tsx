@@ -16,22 +16,17 @@ import { ChevronLeft } from 'lucide-react'
 import { NovaPoshtaSelect } from '@/components/NovaPoshtaSelect'
 import { normalizeUaPhone, PHONE_ERROR } from '@/lib/phone'
 import { PhoneInput } from '@/components/PhoneInput'
+import type { Order } from '@/payload-types'
 
-type DeliveryMethod = 'nova-poshta' | 'pickup'
-type PaymentMethod = 'cash' | 'card'
+type DeliveryMethod = Order['delivery']
 
 const DELIVERY_OPTIONS: { value: DeliveryMethod; label: string; desc: string }[] = [
   {
-    value: 'nova-poshta',
+    value: 'nova_poshta',
     label: 'Нова Пошта',
     desc: 'Доставка 1–3 робочих дні, за тарифами перевізника',
   },
   { value: 'pickup', label: 'Самовивіз', desc: 'Безкоштовно, Збараж' },
-]
-
-const PAYMENT_OPTIONS: { value: PaymentMethod; label: string; desc: string }[] = [
-  { value: 'cash', label: 'Готівка при отриманні', desc: '' },
-  { value: 'card', label: 'Картка при отриманні', desc: '' },
 ]
 
 const STORAGE_KEY = 'malyuchok-checkout'
@@ -41,18 +36,14 @@ type FormErrors = Partial<Record<keyof FormData | 'city', string>>
 interface FormData {
   name: string
   phone: string
-  email: string
   delivery: DeliveryMethod
-  payment: PaymentMethod
   notes: string
 }
 
 const defaultForm: FormData = {
   name: '',
   phone: '',
-  email: '',
-  delivery: 'nova-poshta',
-  payment: 'cash',
+  delivery: 'nova_poshta',
   notes: '',
 }
 
@@ -69,7 +60,6 @@ function loadSavedForm(): FormData {
     const data = JSON.parse(saved) as Partial<FormData>
     if (data.delivery && !DELIVERY_OPTIONS.some((o) => o.value === data.delivery))
       delete data.delivery
-    if (data.payment && !PAYMENT_OPTIONS.some((o) => o.value === data.payment)) delete data.payment
     return { ...defaultForm, ...data }
   } catch {
     return defaultForm
@@ -116,7 +106,7 @@ function CheckoutForm() {
     if (!form.name.trim()) errs.name = "Вкажіть ваше ім'я"
     if (!form.phone.trim()) errs.phone = 'Вкажіть номер телефону'
     else if (!normalizeUaPhone(form.phone)) errs.phone = PHONE_ERROR
-    if (form.delivery === 'nova-poshta' && (!npCity || !npWarehouse))
+    if (form.delivery === 'nova_poshta' && (!npCity || !npWarehouse))
       errs.city = 'Оберіть місто та відділення'
     setErrors(errs)
     const valid = Object.keys(errs).length === 0
@@ -135,30 +125,23 @@ function CheckoutForm() {
     setSubmitting(true)
 
     try {
-      const commentParts = [
-        `Доставка: ${DELIVERY_OPTIONS.find((o) => o.value === form.delivery)?.label}`,
-        npCity && `Місто: ${npCity}`,
-        npWarehouse && `Відділення НП: ${npWarehouse}`,
-        `Оплата: ${PAYMENT_OPTIONS.find((o) => o.value === form.payment)?.label}`,
-        form.email && `Email: ${form.email}`,
-        form.notes && `Примітка: ${form.notes}`,
-      ]
-        .filter(Boolean)
-        .join('\n')
-
       const res = await fetch('/api/submit-order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           customerName: form.name,
           phone: normalizeUaPhone(form.phone),
-          comment: commentParts,
+          delivery: form.delivery,
+          city: npCity,
+          branch: npWarehouse,
+          comment: form.notes,
           items: items.map((item) => ({ product: item.id, quantity: item.quantity })),
         }),
       })
 
       if (!res.ok) {
-        setServerError('Помилка при відправці. Спробуйте ще раз.')
+        const data = await res.json().catch(() => null)
+        setServerError(data?.error ?? 'Помилка при відправці. Спробуйте ще раз.')
         setSubmitting(false)
         return
       }
@@ -245,27 +228,13 @@ function CheckoutForm() {
                     </p>
                   )}
                 </div>
-                <div>
-                  <Label className={labelClass} htmlFor="email">
-                    Email
-                  </Label>
-                  <Input
-                    id="email"
-                    type="email"
-                    autoComplete="email"
-                    maxLength={200}
-                    value={form.email}
-                    onChange={(e) => set('email', e.target.value)}
-                    placeholder="email@example.com"
-                  />
-                </div>
               </div>
             </div>
 
             <div className={sectionClass}>
               <p className={sectionTitleClass}>02 — Доставка</p>
 
-              {form.delivery === 'nova-poshta' && (
+              {form.delivery === 'nova_poshta' && (
                 <div className="mb-5">
                   <NovaPoshtaSelect
                     error={errors.city}
@@ -313,47 +282,13 @@ function CheckoutForm() {
             </div>
 
             <div className={sectionClass}>
-              <p className={sectionTitleClass}>03 — Оплата</p>
-              <RadioGroup
-                value={form.payment}
-                onValueChange={(v) => set('payment', v as FormData['payment'])}
-                className="gap-2"
-              >
-                {PAYMENT_OPTIONS.map((opt) => (
-                  <Label
-                    key={opt.value}
-                    htmlFor={`payment-${opt.value}`}
-                    className={`${radioClass} ${
-                      form.payment === opt.value
-                        ? 'border-primary bg-primary/5'
-                        : 'border-border hover:border-primary/40'
-                    }`}
-                  >
-                    <RadioGroupItem
-                      id={`payment-${opt.value}`}
-                      value={opt.value}
-                      className="mt-0.5"
-                    />
-                    <span className="flex-1">
-                      <span className="text-sm font-semibold text-foreground block">
-                        {opt.label}
-                      </span>
-                      {opt.desc && (
-                        <span className="text-xs text-muted-foreground">{opt.desc}</span>
-                      )}
-                    </span>
-                  </Label>
-                ))}
-              </RadioGroup>
-            </div>
-
-            <div className={sectionClass}>
-              <p className={sectionTitleClass}>04 — Примітки</p>
+              <p className={sectionTitleClass}>03 — Примітки</p>
               <Label className={labelClass} htmlFor="notes">
                 Коментар до замовлення
               </Label>
               <Textarea
                 id="notes"
+                maxLength={1000}
                 value={form.notes}
                 onChange={(e) => set('notes', e.target.value)}
                 placeholder="Будь-які уточнення чи побажання..."
@@ -414,6 +349,10 @@ function CheckoutForm() {
                   <span className="font-semibold text-foreground">
                     {form.delivery === 'pickup' ? 'Безкоштовно' : 'За тарифами перевізника'}
                   </span>
+                </div>
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-muted-foreground">Оплата</span>
+                  <span className="font-semibold text-foreground">При отриманні</span>
                 </div>
               </div>
 

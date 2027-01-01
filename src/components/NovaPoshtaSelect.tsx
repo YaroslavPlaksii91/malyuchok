@@ -28,7 +28,7 @@ interface Warehouse {
 }
 
 interface Props {
-  onSelect: (city: string, warehouse: string, cityRef: string, warehouseRef: string) => void
+  onSelect: (city: string, warehouse: string) => void
   error?: string
 }
 
@@ -100,7 +100,7 @@ export function NovaPoshtaSelect({ onSelect, error }: Props) {
     setCityQuery('')
     setSelectedWarehouse(null)
     setWarehouses([])
-    onSelect('', '', '', '')
+    onSelect('', '')
     warehouseRequestRef.current?.abort()
     const controller = new AbortController()
     warehouseRequestRef.current = controller
@@ -122,7 +122,7 @@ export function NovaPoshtaSelect({ onSelect, error }: Props) {
   const selectWarehouse = (w: Warehouse) => {
     setSelectedWarehouse(w)
     setWarehouseOpen(false)
-    if (selectedCity) onSelect(selectedCity.label, w.label, selectedCity.cityRef, w.ref)
+    if (selectedCity) onSelect(selectedCity.label, w.label)
   }
 
   const cityInvalid = Boolean(error && !selectedCity)
