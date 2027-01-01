@@ -2,8 +2,6 @@ import type { MetadataRoute } from 'next'
 import { cachedFind } from '@/lib/payload-cache'
 import { SITE_URL } from '@/lib/site'
 
-export const dynamic = 'force-dynamic'
-
 const STATIC_PATHS = ['', '/catalog', '/about', '/contact', '/info', '/privacy']
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

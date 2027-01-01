@@ -20,3 +20,7 @@ export function normalizeUaPhone(input: string): string | null {
   else if (digits.length === 11 && digits.startsWith('80')) digits = `3${digits}`
   return /^380[3-9]\d{8}$/.test(digits) ? `+${digits}` : null
 }
+
+export function phoneHref(phone: string): string {
+  return `tel:${normalizeUaPhone(phone) ?? phone.replace(/[^+\d]/g, '')}`
+}

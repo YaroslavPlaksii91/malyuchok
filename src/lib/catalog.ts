@@ -1,5 +1,5 @@
 import type { Where } from 'payload'
-import { cachedFind } from '@/lib/payload-cache'
+import { cachedFind, find } from '@/lib/payload-cache'
 import { buildFacets, matchesFacets } from '@/lib/facets'
 import { PRODUCTS_PER_PAGE, PRODUCT_CARD_SELECT } from '@/lib/productQuery'
 import type { Category } from '@/payload-types'
@@ -23,6 +23,8 @@ export async function findCatalogProducts({ where, category, params, sort, page 
         pagination: false,
       })
     : { docs: [] }
+  // Searches and price ranges are endless, caching each of them would only fill the storage
+  const findProducts = params.q || params.minPrice || params.maxPrice ? find : cachedFind
   const facets = buildFacets(facetNames, categoryProducts, params)
   const query = {
     collection: 'products',
@@ -33,7 +35,7 @@ export async function findCatalogProducts({ where, category, params, sort, page 
   } as const
 
   if (!facets.some((facet) => facet.selected)) {
-    const { docs, totalDocs, totalPages } = await cachedFind({
+    const { docs, totalDocs, totalPages } = await findProducts({
       ...query,
       limit: PRODUCTS_PER_PAGE,
       page,
@@ -45,7 +47,7 @@ export async function findCatalogProducts({ where, category, params, sort, page 
   const matchingIds = new Set(
     categoryProducts.filter((product) => matchesFacets(product, facets)).map(({ id }) => id),
   )
-  const { docs } = await cachedFind({ ...query, pagination: false })
+  const { docs } = await findProducts({ ...query, pagination: false })
   const matching = docs.filter(({ id }) => matchingIds.has(id))
   return {
     products: matching.slice((page - 1) * PRODUCTS_PER_PAGE, page * PRODUCTS_PER_PAGE),

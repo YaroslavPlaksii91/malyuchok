@@ -11,7 +11,7 @@ npm run dev
 
 Site: http://localhost:3000, admin: http://localhost:3000/admin.
 
-The local database and photos live in `.wrangler/` and are created on first run. `npm run dev` applies new migrations to the local database. Delete that folder to start from scratch.
+The local database and photos live in `.wrangler/` and are created on first run. `npm run dev` applies new migrations to the local database. Delete `.wrangler/` and `.next/` to start from scratch.
 
 Environment variables are listed in `.env.example`.
 
@@ -22,7 +22,6 @@ Every push to `cloudflare` runs `.github/workflows/deploy.yml`: lint, build, mig
 ## Scripts
 
 - `npm run dev` — apply migrations and start the dev server
-- `npm run build` / `npm run start` — production build and start
 - `npm run build:cloudflare` — build the Cloudflare worker
 - `npm run check` — ESLint, TypeScript and formatting, the same check runs before every deploy
 - `npm run format` — format the code with Prettier

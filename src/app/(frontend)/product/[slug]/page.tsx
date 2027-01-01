@@ -22,6 +22,9 @@ interface Props {
   params: Promise<{ slug: string }>
 }
 
+// Product pages are rendered on the first visit and cached
+export const generateStaticParams = () => []
+
 const getProduct = cache(async (slug: string) => {
   const { docs } = await cachedFind({
     collection: 'products',

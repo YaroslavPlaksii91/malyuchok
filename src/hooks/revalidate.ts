@@ -3,7 +3,8 @@ import type { CollectionConfig, CollectionSlug, GlobalConfig, GlobalSlug } from 
 
 function revalidate(tag: string) {
   try {
-    revalidateTag(tag, 'max')
+    // Expire at once, so the first visitor after an edit already sees it
+    revalidateTag(tag, { expire: 0 })
   } catch (err) {
     console.error('[revalidate]', tag, err)
   }

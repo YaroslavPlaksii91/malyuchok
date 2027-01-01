@@ -16,11 +16,22 @@
       // Lets the deploy workflow run migrations; local commands still use the local database
       "remote": true,
     },
+    {
+      // Times when cached pages were last reset
+      "binding": "NEXT_TAG_CACHE_D1",
+      "database_name": "malyuchok-test",
+      "database_id": "74856a0f-137f-4522-941b-0b7496380b07",
+    },
   ],
   "r2_buckets": [
     {
       "binding": "R2",
       "bucket_name": "malyuchok-media-test",
+    },
+    {
+      // Cached pages and database queries, safe to empty at any time
+      "binding": "NEXT_INC_CACHE_R2_BUCKET",
+      "bucket_name": "malyuchok-cache-test",
     },
   ],
   "ratelimits": [

@@ -10,6 +10,7 @@ Next.js App Router, TypeScript, Tailwind CSS 4, Radix primitives, lucide-react i
 ## Structure
 
 - `src/app/(frontend)/` — pages
+- `src/components/layout/` — header, footer, menu
 - `src/components/` — site components
 - `src/components/ui/` — design system components
 - `src/lib/`, `src/hooks/`, `src/store/` — helpers, hooks, Zustand stores
@@ -23,6 +24,14 @@ Next.js App Router, TypeScript, Tailwind CSS 4, Radix primitives, lucide-react i
 - Forms: wrap controls in `Field`, it links the label, hint and error.
 - Breakpoints: phone by default, `md` tablet, `lg` desktop.
 - Interactive targets are at least 44 px high.
+
+## Rendering and caching
+
+- Pages are static: rendered on the first visit, stored in R2 and served without starting Next.js. Do not read `cookies()`, `headers()` or `searchParams` in a page or layout unless it cannot work without them.
+- Only the catalog and category pages are dynamic, because filters live in the URL. Their queries are cached.
+- Read data through `cachedFind` and `cachedFindGlobal`. They tag the page, and the `revalidate*` hooks of a collection or global reset every page with its tag right after an edit. A new collection or global shown on the site needs these hooks.
+- There is no time limit on the cache, so nothing on a page may depend on the current date.
+- The build has no database: pages rendered during it are empty and deleted by `build:cloudflare`.
 
 ## Code
 
