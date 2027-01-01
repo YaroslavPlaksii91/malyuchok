@@ -196,12 +196,5 @@ export const Products: CollectionConfig = {
         },
       },
     },
-    {
-      name: 'isPopular',
-      type: 'checkbox',
-      label: 'Хіт продажів',
-      defaultValue: false,
-      admin: { position: 'sidebar' },
-    },
   ],
 }

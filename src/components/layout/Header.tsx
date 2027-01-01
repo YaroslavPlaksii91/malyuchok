@@ -12,7 +12,7 @@ export async function Header() {
   const phone = settings?.phone
 
   return (
-    <header className="surface-night">
+    <header className="surface-night group-has-[.home-hero]/page:absolute group-has-[.home-hero]/page:inset-x-0 group-has-[.home-hero]/page:top-0 group-has-[.home-hero]/page:z-10 group-has-[.home-hero]/page:bg-transparent">
       <div className="page-container flex items-center justify-between gap-4 pt-6 pb-3.5 lg:gap-8">
         <Logo />
         <nav
@@ -36,7 +36,9 @@ export async function Header() {
           <MobileMenu categories={categories} phone={phone} />
         </div>
       </div>
-      <Garland />
+      <div className="group-has-[.home-hero]/page:hidden">
+        <Garland />
+      </div>
     </header>
   )
 }

@@ -4,6 +4,7 @@ import * as migration_20261231_104851_drop_reviews_and_brands from './20261231_1
 import * as migration_20261231_110618_product_fields from './20261231_110618_product_fields';
 import * as migration_20270101_091758_drop_age_range from './20270101_091758_drop_age_range';
 import * as migration_20270101_092351_order_details from './20270101_092351_order_details';
+import * as migration_20270101_114711_drop_old_home_content from './20270101_114711_drop_old_home_content';
 
 export const migrations = [
   {
@@ -34,6 +35,11 @@ export const migrations = [
   {
     up: migration_20270101_092351_order_details.up,
     down: migration_20270101_092351_order_details.down,
-    name: '20270101_092351_order_details'
+    name: '20270101_092351_order_details',
+  },
+  {
+    up: migration_20270101_114711_drop_old_home_content.up,
+    down: migration_20270101_114711_drop_old_home_content.down,
+    name: '20270101_114711_drop_old_home_content'
   },
 ];

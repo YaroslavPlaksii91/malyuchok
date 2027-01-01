@@ -39,7 +39,7 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
 
   return (
     <html lang="uk" className={`${nunito.variable} ${philosopher.variable}`}>
-      <body>
+      <body className="group/page">
         <Header />
         <div className="bg-night">
           <main className="rounded-t-4xl bg-background pb-12 has-[.page-sheet]:rounded-none has-[.page-sheet]:bg-transparent has-[.page-sheet]:pb-0">

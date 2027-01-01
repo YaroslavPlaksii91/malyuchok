@@ -1,5 +1,6 @@
 const SWAG_WIDTH = 360
-const SWAGS = [0, 1, 2, 3]
+// Enough for a screen 2880 px wide, narrower ones show the middle
+const SWAGS = [0, 1, 2, 3, 4, 5, 6, 7]
 const BULBS_PER_SWAG = 8
 
 const cable = SWAGS.map((swag) => {
@@ -21,7 +22,7 @@ const bulbs = SWAGS.flatMap((swag) =>
 export function Garland() {
   return (
     <svg
-      viewBox="0 0 1440 74"
+      viewBox={`0 0 ${SWAGS.length * SWAG_WIDTH} 74`}
       preserveAspectRatio="xMidYMin slice"
       className="block h-18.5 w-full"
       aria-hidden="true"
