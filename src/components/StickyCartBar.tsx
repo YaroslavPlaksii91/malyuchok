@@ -21,11 +21,7 @@ export function StickyCartBar({ product }: Props) {
             {product.price.toLocaleString('uk-UA')} ₴
           </p>
         </div>
-        <AddToCartButton
-          product={product}
-          size="default"
-          className="rounded-xl font-bold shrink-0 px-6"
-        />
+        <AddToCartButton product={product} className="px-6" />
       </div>
     </div>
   )

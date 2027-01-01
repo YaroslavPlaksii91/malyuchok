@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next'
 import { cachedFind } from '@/lib/payload-cache'
 import { SITE_URL } from '@/lib/site'
 
-const STATIC_PATHS = ['', '/catalog', '/about', '/contact', '/info', '/privacy']
+const STATIC_PATHS = ['', '/catalog', '/contact', '/info', '/privacy']
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [{ docs: categories }, { docs: products }] = await Promise.all([

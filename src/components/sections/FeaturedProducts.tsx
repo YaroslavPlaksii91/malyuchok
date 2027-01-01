@@ -1,6 +1,5 @@
 import { cachedFind } from '@/lib/payload-cache'
-import { ProductCard } from '@/components/ProductCard'
-import { toProductCardProps } from '@/lib/productCard'
+import { ProductGrid } from '@/components/ProductGrid'
 import { PRODUCT_CARD_SELECT } from '@/lib/productQuery'
 import Link from 'next/link'
 
@@ -9,7 +8,7 @@ export async function FeaturedProducts() {
     collection: 'products',
     where: { isPopular: { equals: true } },
     select: PRODUCT_CARD_SELECT,
-    limit: 8,
+    limit: 6,
     depth: 1,
   })
 
@@ -33,11 +32,7 @@ export async function FeaturedProducts() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
-          {products.map((p) => (
-            <ProductCard key={p.id} {...toProductCardProps(p)} />
-          ))}
-        </div>
+        <ProductGrid products={products} />
       </div>
     </section>
   )

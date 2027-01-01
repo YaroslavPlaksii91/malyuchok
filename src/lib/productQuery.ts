@@ -9,7 +9,6 @@ export const PRODUCT_CARD_SELECT = {
   images: true,
   availability: true,
   stock: true,
-  isPopular: true,
   condition: true,
 } as const
 

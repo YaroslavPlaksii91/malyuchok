@@ -1,68 +1,51 @@
 'use client'
 
 import Link from 'next/link'
-import { ShoppingCart, Check } from 'lucide-react'
-import { useCart } from '@/store/cartStore'
-import { useHydrated } from '@/hooks/useHydrated'
+import { Check } from 'lucide-react'
+import { useRef } from 'react'
+import { BasketIcon } from '@/components/icons/BasketIcon'
 import { Button } from '@/components/ui/button'
-import { useEffect, useState } from 'react'
+import { useHydrated } from '@/hooks/useHydrated'
+import { useCart, type CartItem } from '@/store/cartStore'
 
 interface Props {
-  product: {
-    id: string
-    title: string
-    price: number
-    image?: string
-  }
-  size?: 'sm' | 'default' | 'lg'
+  product: Omit<CartItem, 'quantity'>
   className?: string
 }
 
-export function AddToCartButton({ product, size = 'default', className }: Props) {
-  const addItem = useCart((s) => s.addItem)
-  const storedInCart = useCart((s) => s.items.some((i) => i.id === product.id))
-  const hydrated = useHydrated()
-  const inCart = hydrated && storedInCart
-  const [added, setAdded] = useState(false)
+export function AddToCartButton({ product, className }: Props) {
+  const addItem = useCart((state) => state.addItem)
+  const isStored = useCart((state) => state.items.some(({ id }) => id === product.id))
+  const justAdded = useRef(false)
 
-  useEffect(() => {
-    if (!added) return
-    const timer = setTimeout(() => setAdded(false), 1500)
-    return () => clearTimeout(timer)
-  }, [added])
-
-  const handleAdd = () => {
-    addItem(product)
-    setAdded(true)
-  }
-
-  if (inCart && !added) {
+  if (useHydrated() && isStored) {
     return (
-      <Button asChild size={size} className={className}>
-        <Link href="/cart">
-          <Check className="w-4 h-4 mr-2" />У кошику
+      <Button asChild variant="night" className={className}>
+        <Link
+          href="/cart"
+          ref={(link) => {
+            // The link replaces the pressed button, without this keyboard users lose their place
+            if (link && justAdded.current) link.focus()
+            justAdded.current = false
+          }}
+        >
+          <Check />
+          <span>У кошику</span>
         </Link>
       </Button>
     )
   }
 
   return (
-    <>
-      <Button onClick={handleAdd} size={size} className={className}>
-        {added ? (
-          <>
-            <Check className="w-4 h-4 mr-2" />
-            Додано
-          </>
-        ) : (
-          <>
-            <ShoppingCart className="w-4 h-4 mr-2" />В кошик
-          </>
-        )}
-      </Button>
-      <span className="sr-only" aria-live="polite">
-        {added ? `${product.title} додано в кошик` : ''}
-      </span>
-    </>
+    <Button
+      className={className}
+      onClick={() => {
+        justAdded.current = true
+        addItem(product)
+      }}
+    >
+      <BasketIcon />
+      <span>У кошик</span>
+    </Button>
   )
 }

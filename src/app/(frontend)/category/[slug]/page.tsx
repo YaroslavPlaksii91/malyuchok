@@ -1,11 +1,10 @@
 import { cachedFind } from '@/lib/payload-cache'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { ProductCard } from '@/components/ProductCard'
+import { ProductGrid } from '@/components/ProductGrid'
 import { FilterSidebar } from '@/components/CatalogFilters'
 import { SortBar } from '@/components/SortBar'
 import { OtherCategories } from '@/components/OtherCategories'
-import { toProductCardProps } from '@/lib/productCard'
 import { resolveSort } from '@/lib/sort'
 import { findCatalogProducts } from '@/lib/catalog'
 import {
@@ -135,11 +134,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
                 </Link>
               </div>
             ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-5">
-                {products.map((p) => (
-                  <ProductCard key={p.id} {...toProductCardProps(p)} />
-                ))}
-              </div>
+              <ProductGrid products={products} compact />
             )}
             <Pagination
               basePath={basePath}

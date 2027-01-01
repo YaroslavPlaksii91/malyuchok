@@ -1,8 +1,7 @@
 import { cachedFind } from '@/lib/payload-cache'
-import { ProductCard } from '@/components/ProductCard'
+import { ProductGrid } from '@/components/ProductGrid'
 import { FilterSidebar } from '@/components/CatalogFilters'
 import { SortBar } from '@/components/SortBar'
-import { toProductCardProps } from '@/lib/productCard'
 import { resolveSort } from '@/lib/sort'
 import { findCatalogProducts } from '@/lib/catalog'
 import { buildProductWhere, parsePage, parseProductFilters } from '@/lib/productQuery'
@@ -96,7 +95,7 @@ export default async function CatalogPage({ searchParams }: Props) {
           />
         </Suspense>
 
-        <div className="flex-1 min-w-0">
+        <div className="w-full flex-1 min-w-0">
           {filters.query && (
             <div className="mb-4 text-sm text-muted-foreground" role="status">
               Результати пошуку:{' '}
@@ -122,11 +121,7 @@ export default async function CatalogPage({ searchParams }: Props) {
               </Link>
             </div>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-5">
-              {products.map((product) => (
-                <ProductCard key={product.id} {...toProductCardProps(product)} />
-              ))}
-            </div>
+            <ProductGrid products={products} compact />
           )}
           <Pagination
             basePath="/catalog"

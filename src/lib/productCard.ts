@@ -1,20 +1,18 @@
-import type { Product, Media } from '@/payload-types'
+import type { ProductCardProps } from '@/components/ProductCard'
 import { isAvailable } from '@/lib/availability'
+import type { Product } from '@/payload-types'
 
-export function toProductCardProps(p: Product) {
-  const firstImage = p.images?.[0]
-  const media = typeof firstImage === 'object' && firstImage !== null ? (firstImage as Media) : null
+export function toProductCardProps(product: Product): ProductCardProps {
+  const image = product.images?.[0]
 
   return {
-    id: String(p.id),
-    href: `/product/${p.slug}`,
-    title: p.title,
-    summary: p.summary ?? undefined,
-    price: p.price,
-    imageUrl: media?.url ?? undefined,
-    imageAlt: p.title,
-    inStock: isAvailable(p),
-    isPopular: p.isPopular ?? false,
-    condition: p.condition,
+    id: String(product.id),
+    href: `/product/${product.slug}`,
+    title: product.title,
+    summary: product.summary ?? undefined,
+    price: product.price,
+    image: (typeof image === 'object' && image.url) || undefined,
+    isAvailable: isAvailable(product),
+    isUsed: product.condition === 'used',
   }
 }

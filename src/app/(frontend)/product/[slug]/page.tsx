@@ -192,7 +192,7 @@ export default async function ProductPage({ params }: Props) {
 
             <div className="flex flex-col items-start gap-3 mb-8">
               {available ? (
-                <AddToCartButton product={cartProduct} size="lg" className="w-full" />
+                <AddToCartButton product={cartProduct} className="w-full" />
               ) : (
                 <>
                   <p>Товар скоро буде в магазині. Зателефонуйте, підкажемо, коли саме.</p>

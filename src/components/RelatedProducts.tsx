@@ -1,6 +1,5 @@
 import { cachedFind } from '@/lib/payload-cache'
-import { ProductCard } from '@/components/ProductCard'
-import { toProductCardProps } from '@/lib/productCard'
+import { ProductGrid } from '@/components/ProductGrid'
 import { PRODUCT_CARD_SELECT } from '@/lib/productQuery'
 
 interface Props {
@@ -8,7 +7,7 @@ interface Props {
   excludeProductId: number
 }
 
-const LIMIT = 4
+const LIMIT = 3
 
 export async function RelatedProducts({ categoryId, excludeProductId }: Props) {
   const { docs: sameCategory } = await cachedFind({
@@ -42,16 +41,9 @@ export async function RelatedProducts({ categoryId, excludeProductId }: Props) {
   return (
     <section className="py-16 border-t border-border">
       <div className="max-w-7xl mx-auto px-6">
-        <p className="text-[11px] font-extrabold text-link uppercase tracking-[0.18em] mb-2">
-          Схожі товари
-        </p>
-        <h2 className="text-2xl font-black text-foreground mb-6">Вам також може сподобатись</h2>
+        <h2 className="mb-6">Також може зацікавити</h2>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
-          {products.map((p) => (
-            <ProductCard key={p.id} {...toProductCardProps(p)} />
-          ))}
-        </div>
+        <ProductGrid products={products} />
       </div>
     </section>
   )

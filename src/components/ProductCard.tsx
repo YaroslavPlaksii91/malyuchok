@@ -1,23 +1,21 @@
-'use client'
-
 import Image from 'next/image'
 import Link from 'next/link'
-import { ShoppingCart, Minus, Plus } from 'lucide-react'
-import { useCart } from '@/store/cartStore'
-import { useHydrated } from '@/hooks/useHydrated'
-import { Button } from '@/components/ui/button'
+import { AddToCartButton } from '@/components/AddToCartButton'
+import { Badge } from '@/components/ui/badge'
+import { formatPrice } from '@/lib/price'
+import { cn } from '@/lib/utils'
 
-interface ProductCardProps {
+export interface ProductCardProps {
   id: string
   href: string
   title: string
   summary?: string
   price: number
-  imageUrl?: string
-  imageAlt: string
-  inStock?: boolean
-  isPopular?: boolean
-  condition?: 'new' | 'used'
+  image?: string
+  isAvailable: boolean
+  isUsed: boolean
+  /* On phones puts the photo on the left, so more products fit on the screen */
+  compact?: boolean
 }
 
 export function ProductCard({
@@ -26,107 +24,97 @@ export function ProductCard({
   title,
   summary,
   price,
-  imageUrl,
-  imageAlt,
-  inStock = true,
-  isPopular = false,
-  condition,
+  image,
+  isAvailable,
+  isUsed,
+  compact = false,
 }: ProductCardProps) {
-  const hydrated = useHydrated()
-  const storedQty = useCart((s) => s.items.find((i) => i.id === id)?.quantity ?? 0)
-  const addItem = useCart((s) => s.addItem)
-  const updateQuantity = useCart((s) => s.updateQuantity)
-
-  const qty = hydrated ? storedQty : 0
-  const snapshot = { id, title, price, image: imageUrl }
-
   return (
-    <div className="group flex flex-col bg-card rounded-[22px] border border-border overflow-hidden hover:border-primary/30 hover:shadow-lg transition-all duration-300">
-      <div className="relative aspect-square bg-muted overflow-hidden">
-        <Link href={href} tabIndex={-1} aria-hidden="true" className="absolute inset-0">
-          {imageUrl ? (
-            <Image
-              src={imageUrl}
-              alt={imageAlt}
-              fill
-              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-              className="object-cover group-hover:scale-[1.04] transition-transform duration-500"
-            />
-          ) : (
-            <span className="absolute inset-0 flex items-center justify-center text-5xl select-none opacity-15">
-              🧸
-            </span>
-          )}
-        </Link>
+    <article
+      className={cn(
+        'group @container relative flex flex-col overflow-hidden rounded-3xl bg-card shadow-card',
+        compact &&
+          'max-md:grid max-md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] max-md:grid-rows-[1fr_auto] max-md:rounded-2xl',
+      )}
+    >
+      <Link
+        href={href}
+        tabIndex={-1}
+        aria-hidden="true"
+        className={cn(
+          'relative block aspect-[1/1.08] overflow-hidden bg-muted',
+          compact && 'max-md:row-span-2 max-md:aspect-auto max-md:min-h-46.5',
+        )}
+      >
+        {image ? (
+          <Image
+            src={image}
+            alt={title}
+            fill
+            sizes={`(min-width: 1024px) 412px, (min-width: 768px) 50vw, ${compact ? '142px' : '100vw'}`}
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <span className="absolute inset-0 flex items-center justify-center text-sm text-muted-foreground">
+            Фото незабаром
+          </span>
+        )}
+      </Link>
 
-        <div className="pointer-events-none absolute top-3 left-3 z-10 flex gap-1.5">
-          {isPopular && (
-            <span className="text-[11px] font-black bg-primary text-primary-foreground px-2.5 py-1 rounded-full">
-              Хіт
-            </span>
-          )}
-          {!inStock && (
-            <span className="text-[11px] font-black bg-muted text-muted-foreground px-2.5 py-1 rounded-full">
-              Очікується
-            </span>
-          )}
-          {condition === 'used' && (
-            <span className="text-[11px] font-black bg-amber-100 text-amber-700 px-2.5 py-1 rounded-full">
-              Вживаний
-            </span>
-          )}
-        </div>
+      <div
+        className={cn(
+          'absolute top-4 left-4 flex flex-col gap-1.5',
+          compact && 'max-md:top-2 max-md:left-2',
+        )}
+      >
+        {!isAvailable && <Badge variant="expected">Очікується</Badge>}
+        {isUsed && <Badge variant="used">Вживаний</Badge>}
       </div>
 
-      <div className="flex flex-col flex-1 p-4 gap-1">
-        <h3 className="text-sm font-bold text-foreground line-clamp-2 leading-snug mt-0.5">
-          <Link href={href} className="hover:text-link transition-colors duration-150">
+      <div
+        className={cn(
+          'order-last flex flex-col gap-1.5 px-6 pt-2 pb-6.5',
+          compact && 'max-md:order-none max-md:gap-1 max-md:px-4 max-md:pt-4 max-md:pb-1',
+        )}
+      >
+        <h3 className={cn(compact && 'max-md:text-xl/tight')}>
+          <Link href={href} className="hover:text-link">
             {title}
           </Link>
         </h3>
-        {summary && <p className="text-sm text-muted-foreground">{summary}</p>}
-
-        <div className="mt-auto pt-3 flex flex-wrap items-center justify-between gap-2">
-          <p className="text-lg font-black text-foreground leading-none whitespace-nowrap">
-            {price.toLocaleString('uk-UA')} ₴
-          </p>
-
-          {qty > 0 ? (
-            <div className="flex items-center gap-0.5 bg-night rounded-xl p-0.5 shrink-0">
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                onClick={() => updateQuantity(id, qty - 1)}
-                className="rounded-lg text-white hover:bg-card/10 hover:text-white"
-                aria-label="Зменшити кількість"
-              >
-                <Minus className="size-3" />
-              </Button>
-              <span className="w-5 text-center text-sm font-black text-white" aria-live="polite">
-                {qty}
-              </span>
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                onClick={() => updateQuantity(id, qty + 1)}
-                className="rounded-lg text-white hover:bg-card/10 hover:text-white"
-                aria-label="Збільшити кількість"
-              >
-                <Plus className="size-3" />
-              </Button>
-            </div>
-          ) : inStock ? (
-            <Button
-              size="icon"
-              onClick={() => addItem(snapshot)}
-              aria-label="В кошик"
-              className="rounded-xl bg-night text-white hover:bg-primary hover:text-primary-foreground"
-            >
-              <ShoppingCart className="size-4" />
-            </Button>
-          ) : null}
-        </div>
+        <p className={cn('text-muted-foreground', compact && 'max-md:text-xs')}>
+          {isAvailable ? summary : 'Скоро буде в магазині'}
+        </p>
       </div>
-    </div>
+
+      <div
+        className={cn(
+          'relative -mt-8.5 flex min-h-17 items-center justify-between gap-1 px-2.5',
+          compact && 'max-md:mt-0 max-md:min-h-14.5 max-md:pr-2 max-md:pb-2 max-md:pl-4',
+        )}
+      >
+        <span
+          className={cn(
+            'flex min-h-14.5 items-center rounded-xl rounded-bl-[0.375rem] border-5 border-card bg-night-raised px-4 text-2xl font-extrabold whitespace-nowrap text-night-foreground',
+            compact
+              ? 'md:@max-xs:px-3 md:@max-xs:text-xl max-md:min-h-0 max-md:border-0 max-md:bg-transparent max-md:px-0 max-md:text-[1.4375rem] max-md:text-foreground'
+              : '@max-xs:px-3 @max-xs:text-xl',
+          )}
+        >
+          {formatPrice(price)}
+        </span>
+        {isAvailable && (
+          <AddToCartButton
+            product={{ id, title, price, image }}
+            className={cn(
+              'min-h-14.5 border-5 border-card pr-4 pl-3.5 shadow-none hover:shadow-none',
+              compact
+                ? 'md:@max-xs:px-4 md:@max-xs:[&_svg]:hidden max-md:size-13 max-md:min-h-0 max-md:border-0 max-md:p-0 max-md:[&_span]:sr-only'
+                : '@max-xs:px-4 @max-xs:[&_svg]:hidden',
+            )}
+          />
+        )}
+      </div>
+    </article>
   )
 }

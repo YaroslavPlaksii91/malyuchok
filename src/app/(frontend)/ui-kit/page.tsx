@@ -7,6 +7,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion'
+import { ProductCard } from '@/components/ProductCard'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -201,6 +202,39 @@ export default function UiKitPage() {
               <AccordionContent>Один–три робочі дні.</AccordionContent>
             </AccordionItem>
           </Accordion>
+        </div>
+      </Section>
+
+      <Section title="Картка товару">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <ProductCard
+            id="kit-new"
+            href="/ui-kit"
+            title="Лялька реборн з довгим волоссям"
+            summary="60 см, одяг у комплекті"
+            price={2400}
+            isAvailable
+            isUsed={false}
+          />
+          <ProductCard
+            id="kit-used"
+            href="/ui-kit"
+            title="Велосипед"
+            summary="Від 4 років"
+            price={12500}
+            isAvailable
+            isUsed
+            compact
+          />
+          <ProductCard
+            id="kit-expected"
+            href="/ui-kit"
+            title="Біговел"
+            price={1250}
+            isAvailable={false}
+            isUsed={false}
+            compact
+          />
         </div>
       </Section>
 
