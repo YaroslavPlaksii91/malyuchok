@@ -19,6 +19,7 @@ import { AboutSettings } from './globals/AboutSettings'
 import { WhyUsSection } from './globals/WhyUsSection'
 import { FaqSettings } from './globals/FaqSettings'
 import { getCloudflareEnv } from './lib/cloudflare'
+import { telegramEmailAdapter } from './lib/telegram-email'
 import { SITE_URL } from './lib/site'
 
 const filename = fileURLToPath(import.meta.url)
@@ -40,12 +41,24 @@ export default buildConfig({
     },
   },
   csrf: [SITE_URL],
+  email: telegramEmailAdapter,
   collections: [Users, Media, Categories, Products, Orders, Messages],
   globals: [SiteSettings, HeroSection, GallerySettings, AboutSettings, WhyUsSection, FaqSettings],
   editor: lexicalEditor(),
   i18n: {
     supportedLanguages: { uk },
     fallbackLanguage: 'uk',
+    translations: {
+      uk: {
+        authentication: {
+          checkYourEmailForPasswordReset:
+            'Якщо така пошта є в адмінці, посилання для нового пароля прийде в Telegram.',
+          emailSent: 'Перевірте Telegram',
+          forgotPasswordEmailInstructions:
+            'Вкажіть пошту, з якою входите в адмінку. Посилання для нового пароля прийде в Telegram.',
+        },
+      },
+    },
   },
   // Cloudflare Workers reject more than 100000 PBKDF2 iterations; Payload defaults to 600000
   auth: { passwordHashIterations: 100000 },
