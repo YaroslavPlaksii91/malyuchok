@@ -11,16 +11,23 @@ import { useCart, type CartItem } from '@/store/cartStore'
 interface Props {
   product: Omit<CartItem, 'quantity'>
   className?: string
+  addedText?: string
+  addedVariant?: 'night' | 'default'
 }
 
-export function AddToCartButton({ product, className }: Props) {
+export function AddToCartButton({
+  product,
+  className,
+  addedText = 'У кошику',
+  addedVariant = 'night',
+}: Props) {
   const addItem = useCart((state) => state.addItem)
   const isStored = useCart((state) => state.items.some(({ id }) => id === product.id))
   const justAdded = useRef(false)
 
   if (useHydrated() && isStored) {
     return (
-      <Button asChild variant="night" className={className}>
+      <Button asChild variant={addedVariant} className={className}>
         <Link
           href="/cart"
           ref={(link) => {
@@ -30,7 +37,7 @@ export function AddToCartButton({ product, className }: Props) {
           }}
         >
           <Check />
-          <span>У кошику</span>
+          <span>{addedText}</span>
         </Link>
       </Button>
     )

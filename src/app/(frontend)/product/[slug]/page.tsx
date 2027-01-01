@@ -1,22 +1,27 @@
-import { cachedFind } from '@/lib/payload-cache'
-import { notFound } from 'next/navigation'
-import Link from 'next/link'
-import { ProductGallery } from '@/components/ProductGallery'
-import { RelatedProducts } from '@/components/RelatedProducts'
-import { StickyCartBar } from '@/components/StickyCartBar'
-import { AddToCartButton } from '@/components/AddToCartButton'
-import { JsonLd } from '@/components/JsonLd'
-import type { Media, Product } from '@/payload-types'
 import type { Metadata } from 'next'
-import { openGraph } from '@/lib/metadata'
-import { cache } from 'react'
-import { SITE_URL } from '@/lib/site'
-import { productImageAlt } from '@/lib/alt'
-import { isAvailable } from '@/lib/availability'
-import { fetchSettings } from '@/lib/site-settings'
+import { notFound } from 'next/navigation'
+import { Check, Phone } from 'lucide-react'
+import { AddToCartButton } from '@/components/AddToCartButton'
+import { CopyPhoneButton } from '@/components/CopyPhoneButton'
+import { JsonLd } from '@/components/JsonLd'
+import { Breadcrumbs } from '@/components/layout/Breadcrumbs'
+import { PageSection } from '@/components/layout/PageSection'
+import { ProductCondition } from '@/components/product/ProductCondition'
+import { ProductGallery } from '@/components/product/ProductGallery'
+import { ProductPerks } from '@/components/product/ProductPerks'
+import { fetchRelatedProducts, RelatedProducts } from '@/components/product/RelatedProducts'
+import { StickyCartBar } from '@/components/product/StickyCartBar'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import Image from 'next/image'
+import { productImageAlt } from '@/lib/alt'
+import { isAvailable } from '@/lib/availability'
+import { openGraph } from '@/lib/metadata'
+import { cachedFind } from '@/lib/payload-cache'
+import { phoneHref } from '@/lib/phone'
+import { formatPrice } from '@/lib/price'
+import { breadcrumbJsonLd, productJsonLd } from '@/lib/product-json-ld'
+import { fetchSettings } from '@/lib/site-settings'
+import type { Product } from '@/payload-types'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -25,7 +30,8 @@ interface Props {
 // Product pages are rendered on the first visit and cached
 export const generateStaticParams = () => []
 
-const getProduct = cache(async (slug: string) => {
+async function fetchProduct({ params }: Props): Promise<Product | undefined> {
+  const { slug } = await params
   const { docs } = await cachedFind({
     collection: 'products',
     where: { slug: { equals: slug } },
@@ -33,254 +39,227 @@ const getProduct = cache(async (slug: string) => {
     limit: 1,
   })
   return docs[0]
-})
-
-function firstImageUrl(product: Product): string | undefined {
-  const first = product.images?.[0]
-  return typeof first === 'object' && first?.url ? first.url : undefined
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params
-  const product = await getProduct(slug)
+function getPhotos({ images, title }: Product) {
+  return (images ?? [])
+    .flatMap((image) => (typeof image === 'object' && image.url ? [image.url] : []))
+    .map((url, index) => ({ url, alt: productImageAlt(title, index) }))
+}
+
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const product = await fetchProduct(props)
   if (!product) return {}
-  const description = product.description?.slice(0, 155)
-  const image = firstImageUrl(product)
+  const url = `/product/${product.slug}`
+  const description = (product.description ?? product.summary)?.slice(0, 155)
+  const [photo] = getPhotos(product)
   return {
     title: product.title,
     description,
-    alternates: { canonical: `/product/${product.slug}` },
+    alternates: { canonical: url },
     openGraph: await openGraph({
       title: product.title,
       description,
-      url: `/product/${product.slug}`,
-      ...(image ? { images: [{ url: image, alt: product.title }] } : {}),
+      url,
+      ...(photo && { images: [photo] }),
     }),
   }
 }
 
-export default async function ProductPage({ params }: Props) {
-  const { slug } = await params
-  const product = await getProduct(slug)
+export default async function ProductPage(props: Props) {
+  const product = await fetchProduct(props)
   if (!product) notFound()
 
-  const images = (product.images ?? [])
-    .filter((img): img is Media => typeof img === 'object' && img !== null && Boolean(img.url))
-    .map((img, i) => ({ url: img.url!, alt: productImageAlt(product.title, i) }))
-
-  const cat = typeof product.category === 'object' ? product.category : null
-  const catName = cat?.name ?? ''
-  const catSlug = cat?.slug ?? ''
-  const catId = cat?.id ?? (typeof product.category === 'number' ? product.category : 0)
+  const { id, title, summary, price, description, stock } = product
+  const category = typeof product.category === 'object' ? product.category : undefined
+  const [settings, related] = await Promise.all([
+    fetchSettings(),
+    fetchRelatedProducts(id, category?.id ?? 0),
+  ])
+  const phone = settings?.phone
+  const photos = getPhotos(product)
   const available = isAvailable(product)
-  const phone = available ? null : (await fetchSettings())?.phone
-  const defects = product.condition === 'used' ? (product.defects ?? []) : []
-  const usageNotes = product.condition === 'used' ? product.usageNotes : null
-
-  const cartProduct = {
-    id: String(product.id),
-    title: product.title,
-    price: product.price,
-    image: images[0]?.url,
-  }
-
-  const productUrl = `${SITE_URL}/product/${product.slug}`
-  const productJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: product.title,
-    description: product.description ?? undefined,
-    image: images.map((img) => new URL(img.url, SITE_URL).href),
-    category: catName || undefined,
-    itemCondition:
-      product.condition === 'used'
-        ? 'https://schema.org/UsedCondition'
-        : 'https://schema.org/NewCondition',
-    offers: {
-      '@type': 'Offer',
-      url: productUrl,
-      price: product.price,
-      priceCurrency: 'UAH',
-      availability: available ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-    },
-  }
-  const breadcrumbJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Головна', item: SITE_URL },
-      ...(catSlug
-        ? [
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: catName,
-              item: `${SITE_URL}/category/${catSlug}`,
-            },
-          ]
-        : []),
-      { '@type': 'ListItem', position: catSlug ? 3 : 2, name: product.title, item: productUrl },
-    ],
-  }
+  const isUsed = product.condition === 'used'
+  const characteristics = product.characteristics ?? []
+  const features = product.features ?? []
+  const hasCondition = isUsed && Boolean(product.usageNotes || product.defects?.length)
+  const highlights = [
+    ...characteristics.slice(0, 2),
+    { key: 'Стан', value: isUsed ? 'Вживаний' : 'Новий' },
+  ]
+  const parents = [
+    { href: '/catalog', label: 'Каталог' },
+    ...(category ? [{ href: `/category/${category.slug}`, label: category.name }] : []),
+  ]
+  const cartProduct = { id: String(id), title, price, image: photos[0]?.url }
 
   return (
     <>
-      <JsonLd data={productJsonLd} />
-      <JsonLd data={breadcrumbJsonLd} />
-      <div className="max-w-7xl mx-auto px-6 py-10 pb-28 lg:pb-16">
-        <nav
-          aria-label="Хлібні крихти"
-          className="flex items-center gap-2 text-xs text-muted-foreground mb-8"
-        >
-          <Link href="/" className="hover:text-foreground transition-colors">
-            Головна
-          </Link>
-          <span aria-hidden="true">›</span>
-          {catSlug && (
-            <>
-              <Link
-                href={`/category/${catSlug}`}
-                className="hover:text-foreground transition-colors"
-              >
-                {catName}
-              </Link>
-              <span aria-hidden="true">›</span>
-            </>
-          )}
-          <span className="text-foreground truncate max-w-[240px]" aria-current="page">
-            {product.title}
-          </span>
-        </nav>
+      <JsonLd
+        data={productJsonLd(
+          product,
+          photos.map(({ url }) => url),
+        )}
+      />
+      <JsonLd
+        data={breadcrumbJsonLd([...parents, { href: `/product/${product.slug}`, label: title }])}
+      />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 xl:gap-20">
-          <div className="lg:sticky lg:top-6 lg:self-start">
-            <ProductGallery images={images} />
-          </div>
+      <div className="surface-night">
+        <div className="page-container flex flex-col gap-3.5 pb-13 md:gap-6 md:pt-3.5 md:pb-19">
+          <Breadcrumbs parents={parents} />
+          <div className="flex flex-col gap-5.5 md:flex-row md:gap-8 lg:gap-10 xl:gap-15">
+            <ProductGallery photos={photos}>
+              {isUsed && <Badge variant="used">Вживаний</Badge>}
+            </ProductGallery>
 
-          <div className="flex flex-col">
-            <div className="flex items-center gap-2 mb-3">
-              {catName && (
-                <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                  {catName}
-                </span>
-              )}
-              {product.condition === 'used' && (
-                <>
-                  <span className="text-muted-foreground">·</span>
-                  <span className="text-xs font-medium text-amber-600 uppercase tracking-wider">
-                    Вживаний
-                  </span>
-                </>
-              )}
-            </div>
-
-            <h1 className="text-2xl lg:text-3xl font-black text-foreground leading-snug mb-5">
-              {product.title}
-            </h1>
-            {product.summary && <p className="mb-5 text-muted-foreground">{product.summary}</p>}
-
-            <div className="flex items-baseline gap-3 mb-6">
-              <span className="text-4xl font-black text-foreground">
-                {product.price.toLocaleString('uk-UA')} ₴
-              </span>
-              {available ? (
-                <span className="text-sm text-success-foreground font-bold">В наявності</span>
-              ) : (
-                <Badge variant="expected">Очікується</Badge>
-              )}
-            </div>
-
-            <div className="flex flex-col items-start gap-3 mb-8">
-              {available ? (
-                <AddToCartButton product={cartProduct} className="w-full" />
-              ) : (
-                <>
-                  <p>Товар скоро буде в магазині. Зателефонуйте, підкажемо, коли саме.</p>
-                  {phone && (
-                    <Button asChild size="lg">
-                      <a href={`tel:${phone.replace(/[^+\d]/g, '')}`}>{phone}</a>
-                    </Button>
-                  )}
-                </>
-              )}
-            </div>
-
-            <div className="border-t border-border mb-8" />
-
-            {(usageNotes || defects.length > 0) && (
-              <div className="mb-8 flex flex-col gap-4">
-                <h2>Стан товару</h2>
-                {usageNotes && <p>{usageNotes}</p>}
-                {defects.length > 0 && (
-                  <ul className="flex flex-col gap-4">
-                    {defects.map((defect) => (
-                      <li key={defect.id} className="flex items-center gap-4">
-                        {typeof defect.photo === 'object' && defect.photo?.url && (
-                          <Image
-                            src={defect.photo.url}
-                            alt={defect.description}
-                            width={112}
-                            height={112}
-                            className="size-28 shrink-0 rounded-xl object-cover"
-                          />
-                        )}
-                        {defect.description}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            )}
-
-            {(product.description || (product.features && product.features.length > 0)) && (
-              <div className="mb-8">
-                <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-4">
-                  Опис
-                </h2>
-                {product.description && (
-                  <p className="text-sm text-foreground leading-relaxed mb-4">
-                    {product.description}
+            <div className="relative flex min-w-0 flex-1 flex-col gap-5 lg:gap-6.5">
+              <div className="flex flex-col gap-3.5 max-md:contents">
+                <h1 className="md:max-lg:text-[2.25rem]">{title}</h1>
+                {summary && (
+                  <p className="text-lg text-muted-foreground max-md:order-4 lg:text-xl">
+                    {summary}
                   </p>
                 )}
-                {product.features && product.features.length > 0 && (
-                  <ul className="flex flex-col gap-2">
-                    {product.features.map((f, i) => (
-                      <li key={i} className="flex items-start gap-2.5 text-sm text-foreground">
-                        <span className="mt-1 w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
-                        {f.text}
-                      </li>
-                    ))}
-                  </ul>
+              </div>
+
+              <dl className="flex gap-2 max-md:order-3 xl:gap-3">
+                {highlights.map(({ key, value }) => (
+                  <div
+                    key={key}
+                    className="min-w-0 flex-1 rounded-lg bg-night-raised px-3 py-3.5 xl:rounded-xl xl:px-4.5"
+                  >
+                    <dt className="text-sm font-bold text-muted-foreground">{key}</dt>
+                    <dd className="font-extrabold xl:text-xl/tight">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1.5 max-md:order-1">
+                <p className="text-[2.875rem]/none font-extrabold whitespace-nowrap xl:text-[3.375rem]/none">
+                  {formatPrice(price)}
+                </p>
+                {available ? (
+                  <p className="flex items-center gap-2 text-lg font-extrabold text-night-success before:size-2.5 before:rounded-full before:bg-current">
+                    {stock === 1 ? 'Один екземпляр' : 'Є в наявності'}
+                  </p>
+                ) : (
+                  <p className="text-lg font-extrabold text-primary">Очікується</p>
                 )}
               </div>
-            )}
 
-            {product.characteristics && product.characteristics.length > 0 && (
-              <div className="mb-8">
-                <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-4">
-                  Характеристики
-                </h2>
-                <div className="rounded-xl overflow-hidden border border-border">
-                  {product.characteristics.map((char, i) => (
-                    <div
-                      key={i}
-                      className={`flex justify-between items-center px-4 py-3 text-sm ${
-                        i % 2 === 0 ? 'bg-muted' : 'bg-transparent'
-                      }`}
+              <div className="flex flex-col gap-3.5 max-md:order-2">
+                {available ? (
+                  <AddToCartButton
+                    product={cartProduct}
+                    addedText="Додано. Оформити замовлення"
+                    addedVariant="default"
+                    className="min-h-17.5 px-4 text-xl xl:text-[1.375rem]"
+                  />
+                ) : (
+                  <>
+                    <p>Товар скоро буде в магазині. Зателефонуйте, підкажемо, коли саме.</p>
+                    {phone && (
+                      <Button asChild size="lg">
+                        <a href={phoneHref(phone)}>
+                          <Phone />
+                          Зателефонувати
+                        </a>
+                      </Button>
+                    )}
+                  </>
+                )}
+                {phone && (
+                  <div className="flex items-center gap-5.5 pt-1">
+                    <a
+                      href={phoneHref(phone)}
+                      className="flex min-w-0 items-center gap-3.5 hover:text-link"
                     >
-                      <span className="text-muted-foreground">{char.key}</span>
-                      <span className="font-medium text-foreground">{char.value}</span>
-                    </div>
-                  ))}
-                </div>
+                      <Phone className="size-7 shrink-0 text-primary" strokeWidth={1.7} />
+                      <span>
+                        <span className="block text-sm font-bold text-muted-foreground">
+                          Є питання? Телефон і Viber
+                        </span>
+                        <span className="text-2xl font-extrabold whitespace-nowrap">{phone}</span>
+                      </span>
+                    </a>
+                    <CopyPhoneButton phone={phone} />
+                  </div>
+                )}
               </div>
-            )}
+
+              <div className="max-md:order-5">
+                <ProductPerks />
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      {catId > 0 && <RelatedProducts categoryId={catId} excludeProductId={product.id} />}
-      {available && <StickyCartBar product={cartProduct} />}
+      <div className="page-sheet relative">
+        {(description || features.length > 0 || characteristics.length > 0) && (
+          <PageSection tone="linen" after="night">
+            <div className="flex flex-col gap-8 md:flex-row md:items-start md:gap-9 lg:gap-11 xl:gap-20">
+              {(description || features.length > 0) && (
+                <div className="flex min-w-0 flex-1 flex-col gap-6">
+                  <h2>Про товар</h2>
+                  {description && (
+                    <p className="text-lg/relaxed whitespace-pre-line xl:text-xl/relaxed">
+                      {description}
+                    </p>
+                  )}
+                  {features.length > 0 && (
+                    <ul className="grid gap-x-6 gap-y-3.5 xl:grid-cols-2">
+                      {features.map(({ id, text }) => (
+                        <li key={id} className="flex items-center gap-3 text-lg/snug font-bold">
+                          <span className="flex size-9.5 shrink-0 items-center justify-center rounded-full bg-primary">
+                            <Check className="size-5" aria-hidden="true" />
+                          </span>
+                          {text}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )}
+              {characteristics.length > 0 && (
+                <div className="panel min-w-0 flex-1 xl:max-w-140">
+                  <h2 className="mb-4">Характеристики</h2>
+                  <dl>
+                    {characteristics.map(({ id, key, value }) => (
+                      <div
+                        key={id}
+                        className="flex items-baseline justify-between gap-6 border-t py-3.5 text-lg/snug"
+                      >
+                        <dt className="text-muted-foreground">{key}</dt>
+                        <dd className="text-right font-extrabold">{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              )}
+            </div>
+          </PageSection>
+        )}
+
+        {hasCondition && (
+          <PageSection tone="sand" after="linen">
+            <ProductCondition {...product} />
+          </PageSection>
+        )}
+
+        {related.length > 0 && (
+          <PageSection
+            tone={hasCondition ? 'linen' : 'sand'}
+            after={hasCondition ? 'sand' : 'linen'}
+            className="pb-42 md:pb-48"
+          >
+            <RelatedProducts products={related} />
+          </PageSection>
+        )}
+
+        {available && <StickyCartBar product={cartProduct} />}
+      </div>
     </>
   )
 }

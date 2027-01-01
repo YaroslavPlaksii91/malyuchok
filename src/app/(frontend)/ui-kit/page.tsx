@@ -32,6 +32,7 @@ const COLORS = [
   ['background', 'bg-background'],
   ['card', 'bg-card'],
   ['muted', 'bg-muted'],
+  ['sand', 'bg-sand'],
   ['border', 'bg-border'],
   ['primary', 'bg-primary'],
   ['primary-hover', 'bg-primary-hover'],

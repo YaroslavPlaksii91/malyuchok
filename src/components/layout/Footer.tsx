@@ -35,7 +35,7 @@ export async function Footer() {
   ].filter(({ href }) => href)
 
   return (
-    <footer className="surface-night rounded-t-4xl bg-night-deep font-bold">
+    <footer className="surface-night relative -mt-12 rounded-t-4xl bg-night-deep font-bold">
       <div className="page-container flex flex-col gap-11 pt-14 pb-7">
         <div className="grid gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="flex flex-col items-start gap-4.5">

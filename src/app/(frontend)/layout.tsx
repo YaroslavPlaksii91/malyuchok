@@ -42,7 +42,7 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
       <body>
         <Header />
         <div className="bg-night">
-          <main className="rounded-t-4xl bg-background has-[.page-sheet]:rounded-none has-[.page-sheet]:bg-transparent">
+          <main className="rounded-t-4xl bg-background pb-12 has-[.page-sheet]:rounded-none has-[.page-sheet]:bg-transparent has-[.page-sheet]:pb-0">
             {children}
           </main>
         </div>

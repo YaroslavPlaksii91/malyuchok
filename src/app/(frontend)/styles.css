@@ -15,6 +15,7 @@
   --color-foreground: #2a2118;
   --color-card: #ffffff;
   --color-muted: #efe6d8;
+  --color-sand: #e9dcc6;
   --color-muted-hover: #dfcfb3;
   --color-muted-foreground: #5f5140;
   --color-link: #8a5200;
@@ -44,6 +45,7 @@
   --color-night-foreground: #fff6e6;
   --color-night-muted: #c9bda9;
   --color-garland: #6b5534;
+  --color-night-success: #a9d8b0;
 
   /* Statuses */
   --color-destructive: #b3341f;
@@ -81,6 +83,8 @@
 
   --shadow-card: 0 14px 38px #4a35141f;
   --shadow-popover: 0 18px 50px #4a351440;
+  --shadow-stage: 0 0 0 1px #f5c26b40, 0 0 130px 10px #f5c26b2e, 0 30px 70px #00000080;
+  --shadow-bar: 0 0 0 1px #f5c26b55, 0 18px 50px #0b121c80;
   --shadow-glow: 0 0 0 5px #f5c26b3d, 0 8px 24px #c98a2240;
   --shadow-glow-hover: 0 0 0 8px #f5c26b4d, 0 10px 34px #c98a2266;
 

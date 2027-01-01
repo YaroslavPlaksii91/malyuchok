@@ -170,7 +170,7 @@ export function Catalog({ products, facetNames }: Props) {
 
       {found.length > 0 ? (
         <>
-          <ProductGrid products={found.slice(0, limit)} compact eagerCount={3} />
+          <ProductGrid products={found.slice(0, limit)} phoneLayout="compact" eagerCount={3} />
           <div className="flex flex-col items-center gap-3.5">
             {left > 0 && (
               <Button
