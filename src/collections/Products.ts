@@ -35,7 +35,10 @@ export const Products: CollectionConfig = {
       label: 'Короткий підпис',
       admin: {
         placeholder: '60 см, вініл',
-        description: 'Рядок під назвою в картці товару',
+        description: {
+          en: 'Line under the title on the product card',
+          uk: 'Рядок під назвою в картці товару',
+        },
       },
     },
     {
@@ -86,7 +89,10 @@ export const Products: CollectionConfig = {
       labels: { singular: 'Слід', plural: 'Сліди' },
       admin: {
         condition: isUsed,
-        description: 'Подряпини, потертості та інше, що покупець має знати',
+        description: {
+          en: 'Scratches, wear and anything else the buyer should know',
+          uk: 'Подряпини, потертості та інше, що покупець має знати',
+        },
       },
       fields: [
         {
@@ -129,8 +135,10 @@ export const Products: CollectionConfig = {
       label: 'Характеристики',
       labels: { singular: 'Характеристику', plural: 'Характеристики' },
       admin: {
-        description:
-          'Характеристики, вказані в категорії як фільтри, стають кнопками фільтра. Пишіть однакові значення однаково: «60 см», а не «60см».',
+        description: {
+          en: 'Characteristics listed in the category filters become filter options, so equal values must be written the same way',
+          uk: 'Характеристики, вказані в категорії як фільтри, стають кнопками фільтра. Пишіть однакові значення однаково: «60 см», а не «60см».',
+        },
       },
       fields: [
         {
@@ -169,7 +177,10 @@ export const Products: CollectionConfig = {
       ],
       admin: {
         position: 'sidebar',
-        description: 'Товар, що очікується, не можна замовити на сайті',
+        description: {
+          en: 'Expected products cannot be ordered on the site',
+          uk: 'Товар, що очікується, не можна замовити на сайті',
+        },
       },
     },
     {
@@ -179,7 +190,10 @@ export const Products: CollectionConfig = {
       min: 0,
       admin: {
         position: 'sidebar',
-        description: '0 означає «Очікується». Порожнє поле — без обмеження.',
+        description: {
+          en: '0 means expected, empty means unlimited',
+          uk: '0 означає «Очікується». Порожнє поле — без обмеження.',
+        },
       },
     },
     {

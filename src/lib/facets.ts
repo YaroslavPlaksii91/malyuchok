@@ -1,6 +1,6 @@
 import type { Product } from '@/payload-types'
 
-/* Filters built from product characteristics, for example "Розмір" with the options "55 см" and "60 см" */
+/* Filters built from product characteristics, for example Size with the options 55 cm and 60 cm */
 export interface Facet {
   name: string
   param: string

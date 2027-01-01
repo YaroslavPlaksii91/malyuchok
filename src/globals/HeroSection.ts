@@ -37,7 +37,12 @@ export const HeroSection: GlobalConfig = {
       type: 'array',
       label: 'Показники',
       labels: { singular: 'Показник', plural: 'Показники' },
-      admin: { description: 'Наприклад: «500+» / «Клієнтів»' },
+      admin: {
+        description: {
+          en: 'For example "500+" / "Customers"',
+          uk: 'Наприклад: «500+» / «Клієнтів»',
+        },
+      },
       maxRows: 3,
       fields: [
         {

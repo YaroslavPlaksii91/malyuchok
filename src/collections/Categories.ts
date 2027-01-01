@@ -26,8 +26,10 @@ export const Categories: CollectionConfig = {
       label: 'Фільтри',
       admin: {
         placeholder: 'Розмір',
-        description:
-          'Назви характеристик, за якими можна фільтрувати товари цієї категорії. Після кожної натискайте Enter.',
+        description: {
+          en: 'Names of the characteristics that products of this category can be filtered by',
+          uk: 'Назви характеристик, за якими можна фільтрувати товари цієї категорії. Після кожної натискайте Enter.',
+        },
       },
     },
   ],

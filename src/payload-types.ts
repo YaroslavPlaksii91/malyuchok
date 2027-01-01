@@ -198,7 +198,7 @@ export interface Category {
   description?: string | null;
   image?: (number | null) | Media;
   /**
-   * Назви характеристик, за якими можна фільтрувати товари цієї категорії. Після кожної натискайте Enter.
+   * Names of the characteristics that products of this category can be filtered by
    */
   filters?: string[] | null;
   updatedAt: string;
@@ -212,7 +212,7 @@ export interface Product {
   id: number;
   title: string;
   /**
-   * Рядок під назвою в картці товару
+   * Line under the title on the product card
    */
   summary?: string | null;
   category: number | Category;
@@ -221,7 +221,7 @@ export interface Product {
   condition: 'new' | 'used';
   usageNotes?: string | null;
   /**
-   * Подряпини, потертості та інше, що покупець має знати
+   * Scratches, wear and anything else the buyer should know
    */
   defects?:
     | {
@@ -238,7 +238,7 @@ export interface Product {
       }[]
     | null;
   /**
-   * Характеристики, вказані в категорії як фільтри, стають кнопками фільтра. Пишіть однакові значення однаково: «60 см», а не «60см».
+   * Characteristics listed in the category filters become filter options, so equal values must be written the same way
    */
   characteristics?:
     | {
@@ -249,11 +249,11 @@ export interface Product {
     | null;
   slug?: string | null;
   /**
-   * Товар, що очікується, не можна замовити на сайті
+   * Expected products cannot be ordered on the site
    */
   availability: 'in_stock' | 'expected';
   /**
-   * 0 означає «Очікується». Порожнє поле — без обмеження.
+   * 0 means expected, empty means unlimited
    */
   stock?: number | null;
   isPopular?: boolean | null;
@@ -584,7 +584,7 @@ export interface HeroSection {
   subheading?: string | null;
   backgroundImage?: (number | null) | Media;
   /**
-   * Наприклад: «500+» / «Клієнтів»
+   * For example "500+" / "Customers"
    */
   stats?:
     | {

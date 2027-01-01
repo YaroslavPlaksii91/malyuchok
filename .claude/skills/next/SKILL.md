@@ -29,3 +29,4 @@ Next.js App Router, TypeScript, Tailwind CSS 4, Radix primitives, lucide-react i
 - Build pages from `ui` components, keep components small.
 - Server Components by default, `'use client'` only for interactivity.
 - Interface text in Ukrainian, code and comments in English.
+- Payload copies field descriptions into `payload-types.ts`, so write them as `{ en: '…', uk: '…' }`. The admin shows `uk`, the types get `en`.
