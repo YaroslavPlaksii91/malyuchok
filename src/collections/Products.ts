@@ -156,11 +156,6 @@ export const Products: CollectionConfig = {
         },
       ],
     },
-    {
-      name: 'ageRange',
-      type: 'text',
-      label: 'Вік (діапазон)',
-    },
     slugField('title', 'products'),
     {
       name: 'availability',

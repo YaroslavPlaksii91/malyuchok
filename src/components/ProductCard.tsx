@@ -18,7 +18,6 @@ interface ProductCardProps {
   inStock?: boolean
   isPopular?: boolean
   condition?: 'new' | 'used'
-  ageRecommendation?: string
 }
 
 export function ProductCard({
@@ -32,7 +31,6 @@ export function ProductCard({
   inStock = true,
   isPopular = false,
   condition,
-  ageRecommendation,
 }: ProductCardProps) {
   const hydrated = useHydrated()
   const storedQty = useCart((s) => s.items.find((i) => i.id === id)?.quantity ?? 0)
@@ -81,12 +79,6 @@ export function ProductCard({
       </div>
 
       <div className="flex flex-col flex-1 p-4 gap-1">
-        {ageRecommendation && (
-          <span className="text-[11px] font-bold text-muted-foreground shrink-0">
-            {ageRecommendation} р.
-          </span>
-        )}
-
         <h3 className="text-sm font-bold text-foreground line-clamp-2 leading-snug mt-0.5">
           <Link href={href} className="hover:text-link transition-colors duration-150">
             {title}

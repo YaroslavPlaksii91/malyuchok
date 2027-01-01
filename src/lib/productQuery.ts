@@ -11,7 +11,6 @@ export const PRODUCT_CARD_SELECT = {
   stock: true,
   isPopular: true,
   condition: true,
-  ageRange: true,
 } as const
 
 export const PRODUCTS_PER_PAGE = 24

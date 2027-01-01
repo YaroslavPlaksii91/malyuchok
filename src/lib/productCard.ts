@@ -16,6 +16,5 @@ export function toProductCardProps(p: Product) {
     inStock: isAvailable(p),
     isPopular: p.isPopular ?? false,
     condition: p.condition,
-    ageRecommendation: p.ageRange ?? undefined,
   }
 }

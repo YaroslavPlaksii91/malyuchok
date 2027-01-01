@@ -247,7 +247,6 @@ export interface Product {
         id?: string | null;
       }[]
     | null;
-  ageRange?: string | null;
   slug?: string | null;
   /**
    * Товар, що очікується, не можна замовити на сайті
@@ -475,7 +474,6 @@ export interface ProductsSelect<T extends boolean = true> {
         value?: T;
         id?: T;
       };
-  ageRange?: T;
   slug?: T;
   availability?: T;
   stock?: T;
