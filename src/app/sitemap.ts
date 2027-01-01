@@ -16,7 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }),
     cachedFind({
       collection: 'products',
-      select: { updatedAt: true },
+      select: { slug: true, updatedAt: true },
       depth: 0,
       pagination: false,
     }),
@@ -27,6 +27,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...categories.flatMap((c) =>
       c.slug ? [{ url: `${SITE_URL}/category/${c.slug}`, lastModified: c.updatedAt }] : [],
     ),
-    ...products.map((p) => ({ url: `${SITE_URL}/product/${p.id}`, lastModified: p.updatedAt })),
+    ...products.map((p) => ({ url: `${SITE_URL}/product/${p.slug}`, lastModified: p.updatedAt })),
   ]
 }

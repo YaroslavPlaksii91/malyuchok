@@ -9,7 +9,9 @@ import { Button } from '@/components/ui/button'
 
 interface ProductCardProps {
   id: string
+  href: string
   title: string
+  summary?: string
   price: number
   imageUrl?: string
   imageAlt: string
@@ -21,7 +23,9 @@ interface ProductCardProps {
 
 export function ProductCard({
   id,
+  href,
   title,
+  summary,
   price,
   imageUrl,
   imageAlt,
@@ -41,7 +45,7 @@ export function ProductCard({
   return (
     <div className="group flex flex-col bg-card rounded-[22px] border border-border overflow-hidden hover:border-primary/30 hover:shadow-lg transition-all duration-300">
       <div className="relative aspect-square bg-muted overflow-hidden">
-        <Link href={`/product/${id}`} tabIndex={-1} aria-hidden="true" className="absolute inset-0">
+        <Link href={href} tabIndex={-1} aria-hidden="true" className="absolute inset-0">
           {imageUrl ? (
             <Image
               src={imageUrl}
@@ -65,7 +69,7 @@ export function ProductCard({
           )}
           {!inStock && (
             <span className="text-[11px] font-black bg-muted text-muted-foreground px-2.5 py-1 rounded-full">
-              Немає
+              Очікується
             </span>
           )}
           {condition === 'used' && (
@@ -84,10 +88,11 @@ export function ProductCard({
         )}
 
         <h3 className="text-sm font-bold text-foreground line-clamp-2 leading-snug mt-0.5">
-          <Link href={`/product/${id}`} className="hover:text-link transition-colors duration-150">
+          <Link href={href} className="hover:text-link transition-colors duration-150">
             {title}
           </Link>
         </h3>
+        {summary && <p className="text-sm text-muted-foreground">{summary}</p>}
 
         <div className="mt-auto pt-3 flex flex-wrap items-center justify-between gap-2">
           <p className="text-lg font-black text-foreground leading-none whitespace-nowrap">
@@ -118,17 +123,16 @@ export function ProductCard({
                 <Plus className="size-3" />
               </Button>
             </div>
-          ) : (
+          ) : inStock ? (
             <Button
               size="icon"
               onClick={() => addItem(snapshot)}
-              disabled={!inStock}
               aria-label="В кошик"
-              className="rounded-xl bg-night text-white hover:bg-primary hover:text-primary-foreground disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100"
+              className="rounded-xl bg-night text-white hover:bg-primary hover:text-primary-foreground"
             >
               <ShoppingCart className="size-4" />
             </Button>
-          )}
+          ) : null}
         </div>
       </div>
     </div>

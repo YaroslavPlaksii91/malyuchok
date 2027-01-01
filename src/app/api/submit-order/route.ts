@@ -3,6 +3,7 @@ import config from '@payload-config'
 import { NextResponse } from 'next/server'
 import { normalizeUaPhone, PHONE_ERROR } from '@/lib/phone'
 import { notifyTelegram, escapeHtml } from '@/lib/telegram'
+import { isAvailable } from '@/lib/availability'
 import { isTrustedOrigin } from '@/lib/origin'
 import { isRateLimited } from '@/lib/rate-limit'
 import { SITE_URL } from '@/lib/site'
@@ -78,7 +79,7 @@ export async function POST(request: Request) {
     const available = new Map(products.map((p) => [p.id, p]))
     const unavailable = items.filter((i) => {
       const product = available.get(i.product)
-      if (!product || product.inStock !== true) return true
+      if (!product || !isAvailable(product)) return true
       return typeof product.stock === 'number' && product.stock < i.quantity
     })
 

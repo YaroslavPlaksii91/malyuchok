@@ -197,6 +197,10 @@ export interface Category {
   slug?: string | null;
   description?: string | null;
   image?: (number | null) | Media;
+  /**
+   * Назви характеристик, за якими можна фільтрувати товари цієї категорії. Після кожної натискайте Enter.
+   */
+  filters?: string[] | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -207,9 +211,25 @@ export interface Category {
 export interface Product {
   id: number;
   title: string;
+  /**
+   * Рядок під назвою в картці товару
+   */
+  summary?: string | null;
   category: number | Category;
   price: number;
   images?: (number | Media)[] | null;
+  condition: 'new' | 'used';
+  usageNotes?: string | null;
+  /**
+   * Подряпини, потертості та інше, що покупець має знати
+   */
+  defects?:
+    | {
+        description: string;
+        photo?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
   description?: string | null;
   features?:
     | {
@@ -217,6 +237,9 @@ export interface Product {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Характеристики, вказані в категорії як фільтри, стають кнопками фільтра. Пишіть однакові значення однаково: «60 см», а не «60см».
+   */
   characteristics?:
     | {
         key: string;
@@ -225,10 +248,16 @@ export interface Product {
       }[]
     | null;
   ageRange?: string | null;
+  slug?: string | null;
+  /**
+   * Товар, що очікується, не можна замовити на сайті
+   */
+  availability: 'in_stock' | 'expected';
+  /**
+   * 0 означає «Очікується». Порожнє поле — без обмеження.
+   */
   stock?: number | null;
-  condition: 'new' | 'used';
   isPopular?: boolean | null;
-  inStock?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -409,6 +438,7 @@ export interface CategoriesSelect<T extends boolean = true> {
   slug?: T;
   description?: T;
   image?: T;
+  filters?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -418,9 +448,19 @@ export interface CategoriesSelect<T extends boolean = true> {
  */
 export interface ProductsSelect<T extends boolean = true> {
   title?: T;
+  summary?: T;
   category?: T;
   price?: T;
   images?: T;
+  condition?: T;
+  usageNotes?: T;
+  defects?:
+    | T
+    | {
+        description?: T;
+        photo?: T;
+        id?: T;
+      };
   description?: T;
   features?:
     | T
@@ -436,10 +476,10 @@ export interface ProductsSelect<T extends boolean = true> {
         id?: T;
       };
   ageRange?: T;
+  slug?: T;
+  availability?: T;
   stock?: T;
-  condition?: T;
   isPopular?: T;
-  inStock?: T;
   updatedAt?: T;
   createdAt?: T;
 }

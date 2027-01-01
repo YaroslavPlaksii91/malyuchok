@@ -16,10 +16,9 @@ interface Props {
   }
   size?: 'sm' | 'default' | 'lg'
   className?: string
-  disabled?: boolean
 }
 
-export function AddToCartButton({ product, size = 'default', className, disabled = false }: Props) {
+export function AddToCartButton({ product, size = 'default', className }: Props) {
   const addItem = useCart((s) => s.addItem)
   const storedInCart = useCart((s) => s.items.some((i) => i.id === product.id))
   const hydrated = useHydrated()
@@ -37,7 +36,7 @@ export function AddToCartButton({ product, size = 'default', className, disabled
     setAdded(true)
   }
 
-  if (inCart && !added && !disabled) {
+  if (inCart && !added) {
     return (
       <Button asChild size={size} className={className}>
         <Link href="/cart">
@@ -49,10 +48,8 @@ export function AddToCartButton({ product, size = 'default', className, disabled
 
   return (
     <>
-      <Button onClick={handleAdd} size={size} className={className} disabled={disabled}>
-        {disabled ? (
-          'Немає в наявності'
-        ) : added ? (
+      <Button onClick={handleAdd} size={size} className={className}>
+        {added ? (
           <>
             <Check className="w-4 h-4 mr-2" />
             Додано

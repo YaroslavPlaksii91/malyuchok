@@ -14,6 +14,7 @@ import { Input } from '@/components/ui/input'
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { Button } from '@/components/ui/button'
 import { SlidersHorizontal, X, Check } from 'lucide-react'
+import type { Facet } from '@/lib/facets'
 
 const CONDITIONS = [
   { label: 'Новий', value: 'new' },
@@ -29,6 +30,7 @@ export interface FilterSidebarProps {
   currentMaxPrice?: number
   currentInStock?: boolean
   currentCondition?: 'new' | 'used'
+  facets: Facet[]
 }
 
 function useNav() {
@@ -45,6 +47,10 @@ function useNav() {
     const qs = params.toString()
     router.push(`${pathname}${qs ? `?${qs}` : ''}`)
   }
+}
+
+function clearedFacets(facets: Facet[]): Record<string, undefined> {
+  return Object.fromEntries(facets.map((facet) => [facet.param, undefined]))
 }
 
 function PriceFilter({ currentMin, currentMax }: { currentMin?: number; currentMax?: number }) {
@@ -120,6 +126,7 @@ function FilterPanel({
   currentMaxPrice,
   currentInStock,
   currentCondition,
+  facets,
   hasFilters,
   navigate,
   onReset,
@@ -146,7 +153,7 @@ function FilterPanel({
 
       <Accordion
         type="multiple"
-        defaultValue={['category', 'price', 'condition', 'stock']}
+        defaultValue={['category', 'price', 'condition', 'stock', ...facets.map((f) => f.param)]}
         className="space-y-0"
       >
         {showCategory && categories.length > 0 && (
@@ -160,7 +167,10 @@ function FilterPanel({
                       id={`cat-${c.slug}`}
                       checked={currentCategory === c.slug}
                       onCheckedChange={() =>
-                        navigate({ category: currentCategory === c.slug ? undefined : c.slug })
+                        navigate({
+                          ...clearedFacets(facets),
+                          category: currentCategory === c.slug ? undefined : c.slug,
+                        })
                       }
                     />
                     <Label htmlFor={`cat-${c.slug}`} className="font-bold">
@@ -172,6 +182,25 @@ function FilterPanel({
             </AccordionContent>
           </AccordionItem>
         )}
+
+        {facets.map(({ name, param, options, selected }) => (
+          <AccordionItem key={param} value={param} className="border-b border-border/60">
+            <AccordionTrigger>{name}</AccordionTrigger>
+            <AccordionContent className="flex flex-wrap gap-2 pb-4">
+              {options.map((option) => (
+                <Button
+                  key={option}
+                  variant="secondary"
+                  size="sm"
+                  aria-pressed={option === selected}
+                  onClick={() => navigate({ [param]: option === selected ? undefined : option })}
+                >
+                  {option}
+                </Button>
+              ))}
+            </AccordionContent>
+          </AccordionItem>
+        ))}
 
         <AccordionItem value="price" className="border-b border-border/60">
           <AccordionTrigger>Ціна</AccordionTrigger>
@@ -224,15 +253,22 @@ function FilterPanel({
 
 export function FilterSidebar(props: FilterSidebarProps) {
   const navigate = useNav()
-  const { currentCategory, currentMinPrice, currentMaxPrice, currentInStock, currentCondition } =
-    props
+  const {
+    currentCategory,
+    currentMinPrice,
+    currentMaxPrice,
+    currentInStock,
+    currentCondition,
+    facets,
+  } = props
 
   const hasFilters = !!(
     currentCategory ||
     currentMinPrice ||
     currentMaxPrice ||
     currentInStock ||
-    currentCondition
+    currentCondition ||
+    facets.some((facet) => facet.selected)
   )
 
   const panelProps = {
@@ -241,6 +277,7 @@ export function FilterSidebar(props: FilterSidebarProps) {
     navigate,
     onReset: () =>
       navigate({
+        ...clearedFacets(facets),
         category: undefined,
         minPrice: undefined,
         maxPrice: undefined,

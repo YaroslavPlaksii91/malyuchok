@@ -4,13 +4,8 @@ import { FilterSidebar } from '@/components/CatalogFilters'
 import { SortBar } from '@/components/SortBar'
 import { toProductCardProps } from '@/lib/productCard'
 import { resolveSort } from '@/lib/sort'
-import {
-  PRODUCTS_PER_PAGE,
-  PRODUCT_CARD_SELECT,
-  buildProductWhere,
-  parsePage,
-  parseProductFilters,
-} from '@/lib/productQuery'
+import { findCatalogProducts } from '@/lib/catalog'
+import { buildProductWhere, parsePage, parseProductFilters } from '@/lib/productQuery'
 import { Pagination, pageHref } from '@/components/Pagination'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
@@ -61,18 +56,12 @@ export default async function CatalogPage({ searchParams }: Props) {
   const selectedCategory = category ? allCategories.find((c) => c.slug === category) : undefined
   const base: Where[] = selectedCategory ? [{ category: { equals: selectedCategory.id } }] : []
 
-  const {
-    docs: products,
-    totalDocs,
-    totalPages,
-  } = await cachedFind({
-    collection: 'products',
+  const { products, totalDocs, totalPages, facets } = await findCatalogProducts({
     where: buildProductWhere(filters, base),
-    select: PRODUCT_CARD_SELECT,
-    limit: PRODUCTS_PER_PAGE,
-    page,
-    depth: 1,
+    category: selectedCategory,
+    params,
     sort: resolveSort(sort),
+    page,
   })
   if (page > 1 && page > totalPages) notFound()
 
@@ -103,6 +92,7 @@ export default async function CatalogPage({ searchParams }: Props) {
             currentMaxPrice={filters.maxPrice}
             currentInStock={filters.inStock}
             currentCondition={filters.condition}
+            facets={facets}
           />
         </Suspense>
 

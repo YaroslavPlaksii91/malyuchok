@@ -1,6 +1,7 @@
 import * as migration_20261230_120715_init from './20261230_120715_init';
 import * as migration_20261230_162529_media_object_key from './20261230_162529_media_object_key';
 import * as migration_20261231_104851_drop_reviews_and_brands from './20261231_104851_drop_reviews_and_brands';
+import * as migration_20261231_110618_product_fields from './20261231_110618_product_fields';
 
 export const migrations = [
   {
@@ -16,6 +17,11 @@ export const migrations = [
   {
     up: migration_20261231_104851_drop_reviews_and_brands.up,
     down: migration_20261231_104851_drop_reviews_and_brands.down,
-    name: '20261231_104851_drop_reviews_and_brands'
+    name: '20261231_104851_drop_reviews_and_brands',
+  },
+  {
+    up: migration_20261231_110618_product_fields.up,
+    down: migration_20261231_110618_product_fields.down,
+    name: '20261231_110618_product_fields'
   },
 ];

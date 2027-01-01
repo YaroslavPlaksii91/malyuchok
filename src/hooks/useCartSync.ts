@@ -2,8 +2,10 @@
 
 import { useEffect } from 'react'
 import { useCart, type ProductSnapshot } from '@/store/cartStore'
+import { isAvailable } from '@/lib/availability'
+import type { Product } from '@/payload-types'
 
-type ProductDoc = { id: number; title: string; price: number; inStock?: boolean | null }
+type ProductDoc = Pick<Product, 'id' | 'title' | 'price' | 'availability' | 'stock'>
 
 export function useCartSync() {
   const ids = useCart((s) => s.items.map((i) => i.id).join(','))
@@ -16,7 +18,8 @@ export function useCartSync() {
       'where[id][in]': ids,
       'select[title]': 'true',
       'select[price]': 'true',
-      'select[inStock]': 'true',
+      'select[availability]': 'true',
+      'select[stock]': 'true',
       depth: '0',
       limit: '100',
       pagination: 'false',
@@ -28,7 +31,7 @@ export function useCartSync() {
           id: String(p.id),
           title: p.title,
           price: p.price,
-          inStock: p.inStock !== false,
+          inStock: isAvailable(p),
         }))
         syncWithProducts(snapshot)
       })

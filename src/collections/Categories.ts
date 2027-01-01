@@ -16,8 +16,19 @@ export const Categories: CollectionConfig = {
   },
   fields: [
     { name: 'name', type: 'text', required: true, label: 'Назва' },
-    slugField('name'),
+    slugField('name', 'categories'),
     { name: 'description', type: 'textarea', label: 'Опис' },
     { name: 'image', type: 'upload', relationTo: 'media' as const, label: 'Зображення' },
+    {
+      name: 'filters',
+      type: 'text',
+      hasMany: true,
+      label: 'Фільтри',
+      admin: {
+        placeholder: 'Розмір',
+        description:
+          'Назви характеристик, за якими можна фільтрувати товари цієї категорії. Після кожної натискайте Enter.',
+      },
+    },
   ],
 }

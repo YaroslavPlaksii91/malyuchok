@@ -1,10 +1,14 @@
 import type { Where } from 'payload'
+import { AVAILABLE_WHERE } from '@/lib/availability'
 
 export const PRODUCT_CARD_SELECT = {
   title: true,
+  slug: true,
+  summary: true,
   price: true,
   images: true,
-  inStock: true,
+  availability: true,
+  stock: true,
   isPopular: true,
   condition: true,
   ageRange: true,
@@ -55,7 +59,7 @@ export function buildProductWhere(filters: ProductFilters, base: Where[] = []): 
   const and: Where[] = [...base]
   if (filters.minPrice !== undefined) and.push({ price: { greater_than_equal: filters.minPrice } })
   if (filters.maxPrice !== undefined) and.push({ price: { less_than_equal: filters.maxPrice } })
-  if (filters.inStock) and.push({ inStock: { equals: true } })
+  if (filters.inStock) and.push(AVAILABLE_WHERE)
   if (filters.condition) and.push({ condition: { equals: filters.condition } })
   if (filters.query) and.push({ title: { like: filters.query } })
   return and.length > 0 ? { and } : undefined

@@ -12,19 +12,20 @@ import { openGraph } from '@/lib/metadata'
 import { cache } from 'react'
 import { SITE_URL } from '@/lib/site'
 import { productImageAlt } from '@/lib/alt'
+import { isAvailable } from '@/lib/availability'
+import { fetchSettings } from '@/lib/site-settings'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import Image from 'next/image'
 
 interface Props {
-  params: Promise<{ id: string }>
+  params: Promise<{ slug: string }>
 }
 
-function parseId(id: string): number | null {
-  return /^\d+$/.test(id) ? Number(id) : null
-}
-
-const getProduct = cache(async (id: number) => {
+const getProduct = cache(async (slug: string) => {
   const { docs } = await cachedFind({
     collection: 'products',
-    where: { id: { equals: id } },
+    where: { slug: { equals: slug } },
     depth: 1,
     limit: 1,
   })
@@ -37,32 +38,27 @@ function firstImageUrl(product: Product): string | undefined {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { id } = await params
-  const numericId = parseId(id)
-  if (numericId === null) return {}
-  const product = await getProduct(numericId)
+  const { slug } = await params
+  const product = await getProduct(slug)
   if (!product) return {}
   const description = product.description?.slice(0, 155)
   const image = firstImageUrl(product)
   return {
     title: product.title,
     description,
-    alternates: { canonical: `/product/${product.id}` },
+    alternates: { canonical: `/product/${product.slug}` },
     openGraph: await openGraph({
       title: product.title,
       description,
-      url: `/product/${product.id}`,
+      url: `/product/${product.slug}`,
       ...(image ? { images: [{ url: image, alt: product.title }] } : {}),
     }),
   }
 }
 
 export default async function ProductPage({ params }: Props) {
-  const { id } = await params
-  const numericId = parseId(id)
-  if (numericId === null) notFound()
-
-  const product = await getProduct(numericId)
+  const { slug } = await params
+  const product = await getProduct(slug)
   if (!product) notFound()
 
   const images = (product.images ?? [])
@@ -73,7 +69,10 @@ export default async function ProductPage({ params }: Props) {
   const catName = cat?.name ?? ''
   const catSlug = cat?.slug ?? ''
   const catId = cat?.id ?? (typeof product.category === 'number' ? product.category : 0)
-  const inStock = product.inStock ?? true
+  const available = isAvailable(product)
+  const phone = available ? null : (await fetchSettings())?.phone
+  const defects = product.condition === 'used' ? (product.defects ?? []) : []
+  const usageNotes = product.condition === 'used' ? product.usageNotes : null
 
   const cartProduct = {
     id: String(product.id),
@@ -82,7 +81,7 @@ export default async function ProductPage({ params }: Props) {
     image: images[0]?.url,
   }
 
-  const productUrl = `${SITE_URL}/product/${product.id}`
+  const productUrl = `${SITE_URL}/product/${product.slug}`
   const productJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -99,7 +98,7 @@ export default async function ProductPage({ params }: Props) {
       url: productUrl,
       price: product.price,
       priceCurrency: 'UAH',
-      availability: inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+      availability: available ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
     },
   }
   const breadcrumbJsonLd = {
@@ -175,28 +174,60 @@ export default async function ProductPage({ params }: Props) {
             <h1 className="text-2xl lg:text-3xl font-black text-foreground leading-snug mb-5">
               {product.title}
             </h1>
+            {product.summary && <p className="mb-5 text-muted-foreground">{product.summary}</p>}
 
             <div className="flex items-baseline gap-3 mb-6">
               <span className="text-4xl font-black text-foreground">
                 {product.price.toLocaleString('uk-UA')} ₴
               </span>
-              {inStock ? (
+              {available ? (
                 <span className="text-sm text-success-foreground font-bold">В наявності</span>
               ) : (
-                <span className="text-sm text-muted-foreground">Немає в наявності</span>
+                <Badge variant="expected">Очікується</Badge>
               )}
             </div>
 
-            <div className="flex gap-3 mb-8">
-              <AddToCartButton
-                product={cartProduct}
-                disabled={!inStock}
-                size="lg"
-                className="flex-1 h-14 rounded-xl text-base font-bold"
-              />
+            <div className="flex flex-col items-start gap-3 mb-8">
+              {available ? (
+                <AddToCartButton product={cartProduct} size="lg" className="w-full" />
+              ) : (
+                <>
+                  <p>Товар скоро буде в магазині. Зателефонуйте, підкажемо, коли саме.</p>
+                  {phone && (
+                    <Button asChild size="lg">
+                      <a href={`tel:${phone.replace(/[^+\d]/g, '')}`}>{phone}</a>
+                    </Button>
+                  )}
+                </>
+              )}
             </div>
 
             <div className="border-t border-border mb-8" />
+
+            {(usageNotes || defects.length > 0) && (
+              <div className="mb-8 flex flex-col gap-4">
+                <h2>Стан товару</h2>
+                {usageNotes && <p>{usageNotes}</p>}
+                {defects.length > 0 && (
+                  <ul className="flex flex-col gap-4">
+                    {defects.map((defect) => (
+                      <li key={defect.id} className="flex items-center gap-4">
+                        {typeof defect.photo === 'object' && defect.photo?.url && (
+                          <Image
+                            src={defect.photo.url}
+                            alt={defect.description}
+                            width={112}
+                            height={112}
+                            className="size-28 shrink-0 rounded-xl object-cover"
+                          />
+                        )}
+                        {defect.description}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
 
             {(product.description || (product.features && product.features.length > 0)) && (
               <div className="mb-8">
@@ -246,7 +277,7 @@ export default async function ProductPage({ params }: Props) {
       </div>
 
       {catId > 0 && <RelatedProducts categoryId={catId} excludeProductId={product.id} />}
-      <StickyCartBar product={cartProduct} disabled={!inStock} />
+      {available && <StickyCartBar product={cartProduct} />}
     </>
   )
 }

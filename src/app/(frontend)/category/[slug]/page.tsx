@@ -7,9 +7,8 @@ import { SortBar } from '@/components/SortBar'
 import { OtherCategories } from '@/components/OtherCategories'
 import { toProductCardProps } from '@/lib/productCard'
 import { resolveSort } from '@/lib/sort'
+import { findCatalogProducts } from '@/lib/catalog'
 import {
-  PRODUCTS_PER_PAGE,
-  PRODUCT_CARD_SELECT,
   buildProductWhere,
   parsePage,
   parseProductFilters,
@@ -61,18 +60,12 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   const category = await getCategory(slug)
   if (!category) notFound()
 
-  const {
-    docs: products,
-    totalDocs,
-    totalPages,
-  } = await cachedFind({
-    collection: 'products',
+  const { products, totalDocs, totalPages, facets } = await findCatalogProducts({
     where: buildProductWhere(filters, [{ category: { equals: category.id } }]),
-    select: PRODUCT_CARD_SELECT,
-    limit: PRODUCTS_PER_PAGE,
-    page,
-    depth: 1,
+    category,
+    params: query,
     sort: resolveSort(query.sort),
+    page,
   })
   if (page > 1 && page > totalPages) notFound()
 
@@ -121,6 +114,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
               currentMaxPrice={filters.maxPrice}
               currentInStock={filters.inStock}
               currentCondition={filters.condition}
+              facets={facets}
             />
           </Suspense>
 

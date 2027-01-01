@@ -1,4 +1,5 @@
 import type { Product, Media } from '@/payload-types'
+import { isAvailable } from '@/lib/availability'
 
 export function toProductCardProps(p: Product) {
   const firstImage = p.images?.[0]
@@ -6,11 +7,13 @@ export function toProductCardProps(p: Product) {
 
   return {
     id: String(p.id),
+    href: `/product/${p.slug}`,
     title: p.title,
+    summary: p.summary ?? undefined,
     price: p.price,
     imageUrl: media?.url ?? undefined,
     imageAlt: p.title,
-    inStock: p.inStock ?? true,
+    inStock: isAvailable(p),
     isPopular: p.isPopular ?? false,
     condition: p.condition,
     ageRecommendation: p.ageRange ?? undefined,
