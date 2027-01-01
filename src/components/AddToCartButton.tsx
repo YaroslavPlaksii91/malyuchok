@@ -6,10 +6,10 @@ import { useRef } from 'react'
 import { BasketIcon } from '@/components/icons/BasketIcon'
 import { Button } from '@/components/ui/button'
 import { useHydrated } from '@/hooks/useHydrated'
-import { useCart, type CartItem } from '@/store/cartStore'
+import { useCart, type CartProduct } from '@/store/cartStore'
 
 interface Props {
-  product: Omit<CartItem, 'quantity'>
+  product: CartProduct
   className?: string
   addedText?: string
   addedVariant?: 'night' | 'default'

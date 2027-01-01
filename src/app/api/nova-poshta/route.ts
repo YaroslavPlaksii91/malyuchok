@@ -1,66 +1,84 @@
 import { NextResponse } from 'next/server'
 import { isRateLimited } from '@/lib/rate-limit'
+import type { Place } from '@/lib/checkout'
 
-const NP_URL = 'https://api.novaposhta.ua/v2.0/json/'
-const API_KEY = process.env.NOVA_POSHTA_API_KEY ?? ''
+const API_URL = 'https://api.novaposhta.ua/v2.0/json/'
+const BRANCH_LIMIT = 50
 
-async function npRequest(body: object) {
-  const res = await fetch(NP_URL, {
+interface Settlements {
+  Addresses: { Present: string; DeliveryCity: string }[]
+}
+
+interface Warehouse {
+  Ref: string
+  Description: string
+}
+
+async function request<T>(
+  modelName: string,
+  calledMethod: string,
+  methodProperties: object,
+): Promise<T[]> {
+  const res = await fetch(API_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ apiKey: API_KEY, ...body }),
+    body: JSON.stringify({
+      apiKey: process.env.NOVA_POSHTA_API_KEY ?? '',
+      modelName,
+      calledMethod,
+      methodProperties,
+    }),
+    signal: AbortSignal.timeout(8000),
     next: { revalidate: 3600 },
   })
-  return res.json()
+  const { success, data, errors } = await res.json()
+  if (!success) throw new Error(`Nova Poshta: ${errors?.join(', ')}`)
+  return data
+}
+
+async function findCities(query: string): Promise<Place[]> {
+  const [settlements] = await request<Settlements>('Address', 'searchSettlements', {
+    CityName: query,
+    Limit: 20,
+    Page: 1,
+  })
+  return (settlements?.Addresses ?? []).map(({ Present, DeliveryCity }) => ({
+    ref: DeliveryCity,
+    label: Present,
+  }))
+}
+
+/* Big cities have thousands of branches, so they are searched instead of loaded at once */
+async function findBranches(cityRef: string, query: string): Promise<Place[]> {
+  const search = (filter: object) =>
+    request<Warehouse>('AddressGeneral', 'getWarehouses', {
+      CityRef: cityRef,
+      Limit: BRANCH_LIMIT,
+      Page: 1,
+      ...filter,
+    })
+  // A text search for "1" also finds 10 and 21, the exact number has to come first
+  const results = await Promise.all([
+    ...(/^\d+$/.test(query) ? [search({ WarehouseId: query })] : []),
+    search(query ? { FindByString: query } : {}),
+  ])
+  const branches = new Map(results.flat().map(({ Ref, Description }) => [Ref, Description]))
+  return [...branches].map(([ref, label]) => ({ ref, label }))
 }
 
 export async function GET(req: Request) {
   if (await isRateLimited(req, 'NOVA_POSHTA_RATE_LIMIT')) {
-    return NextResponse.json({ error: 'Забагато запитів. Спробуйте пізніше.' }, { status: 429 })
+    return NextResponse.json({ error: 'Too many requests' }, { status: 429 })
   }
 
   const { searchParams } = new URL(req.url)
-  const action = searchParams.get('action')
-
-  if (!['cities', 'warehouses'].includes(action ?? '')) {
-    return NextResponse.json({ error: 'unknown action' }, { status: 400 })
-  }
+  const query = (searchParams.get('q') ?? '').trim().slice(0, 100)
+  const cityRef = searchParams.get('city')?.slice(0, 50)
 
   try {
-    if (action === 'cities') {
-      const query = (searchParams.get('q') ?? '').slice(0, 100)
-      const data = await npRequest({
-        modelName: 'Address',
-        calledMethod: 'searchSettlements',
-        methodProperties: { CityName: query, Limit: 10, Page: 1 },
-      })
-      const addresses = data.data?.[0]?.Addresses ?? []
-      return NextResponse.json(
-        addresses.map((a: { Present: string; DeliveryCity: string; Ref: string }) => ({
-          label: a.Present,
-          cityRef: a.DeliveryCity,
-          ref: a.Ref,
-        })),
-      )
-    }
-
-    if (action === 'warehouses') {
-      const cityRef = (searchParams.get('cityRef') ?? '').slice(0, 50)
-      const data = await npRequest({
-        modelName: 'AddressGeneral',
-        calledMethod: 'getWarehouses',
-        methodProperties: { CityRef: cityRef, Limit: 100, Page: 1 },
-      })
-      const warehouses = data.data ?? []
-      return NextResponse.json(
-        warehouses.map((w: { Description: string; Number: string; Ref: string }) => ({
-          label: w.Description,
-          number: w.Number,
-          ref: w.Ref,
-        })),
-      )
-    }
-  } catch {
-    return NextResponse.json({ error: 'NP API error' }, { status: 500 })
+    return NextResponse.json(await (cityRef ? findBranches(cityRef, query) : findCities(query)))
+  } catch (error) {
+    console.error('[nova-poshta]', error)
+    return NextResponse.json({ error: 'Nova Poshta is unavailable' }, { status: 502 })
   }
 }

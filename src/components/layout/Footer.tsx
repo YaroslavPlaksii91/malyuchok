@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { FacebookIcon, InstagramIcon, TikTokIcon } from '@/components/icons/SocialIcons'
 import { fetchCategories } from '@/lib/categories'
+import { mapUrl } from '@/lib/map'
 import { phoneHref } from '@/lib/phone'
 import { SITE_NAME } from '@/lib/site'
 import { fetchSettings } from '@/lib/site-settings'
@@ -92,7 +93,7 @@ export async function Footer() {
               <>
                 <p>{settings.address}</p>
                 <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(settings.address)}`}
+                  href={mapUrl(settings.address)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="py-1 text-link underline underline-offset-4 hover:text-foreground"

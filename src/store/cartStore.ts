@@ -1,20 +1,27 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
-export interface CartItem {
+export interface CartProduct {
   id: string
   title: string
   price: number
+  summary?: string
+  href?: string
   image?: string
+}
+
+export interface CartItem extends CartProduct {
   quantity: number
+  /* How many can be ordered, filled in when the cart is checked against the store */
+  limit?: number
   unavailable?: boolean
 }
 
-export type ProductSnapshot = { id: string; title: string; price: number; inStock: boolean }
+export type ProductSnapshot = Omit<CartProduct, 'image'> & { limit: number }
 
 interface CartStore {
   items: CartItem[]
-  addItem: (item: Omit<CartItem, 'quantity'>) => void
+  addItem: (product: CartProduct) => void
   removeItem: (id: string) => void
   updateQuantity: (id: string, quantity: number) => void
   clearCart: () => void
@@ -26,38 +33,32 @@ export const useCart = create<CartStore>()(
     (set) => ({
       items: [],
 
-      addItem: (item) =>
-        set((state) => {
-          const existing = state.items.find((i) => i.id === item.id)
-          if (existing) {
-            return {
-              items: state.items.map((i) =>
-                i.id === item.id ? { ...i, quantity: i.quantity + 1 } : i,
-              ),
-            }
-          }
-          return { items: [...state.items, { ...item, quantity: 1 }] }
-        }),
+      addItem: (product) =>
+        set(({ items }) => ({
+          items: items.some(({ id }) => id === product.id)
+            ? items
+            : [...items, { ...product, quantity: 1 }],
+        })),
 
-      removeItem: (id) => set((state) => ({ items: state.items.filter((i) => i.id !== id) })),
+      removeItem: (id) => set(({ items }) => ({ items: items.filter((item) => item.id !== id) })),
 
       updateQuantity: (id, quantity) =>
-        set((state) => {
-          if (quantity <= 0) return { items: state.items.filter((i) => i.id !== id) }
-          return { items: state.items.map((i) => (i.id === id ? { ...i, quantity } : i)) }
-        }),
+        set(({ items }) => ({
+          items: items.map((item) => (item.id === id ? { ...item, quantity } : item)),
+        })),
 
       clearCart: () => set({ items: [] }),
 
       syncWithProducts: (products) =>
-        set((state) => ({
-          items: state.items.map((item) => {
-            const fresh = products.find((p) => p.id === item.id)
-            if (!fresh) return { ...item, unavailable: true }
-            return { ...item, title: fresh.title, price: fresh.price, unavailable: !fresh.inStock }
+        set(({ items }) => ({
+          items: items.map((item) => {
+            const fresh = products.find(({ id }) => id === item.id)
+            if (!fresh || fresh.limit === 0) return { ...item, unavailable: true }
+            const quantity = Math.min(item.quantity, fresh.limit)
+            return { ...item, ...fresh, quantity, unavailable: false }
           }),
         })),
     }),
-    { name: 'malyuchok-cart', partialize: (state) => ({ items: state.items }) },
+    { name: 'malyuchok-cart', partialize: ({ items }) => ({ items }) },
   ),
 )

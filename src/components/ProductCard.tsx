@@ -109,7 +109,7 @@ export function ProductCard({
         </span>
         {isAvailable && (
           <AddToCartButton
-            product={{ id, title, price, image }}
+            product={{ id, href, title, summary, price, image }}
             className={cn(
               'min-h-14.5 border-5 border-card pr-4 pl-3.5 shadow-none hover:shadow-none',
               compact

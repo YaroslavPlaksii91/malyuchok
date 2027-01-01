@@ -1,13 +1,13 @@
 import Image from 'next/image'
 import { AddToCartButton } from '@/components/AddToCartButton'
 import { formatPrice } from '@/lib/price'
-import type { CartItem } from '@/store/cartStore'
+import type { CartProduct } from '@/store/cartStore'
 
 /*
  * Follows the bottom of the screen. It lives in a layer that starts lower than its parent,
  * so it appears only when the main button has scrolled away.
  */
-export function StickyCartBar({ product }: { product: Omit<CartItem, 'quantity'> }) {
+export function StickyCartBar({ product }: { product: CartProduct }) {
   const { title, price, image } = product
 
   return (

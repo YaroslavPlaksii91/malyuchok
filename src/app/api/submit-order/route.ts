@@ -8,8 +8,7 @@ import { isTrustedOrigin } from '@/lib/origin'
 import { isRateLimited } from '@/lib/rate-limit'
 import { SITE_URL } from '@/lib/site'
 import type { Order } from '@/payload-types'
-
-const MAX_QUANTITY = 20
+import { MAX_QUANTITY } from '@/lib/order-limits'
 
 type Delivery = Pick<Order, 'delivery' | 'city' | 'branch'>
 type OrderItem = { product: number; quantity: number }
@@ -102,7 +101,10 @@ export async function POST(request: Request) {
 
     if (unavailable.length > 0) {
       return NextResponse.json(
-        { error: 'Деяких товарів немає в наявності. Оновіть кошик.' },
+        {
+          error:
+            'Деяких товарів уже немає в потрібній кількості. Оновіть сторінку, щоб побачити яких.',
+        },
         { status: 409 },
       )
     }

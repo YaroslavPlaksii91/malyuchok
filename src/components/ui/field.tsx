@@ -43,4 +43,4 @@ function Field({ id, label, hint, error, className, children }: FieldProps) {
   )
 }
 
-export { Field }
+export { Field, type ControlProps }

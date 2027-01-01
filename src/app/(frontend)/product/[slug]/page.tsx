@@ -91,7 +91,14 @@ export default async function ProductPage(props: Props) {
     { href: '/catalog', label: 'Каталог' },
     ...(category ? [{ href: `/category/${category.slug}`, label: category.name }] : []),
   ]
-  const cartProduct = { id: String(id), title, price, image: photos[0]?.url }
+  const cartProduct = {
+    id: String(id),
+    href: `/product/${product.slug}`,
+    title,
+    summary: summary ?? undefined,
+    price,
+    image: photos[0]?.url,
+  }
 
   return (
     <>

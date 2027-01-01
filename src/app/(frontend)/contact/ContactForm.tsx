@@ -89,8 +89,8 @@ export function ContactForm() {
             onBlur={() => {
               if (phone.trim() && !normalizeUaPhone(phone)) setPhoneError(PHONE_ERROR)
             }}
-            invalid={Boolean(phoneError)}
-            describedBy={phoneError ? 'contact-phone-error' : undefined}
+            aria-invalid={phoneError ? true : undefined}
+            aria-describedby={phoneError ? 'contact-phone-error' : undefined}
           />
           {phoneError && (
             <p id="contact-phone-error" role="alert" className="text-xs text-destructive mt-1">

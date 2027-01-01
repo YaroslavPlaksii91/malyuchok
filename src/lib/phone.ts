@@ -24,3 +24,7 @@ export function normalizeUaPhone(input: string): string | null {
 export function phoneHref(phone: string): string {
   return `tel:${normalizeUaPhone(phone) ?? phone.replace(/[^+\d]/g, '')}`
 }
+
+export function formatPhone(phone: string): string {
+  return `${PHONE_PREFIX} ${formatPhoneDigits(phoneDigits(phone))}`
+}
