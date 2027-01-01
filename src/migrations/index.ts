@@ -5,6 +5,7 @@ import * as migration_20261231_110618_product_fields from './20261231_110618_pro
 import * as migration_20270101_091758_drop_age_range from './20270101_091758_drop_age_range';
 import * as migration_20270101_092351_order_details from './20270101_092351_order_details';
 import * as migration_20270101_114711_drop_old_home_content from './20270101_114711_drop_old_home_content';
+import * as migration_20270101_115949_drop_contact_form_and_faq from './20270101_115949_drop_contact_form_and_faq';
 
 export const migrations = [
   {
@@ -40,6 +41,11 @@ export const migrations = [
   {
     up: migration_20270101_114711_drop_old_home_content.up,
     down: migration_20270101_114711_drop_old_home_content.down,
-    name: '20270101_114711_drop_old_home_content'
+    name: '20270101_114711_drop_old_home_content',
+  },
+  {
+    up: migration_20270101_115949_drop_contact_form_and_faq.up,
+    down: migration_20270101_115949_drop_contact_form_and_faq.down,
+    name: '20270101_115949_drop_contact_form_and_faq'
   },
 ];

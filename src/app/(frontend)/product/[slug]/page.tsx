@@ -13,6 +13,7 @@ import { fetchRelatedProducts, RelatedProducts } from '@/components/product/Rela
 import { StickyCartBar } from '@/components/product/StickyCartBar'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { FactList } from '@/components/ui/fact-list'
 import { productImageAlt } from '@/lib/alt'
 import { isAvailable } from '@/lib/availability'
 import { openGraph } from '@/lib/metadata'
@@ -232,17 +233,9 @@ export default async function ProductPage(props: Props) {
               {characteristics.length > 0 && (
                 <div className="panel min-w-0 flex-1 xl:max-w-140">
                   <h2 className="mb-4">Характеристики</h2>
-                  <dl>
-                    {characteristics.map(({ id, key, value }) => (
-                      <div
-                        key={id}
-                        className="flex items-baseline justify-between gap-6 border-t py-3.5 text-lg/snug"
-                      >
-                        <dt className="text-muted-foreground">{key}</dt>
-                        <dd className="text-right font-extrabold">{value}</dd>
-                      </div>
-                    ))}
-                  </dl>
+                  <FactList
+                    facts={characteristics.map(({ key, value }) => ({ label: key, value }))}
+                  />
                 </div>
               )}
             </div>

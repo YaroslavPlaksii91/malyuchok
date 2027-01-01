@@ -91,32 +91,11 @@
   --shadow-glow: 0 0 0 5px #f5c26b3d, 0 8px 24px #c98a2240;
   --shadow-glow-hover: 0 0 0 8px #f5c26b4d, 0 10px 34px #c98a2266;
 
-  --animate-accordion-down: accordion-down 0.2s ease-out;
-  --animate-accordion-up: accordion-up 0.2s ease-out;
-
   --animate-twinkle: twinkle 1.6s ease-in-out infinite alternate;
 
   @keyframes twinkle {
     to {
       opacity: 0.45;
-    }
-  }
-
-  @keyframes accordion-down {
-    from {
-      height: 0;
-    }
-    to {
-      height: var(--radix-accordion-content-height);
-    }
-  }
-
-  @keyframes accordion-up {
-    from {
-      height: var(--radix-accordion-content-height);
-    }
-    to {
-      height: 0;
     }
   }
 }

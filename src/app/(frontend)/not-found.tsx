@@ -1,22 +1,26 @@
+import Image from 'next/image'
 import Link from 'next/link'
+import { PageHead } from '@/components/layout/PageHead'
+import { PageSheet } from '@/components/layout/PageSheet'
 import { Button } from '@/components/ui/button'
+import bear from '@/images/bear.webp'
 
 export default function NotFound() {
   return (
-    <div className="max-w-lg mx-auto px-6 py-32 text-center">
-      <div className="text-6xl mb-6 select-none">🧸</div>
-      <h1 className="text-3xl font-black text-foreground mb-3">Сторінку не знайдено</h1>
-      <p className="text-muted-foreground mb-10 text-base leading-relaxed">
-        Схоже, такої сторінки немає або її було змінено.
-      </p>
-      <div className="flex flex-wrap justify-center gap-3">
-        <Button asChild size="lg" className="rounded-xl font-bold">
-          <Link href="/">На головну</Link>
-        </Button>
-        <Button asChild size="lg" variant="outline" className="rounded-xl font-bold">
-          <Link href="/catalog">До каталогу</Link>
-        </Button>
-      </div>
-    </div>
+    <>
+      <PageHead title="Такої сторінки немає" />
+      <PageSheet>
+        <div className="flex flex-col items-center gap-6 text-center">
+          <Image src={bear} alt="" className="size-65 rounded-full" />
+          <p className="max-w-115 text-lg">
+            Можливо, товар уже продали або в адресі помилка. Загляньте в каталог, там є на що
+            подивитися.
+          </p>
+          <Button asChild>
+            <Link href="/catalog">До каталогу</Link>
+          </Button>
+        </div>
+      </PageSheet>
+    </>
   )
 }

@@ -14,7 +14,6 @@ export function frontendCsp(): string {
     'img-src': ["'self'", 'data:', 'blob:'],
     'font-src': ["'self'"],
     'connect-src': ["'self'", ...(isDev ? ['ws:', 'wss:'] : [])],
-    'frame-src': ['https://maps.google.com', 'https://www.google.com'],
     'manifest-src': ["'self'"],
     'form-action': ["'self'"],
     'base-uri': ["'self'"],

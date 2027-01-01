@@ -11,10 +11,8 @@ import { Media } from './collections/Media'
 import { Categories } from './collections/Categories'
 import { Products } from './collections/Products'
 import { Orders } from './collections/Orders'
-import { Messages } from './collections/Messages'
 import { SiteSettings } from './globals/SiteSettings'
 import { AboutSettings } from './globals/AboutSettings'
-import { FaqSettings } from './globals/FaqSettings'
 import { getCloudflareEnv } from './lib/cloudflare'
 import { telegramEmailAdapter } from './lib/telegram-email'
 import { SITE_URL } from './lib/site'
@@ -39,8 +37,8 @@ export default buildConfig({
   },
   csrf: [SITE_URL],
   email: telegramEmailAdapter,
-  collections: [Users, Media, Categories, Products, Orders, Messages],
-  globals: [SiteSettings, AboutSettings, FaqSettings],
+  collections: [Users, Media, Categories, Products, Orders],
+  globals: [SiteSettings, AboutSettings],
   editor: lexicalEditor(),
   i18n: {
     supportedLanguages: { uk },

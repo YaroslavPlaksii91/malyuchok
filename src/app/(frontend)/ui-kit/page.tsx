@@ -1,20 +1,13 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { MapPin, ShoppingBasket, Truck } from 'lucide-react'
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion'
 import { ProductCard } from '@/components/ProductCard'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Checkbox } from '@/components/ui/checkbox'
+import { FactList } from '@/components/ui/fact-list'
 import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { InputGroup, InputGroupInput } from '@/components/ui/input-group'
-import { Label } from '@/components/ui/label'
 import { RadioCard, RadioGroup, RadioGroupItem, Segmented } from '@/components/ui/radio-group'
 import {
   Select,
@@ -165,10 +158,6 @@ export default function UiKitPage() {
               <SelectItem value="price_desc">Спочатку дорожчі</SelectItem>
             </SelectContent>
           </Select>
-          <div className="flex items-center gap-3">
-            <Checkbox id="kit-check" defaultChecked />
-            <Label htmlFor="kit-check">Тільки в наявності</Label>
-          </div>
           <RadioGroup defaultValue="a" aria-label="Приклад" className="flex w-auto">
             <RadioGroupItem value="a" aria-label="Перший" />
             <RadioGroupItem value="b" aria-label="Другий" />
@@ -186,23 +175,19 @@ export default function UiKitPage() {
         </div>
       </Section>
 
-      <Section title="Мітки, картка, питання">
+      <Section title="Мітки, картка, перелік">
         <div className="flex gap-3">
           <Badge variant="new">Новий</Badge>
           <Badge variant="used">Вживаний</Badge>
           <Badge variant="expected">Очікується</Badge>
         </div>
         <div className="panel">
-          <Accordion type="single" collapsible defaultValue="1">
-            <AccordionItem value="1">
-              <AccordionTrigger>Чи можна оглянути товар перед оплатою?</AccordionTrigger>
-              <AccordionContent>Так, оглядаєте на пошті й лише тоді платите.</AccordionContent>
-            </AccordionItem>
-            <AccordionItem value="2">
-              <AccordionTrigger>Скільки йде посилка?</AccordionTrigger>
-              <AccordionContent>Один–три робочі дні.</AccordionContent>
-            </AccordionItem>
-          </Accordion>
+          <FactList
+            facts={[
+              { label: 'Розмір', value: '60 см' },
+              { label: 'Матеріал', value: 'вініл' },
+            ]}
+          />
         </div>
       </Section>
 

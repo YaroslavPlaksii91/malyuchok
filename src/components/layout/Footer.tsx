@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { FacebookIcon, InstagramIcon, TikTokIcon } from '@/components/icons/SocialIcons'
+import { SocialLinks } from '@/components/SocialLinks'
 import { fetchCategories } from '@/lib/categories'
 import { mapUrl } from '@/lib/map'
 import { phoneHref } from '@/lib/phone'
@@ -29,11 +29,6 @@ function FooterNav({ title, links, className = 'flex' }: FooterNavProps) {
 
 export async function Footer() {
   const [settings, categories] = await Promise.all([fetchSettings(), fetchCategories()])
-  const socials = [
-    { label: 'Facebook', href: settings?.facebook, icon: <FacebookIcon /> },
-    { label: 'Instagram', href: settings?.instagram, icon: <InstagramIcon /> },
-    { label: 'TikTok', href: settings?.tiktok, icon: <TikTokIcon /> },
-  ].filter(({ href }) => href)
 
   return (
     <footer className="surface-night relative -mt-12 rounded-t-4xl bg-night-deep font-bold">
@@ -44,22 +39,7 @@ export async function Footer() {
             <p className="max-w-68 font-semibold text-muted-foreground">
               Дитячі товари, нові й вживані. Доставка Новою поштою по всій Україні.
             </p>
-            {socials.length > 0 && (
-              <div className="flex gap-2.5">
-                {socials.map(({ label, href, icon }) => (
-                  <a
-                    key={label}
-                    href={href!}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={label}
-                    className="flex h-12 w-13 items-center justify-center rounded-full bg-night-raised text-primary hover:bg-night-control"
-                  >
-                    {icon}
-                  </a>
-                ))}
-              </div>
-            )}
+            <SocialLinks {...settings} />
           </div>
 
           <FooterNav

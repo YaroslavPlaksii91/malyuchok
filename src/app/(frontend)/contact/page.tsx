@@ -1,165 +1,126 @@
 import type { Metadata } from 'next'
-import type { LucideIcon } from 'lucide-react'
+import Image from 'next/image'
+import { Clock, Mail, MapPin, type LucideIcon } from 'lucide-react'
+import { CopyPhoneButton } from '@/components/CopyPhoneButton'
+import { Breadcrumbs } from '@/components/layout/Breadcrumbs'
+import { PageSheet } from '@/components/layout/PageSheet'
+import { SocialLinks } from '@/components/SocialLinks'
+import { Button } from '@/components/ui/button'
+import shopPhoto from '@/images/shop.webp'
+import { mapUrl } from '@/lib/map'
+import { phoneHref } from '@/lib/phone'
 import { fetchSettings } from '@/lib/site-settings'
-import { ContactForm } from './ContactForm'
-import { Phone, MapPin, Clock } from 'lucide-react'
-import { TelegramIcon } from '@/components/icons/MessengerIcons'
 
 export const metadata: Metadata = {
   title: 'Контакти',
-  description:
-    'Контакти магазину Малючок: телефон, адреса, месенджери та форма зворотного звʼязку.',
+  description: 'Телефон, адреса й графік роботи дитячого магазину «Малючок» у Збаражі.',
   alternates: { canonical: '/contact' },
 }
 
-type Contact = {
+function Card({
+  icon: Icon,
+  title,
+  children,
+}: {
   icon: LucideIcon
-  label: string
-  value: string
-  href?: string
-  color: string
-  actions?: {
-    label: string
-    href: string
-    icon: React.ComponentType<{ className?: string }>
-    className: string
-  }[]
+  title: string
+  children: React.ReactNode
+}) {
+  return (
+    <section className="panel flex flex-col items-start gap-3.5 md:max-lg:px-6 md:max-lg:py-7">
+      <h2 className="flex items-center gap-4 pb-2 lg:text-3xl">
+        <Icon className="size-8 text-link" strokeWidth={1.7} aria-hidden="true" />
+        {title}
+      </h2>
+      {children}
+    </section>
+  )
 }
 
 export default async function ContactPage() {
   const settings = await fetchSettings()
-
-  const phone = settings?.phone || null
-  const address = settings?.address || null
-  const workingHours = settings?.workingHours || null
-  const phoneDigits = phone ? phone.replace(/\D/g, '') : null
-
-  const contacts: Contact[] = []
-
-  if (phone && phoneDigits) {
-    contacts.push({
-      icon: Phone,
-      label: 'Телефон (Viber)',
-      value: phone,
-      href: `tel:+${phoneDigits}`,
-      color: 'bg-muted text-link',
-      actions: [
-        {
-          label: 'Telegram',
-          href: `https://t.me/+${phoneDigits}`,
-          icon: TelegramIcon,
-          className: 'bg-muted text-link hover:bg-muted',
-        },
-      ],
-    })
-  }
-
-  if (address) {
-    contacts.push({
-      icon: MapPin,
-      label: 'Адреса',
-      value: address,
-      color: 'bg-muted text-link',
-    })
-  }
-
-  if (workingHours) {
-    contacts.push({
-      icon: Clock,
-      label: 'Графік роботи',
-      value: workingHours,
-      color: 'bg-muted text-link',
-    })
-  }
+  const { phone, address, workingHours, email, legalName, taxCode } = settings ?? {}
+  const hasSocials = settings?.facebook || settings?.instagram || settings?.tiktok
 
   return (
-    <div className="max-w-7xl mx-auto px-6 py-16">
-      <div className="mb-14">
-        <p className="text-[11px] font-bold text-link uppercase tracking-[0.22em] mb-3">Контакти</p>
-        <h1 className="text-4xl font-black text-foreground">Зв&apos;яжіться з нами</h1>
-        <p className="mt-3 text-muted-foreground max-w-md">
-          Раді допомогти підібрати ідеальний товар для вашої дитини
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-        <div>
-          <div className="bg-card border border-border rounded-3xl p-8 h-full">
-            <h2 className="text-xl font-black text-foreground mb-6">Написати нам</h2>
-            <ContactForm />
-          </div>
-        </div>
-
-        {contacts.length > 0 && (
-          <div className="flex flex-col gap-4">
-            <div className="grid grid-cols-1 gap-3">
-              {contacts.map(({ icon: Icon, label, value, href, color, actions }) => (
-                <div
-                  key={label}
-                  className="flex items-center gap-4 p-4 rounded-2xl border border-border bg-card hover:border-primary/30 hover:shadow-sm transition-all duration-200"
-                >
-                  <div
-                    className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${color}`}
-                  >
-                    <Icon className="w-4.5 h-4.5" />
+    <>
+      <div className="surface-night">
+        <div className="page-container flex flex-col gap-5.5 pt-4.5 pb-12 md:pb-15">
+          <Breadcrumbs current="Контакти" />
+          <div className="flex flex-col gap-7 md:flex-row md:items-center md:gap-9 xl:gap-18">
+            <div className="flex min-w-0 flex-1 flex-col items-start gap-6">
+              <h1>Контакти</h1>
+              {phone && (
+                <div>
+                  <p className="text-lg font-bold text-muted-foreground">Телефон і Viber</p>
+                  <div className="flex items-center gap-4">
+                    <a
+                      href={phoneHref(phone)}
+                      className="text-[2.125rem]/tight font-extrabold whitespace-nowrap hover:text-link lg:text-[2.75rem]/tight xl:text-[3.625rem]/tight"
+                    >
+                      {phone}
+                    </a>
+                    <CopyPhoneButton phone={phone} />
                   </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
-                      {label}
-                    </p>
-                    {href ? (
-                      <a
-                        href={href}
-                        className="text-sm font-semibold text-foreground hover:text-link transition-colors"
-                      >
-                        {value}
-                      </a>
-                    ) : (
-                      <p className="text-sm font-semibold text-foreground">{value}</p>
-                    )}
-                  </div>
-                  {actions && (
-                    <div className="flex gap-2 shrink-0">
-                      {actions.map(
-                        ({ label: actionLabel, href: actionHref, icon: ActionIcon, className }) => (
-                          <a
-                            key={actionLabel}
-                            href={actionHref}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={actionLabel}
-                            className={`inline-flex items-center gap-1.5 h-10 rounded-xl px-3 text-xs font-bold transition-colors ${className}`}
-                          >
-                            <ActionIcon className="w-4.5 h-4.5" />
-                            <span className="hidden sm:inline">{actionLabel}</span>
-                          </a>
-                        ),
-                      )}
-                    </div>
-                  )}
                 </div>
-              ))}
+              )}
+              <p className="max-w-130 text-lg text-muted-foreground xl:text-xl">
+                Телефонуйте, щоб запитати про товар, або приїздіть подивитися наживо.
+              </p>
             </div>
+            <Image
+              src={shopPhoto}
+              alt="Візочки, автокрісла та ляльки в магазині «Малючок»"
+              preload
+              sizes="(min-width: 1280px) 600px, (min-width: 768px) 45vw, 100vw"
+              className="h-75 w-full rounded-3xl object-cover shadow-stage md:w-[45%] lg:h-110 lg:rounded-4xl xl:w-150"
+            />
           </div>
-        )}
-      </div>
-
-      {address && (
-        <div
-          className="mt-12 rounded-2xl overflow-hidden border border-border"
-          style={{ height: '400px' }}
-        >
-          <iframe
-            src={`https://maps.google.com/maps?q=${encodeURIComponent(address)}&z=16&output=embed`}
-            width="100%"
-            height="100%"
-            style={{ border: 0, display: 'block' }}
-            loading="lazy"
-            allowFullScreen
-            title="Розташування магазину Малючок"
-          />
         </div>
-      )}
-    </div>
+      </div>
+      <PageSheet>
+        <div className="grid gap-5 md:grid-cols-3 lg:gap-6">
+          {address && (
+            <Card icon={MapPin} title="Адреса">
+              <p className="text-lg font-extrabold xl:text-xl">{address}</p>
+              <Button asChild className="mt-auto md:max-lg:w-full md:max-lg:px-2 md:max-lg:text-sm">
+                <a href={mapUrl(address)} target="_blank" rel="noopener noreferrer">
+                  Прокласти маршрут
+                </a>
+              </Button>
+            </Card>
+          )}
+          {workingHours && (
+            <Card icon={Clock} title="Графік">
+              <p className="text-lg font-extrabold xl:text-xl">{workingHours}</p>
+            </Card>
+          )}
+          {(email || hasSocials) && (
+            <Card icon={Mail} title="Онлайн">
+              {email && (
+                <a
+                  href={`mailto:${email}`}
+                  className="max-w-full py-1.5 text-lg font-extrabold break-words underline underline-offset-4 hover:text-link"
+                >
+                  {email}
+                </a>
+              )}
+              {hasSocials && (
+                <>
+                  <p className="text-lg">Новинки показуємо в соцмережах:</p>
+                  <SocialLinks {...settings} />
+                </>
+              )}
+            </Card>
+          )}
+        </div>
+        {legalName && (
+          <p className="text-muted-foreground">
+            Продавець: ФОП {legalName}
+            {taxCode && `, код ${taxCode}`}
+          </p>
+        )}
+      </PageSheet>
+    </>
   )
 }
