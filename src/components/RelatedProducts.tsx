@@ -1,6 +1,7 @@
 import { cachedFind } from '@/lib/payload-cache'
 import { ProductGrid } from '@/components/ProductGrid'
-import { PRODUCT_CARD_SELECT } from '@/lib/productQuery'
+import { toProductCardProps } from '@/lib/productCard'
+import { PRODUCT_CARD_QUERY } from '@/lib/productQuery'
 
 interface Props {
   categoryId: number
@@ -16,8 +17,7 @@ export async function RelatedProducts({ categoryId, excludeProductId }: Props) {
       and: [{ category: { equals: categoryId } }, { id: { not_equals: excludeProductId } }],
     },
     limit: LIMIT,
-    select: PRODUCT_CARD_SELECT,
-    depth: 1,
+    ...PRODUCT_CARD_QUERY,
     sort: '-createdAt',
   })
 
@@ -29,8 +29,7 @@ export async function RelatedProducts({ categoryId, excludeProductId }: Props) {
       collection: 'products',
       where: { id: { not_in: excludeIds } },
       limit: LIMIT - products.length,
-      select: PRODUCT_CARD_SELECT,
-      depth: 1,
+      ...PRODUCT_CARD_QUERY,
       sort: '-createdAt',
     })
     products = [...products, ...extra]
@@ -43,7 +42,7 @@ export async function RelatedProducts({ categoryId, excludeProductId }: Props) {
       <div className="max-w-7xl mx-auto px-6">
         <h2 className="mb-6">Також може зацікавити</h2>
 
-        <ProductGrid products={products} />
+        <ProductGrid products={products.map(toProductCardProps)} />
       </div>
     </section>
   )

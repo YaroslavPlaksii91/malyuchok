@@ -6,20 +6,15 @@ import { ChevronRight, Menu, Phone, X } from 'lucide-react'
 import { Dialog } from 'radix-ui'
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
+import type { CategoryLink } from '@/lib/categories'
 import { phoneHref } from '@/lib/phone'
 import { CartLink } from './CartLink'
 import { Garland } from './Garland'
 import { Logo } from './Logo'
 import { BUYER_LINKS } from './links'
 
-export interface MenuCategory {
-  name: string
-  slug: string
-  image?: string
-}
-
 interface Props {
-  categories: MenuCategory[]
+  categories: CategoryLink[]
   phone?: string | null
 }
 

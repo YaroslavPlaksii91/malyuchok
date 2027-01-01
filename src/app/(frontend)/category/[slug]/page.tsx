@@ -1,29 +1,18 @@
-import { cachedFind } from '@/lib/payload-cache'
-import { notFound } from 'next/navigation'
-import Link from 'next/link'
-import { ProductGrid } from '@/components/ProductGrid'
-import { FilterSidebar } from '@/components/CatalogFilters'
-import { SortBar } from '@/components/SortBar'
-import { OtherCategories } from '@/components/OtherCategories'
-import { resolveSort } from '@/lib/sort'
-import { findCatalogProducts } from '@/lib/catalog'
-import {
-  buildProductWhere,
-  parsePage,
-  parseProductFilters,
-  type ProductFilterParams,
-} from '@/lib/productQuery'
-import { Pagination, pageHref } from '@/components/Pagination'
 import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+import { CatalogPage } from '@/components/catalog/CatalogPage'
 import { openGraph } from '@/lib/metadata'
-import { Suspense, cache } from 'react'
+import { cachedFind } from '@/lib/payload-cache'
 
 interface Props {
   params: Promise<{ slug: string }>
-  searchParams: Promise<ProductFilterParams & { sort?: string; page?: string }>
 }
 
-const getCategory = cache(async (slug: string) => {
+// Category pages are rendered on the first visit and cached
+export const generateStaticParams = () => []
+
+async function fetchCategory({ params }: Props) {
+  const { slug } = await params
   const { docs } = await cachedFind({
     collection: 'categories',
     where: { slug: { equals: slug } },
@@ -31,122 +20,23 @@ const getCategory = cache(async (slug: string) => {
     depth: 0,
   })
   return docs[0]
-})
+}
 
-export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
-  const { slug } = await params
-  const page = parsePage((await searchParams).page)
-  const category = await getCategory(slug)
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const category = await fetchCategory(props)
   if (!category) return {}
+  const url = `/category/${category.slug}`
+  const description = category.description ?? undefined
   return {
-    title: page > 1 ? `${category.name} — сторінка ${page}` : category.name,
-    description: category.description ?? undefined,
-    alternates: { canonical: pageHref(`/category/${slug}`, {}, page) },
-    openGraph: await openGraph({
-      title: page > 1 ? `${category.name} — сторінка ${page}` : category.name,
-      description: category.description ?? undefined,
-      url: `/category/${slug}`,
-    }),
+    title: category.name,
+    description,
+    alternates: { canonical: url },
+    openGraph: await openGraph({ title: category.name, description, url }),
   }
 }
 
-export default async function CategoryPage({ params, searchParams }: Props) {
-  const { slug } = await params
-  const query = await searchParams
-  const filters = parseProductFilters(query)
-  const page = parsePage(query.page)
-
-  const category = await getCategory(slug)
+export default async function Page(props: Props) {
+  const category = await fetchCategory(props)
   if (!category) notFound()
-
-  const { products, totalDocs, totalPages, facets } = await findCatalogProducts({
-    where: buildProductWhere(filters, [{ category: { equals: category.id } }]),
-    category,
-    params: query,
-    sort: resolveSort(query.sort),
-    page,
-  })
-  if (page > 1 && page > totalPages) notFound()
-
-  const basePath = `/category/${slug}`
-
-  return (
-    <>
-      <div className="bg-muted border-b border-border py-12 px-6">
-        <div className="max-w-7xl mx-auto">
-          <nav
-            aria-label="Хлібні крихти"
-            className="flex items-center gap-2 text-xs text-muted-foreground mb-5"
-          >
-            <Link href="/" className="hover:text-foreground transition-colors duration-200">
-              Головна
-            </Link>
-            <span aria-hidden="true">/</span>
-            <Link href="/catalog" className="hover:text-foreground transition-colors duration-200">
-              Каталог
-            </Link>
-            <span aria-hidden="true">/</span>
-            <span className="text-foreground" aria-current="page">
-              {category.name}
-            </span>
-          </nav>
-          <p className="text-[11px] font-bold text-link uppercase tracking-[0.22em] mb-2">
-            Категорія
-          </p>
-          <h1 className="text-3xl sm:text-4xl font-black text-foreground leading-tight">
-            {category.name}
-          </h1>
-          {category.description && (
-            <p className="mt-3 text-muted-foreground max-w-xl text-sm leading-relaxed">
-              {category.description}
-            </p>
-          )}
-        </div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-6 py-10">
-        <div className="lg:flex lg:gap-10 lg:items-start">
-          <Suspense>
-            <FilterSidebar
-              basePath={basePath}
-              currentMinPrice={filters.minPrice}
-              currentMaxPrice={filters.maxPrice}
-              currentInStock={filters.inStock}
-              currentCondition={filters.condition}
-              facets={facets}
-            />
-          </Suspense>
-
-          <div className="flex-1 min-w-0">
-            <Suspense>
-              <SortBar currentSort={query.sort ?? 'newest'} count={totalDocs} />
-            </Suspense>
-
-            {products.length === 0 ? (
-              <div className="text-center py-32">
-                <p className="text-2xl mb-2">🔍</p>
-                <p className="text-lg font-bold text-foreground mb-1">Товарів не знайдено</p>
-                <p className="text-sm text-muted-foreground mb-5">
-                  Спробуйте змінити або скинути фільтри.
-                </p>
-                <Link href={basePath} className="text-sm font-semibold text-link hover:underline">
-                  Скинути фільтри
-                </Link>
-              </div>
-            ) : (
-              <ProductGrid products={products} compact />
-            )}
-            <Pagination
-              basePath={basePath}
-              searchParams={query}
-              page={page}
-              totalPages={totalPages}
-            />
-          </div>
-        </div>
-      </div>
-
-      <OtherCategories currentId={category.id} />
-    </>
-  )
+  return <CatalogPage category={category} />
 }

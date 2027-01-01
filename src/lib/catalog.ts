@@ -1,58 +1,104 @@
-import type { Where } from 'payload'
-import { cachedFind, find } from '@/lib/payload-cache'
-import { buildFacets, matchesFacets } from '@/lib/facets'
-import { PRODUCTS_PER_PAGE, PRODUCT_CARD_SELECT } from '@/lib/productQuery'
-import type { Category } from '@/payload-types'
+import type { ProductCardProps } from '@/components/ProductCard'
+import { toProductCardProps } from '@/lib/productCard'
+import type { Product } from '@/payload-types'
 
-interface CatalogQuery {
-  where: Where | undefined
-  category?: Pick<Category, 'id' | 'filters'>
-  params: Record<string, string | undefined>
-  sort: string
-  page: number
+/* Values of the characteristics used as filters, for example { Розмір: ['55 см'] } */
+type FacetValues = Record<string, string[]>
+
+export interface CatalogProduct extends ProductCardProps {
+  facets: FacetValues
 }
 
-export async function findCatalogProducts({ where, category, params, sort, page }: CatalogQuery) {
-  const facetNames = category?.filters ?? []
-  const { docs: categoryProducts } = facetNames.length
-    ? await cachedFind({
-        collection: 'products',
-        where: { category: { equals: category?.id } },
-        select: { characteristics: true },
-        depth: 0,
-        pagination: false,
-      })
-    : { docs: [] }
-  // Searches and price ranges are endless, caching each of them would only fill the storage
-  const findProducts = params.q || params.minPrice || params.maxPrice ? find : cachedFind
-  const facets = buildFacets(facetNames, categoryProducts, params)
-  const query = {
-    collection: 'products',
-    where,
-    select: PRODUCT_CARD_SELECT,
-    depth: 1,
-    sort,
-  } as const
+export interface Facet {
+  name: string
+  options: string[]
+  selected?: string
+}
 
-  if (!facets.some((facet) => facet.selected)) {
-    const { docs, totalDocs, totalPages } = await findProducts({
-      ...query,
-      limit: PRODUCTS_PER_PAGE,
-      page,
-    })
-    return { products: docs, totalDocs, totalPages, facets }
-  }
+export type SortOrder = 'newest' | 'cheap' | 'expensive'
 
-  // Matched here, not in SQL: two conditions on an array field may be satisfied by different rows
-  const matchingIds = new Set(
-    categoryProducts.filter((product) => matchesFacets(product, facets)).map(({ id }) => id),
-  )
-  const { docs } = await findProducts({ ...query, pagination: false })
-  const matching = docs.filter(({ id }) => matchingIds.has(id))
+export interface CatalogFilters {
+  condition?: 'new' | 'used'
+  minPrice?: number
+  maxPrice?: number
+  facets: Record<string, string>
+  sort: SortOrder
+}
+
+const FACET_PREFIX = 'f_'
+
+const collator = new Intl.Collator('uk', { numeric: true })
+
+const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
+
+export const facetParam = (name: string) => `${FACET_PREFIX}${name}`
+
+export function toCatalogProduct(product: Product, facetNames: string[]): CatalogProduct {
+  const facets = facetNames.map((name) => [
+    name,
+    (product.characteristics ?? [])
+      .filter(({ key }) => key.toLowerCase() === name.toLowerCase())
+      .map(({ value }) => capitalize(value)),
+  ])
+  return { ...toProductCardProps(product), facets: Object.fromEntries(facets) }
+}
+
+export function parseFilters(query: URLSearchParams, facetNames: string[]): CatalogFilters {
+  const condition = query.get('condition')
+  const sort = query.get('sort')
+  const price = (key: string) => (query.get(key) ? Number(query.get(key)) : undefined)
+
   return {
-    products: matching.slice((page - 1) * PRODUCTS_PER_PAGE, page * PRODUCTS_PER_PAGE),
-    totalDocs: matching.length,
-    totalPages: Math.ceil(matching.length / PRODUCTS_PER_PAGE),
-    facets,
+    condition: condition === 'new' || condition === 'used' ? condition : undefined,
+    minPrice: price('min'),
+    maxPrice: price('max'),
+    facets: Object.fromEntries(
+      facetNames.flatMap((name) => {
+        const value = query.get(facetParam(name))
+        return value ? [[name, value]] : []
+      }),
+    ),
+    sort: sort === 'cheap' || sort === 'expensive' ? sort : 'newest',
   }
+}
+
+export function countActive({ condition, minPrice, maxPrice, facets }: CatalogFilters): number {
+  const hasPrice = minPrice !== undefined || maxPrice !== undefined
+  return Number(Boolean(condition)) + Number(hasPrice) + Object.keys(facets).length
+}
+
+function matchesFacets(product: CatalogProduct, facets: Record<string, string>): boolean {
+  return Object.entries(facets).every(([name, value]) => product.facets[name]?.includes(value))
+}
+
+export function filterProducts(
+  products: CatalogProduct[],
+  { condition, minPrice = 0, maxPrice = Infinity, facets, sort }: CatalogFilters,
+): CatalogProduct[] {
+  const matching = products.filter(
+    (product) =>
+      (!condition || product.isUsed === (condition === 'used')) &&
+      product.price >= minPrice &&
+      product.price <= maxPrice &&
+      matchesFacets(product, facets),
+  )
+  if (sort === 'newest') return matching
+  return matching.sort((a, b) => (sort === 'cheap' ? a.price - b.price : b.price - a.price))
+}
+
+/* Options depend on the other chosen facets, so no combination leads to an empty list */
+export function getFacets(
+  products: CatalogProduct[],
+  names: string[],
+  selected: Record<string, string>,
+): Facet[] {
+  return names.flatMap((name) => {
+    const others = Object.fromEntries(Object.entries(selected).filter(([key]) => key !== name))
+    const values = products
+      .filter((product) => matchesFacets(product, others))
+      .flatMap((product) => product.facets[name] ?? [])
+    const options = [...new Set(values)].sort(collator.compare)
+    if (options.length < 2 && !selected[name]) return []
+    return { name, options, selected: selected[name] }
+  })
 }

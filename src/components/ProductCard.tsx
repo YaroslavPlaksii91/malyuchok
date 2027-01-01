@@ -16,6 +16,8 @@ export interface ProductCardProps {
   isUsed: boolean
   /* On phones puts the photo on the left, so more products fit on the screen */
   compact?: boolean
+  /* For photos visible right after the page opens */
+  eager?: boolean
 }
 
 export function ProductCard({
@@ -28,6 +30,7 @@ export function ProductCard({
   isAvailable,
   isUsed,
   compact = false,
+  eager = false,
 }: ProductCardProps) {
   return (
     <article
@@ -51,6 +54,7 @@ export function ProductCard({
             src={image}
             alt={title}
             fill
+            loading={eager ? 'eager' : 'lazy'}
             sizes={`(min-width: 1024px) 412px, (min-width: 768px) 50vw, ${compact ? '142px' : '100vw'}`}
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
@@ -68,7 +72,7 @@ export function ProductCard({
         )}
       >
         {!isAvailable && <Badge variant="expected">Очікується</Badge>}
-        {isUsed && <Badge variant="used">Вживаний</Badge>}
+        {isAvailable && isUsed && <Badge variant="used">Вживаний</Badge>}
       </div>
 
       <div

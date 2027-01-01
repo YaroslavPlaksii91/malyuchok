@@ -55,13 +55,6 @@ type FindGlobalArgs<TSlug extends GlobalSlug> = Omit<
   slug: TSlug
 }
 
-export async function find<TSlug extends CollectionSlug>(
-  args: FindArgs<TSlug>,
-): Promise<PaginatedDocs<DataFromCollectionSlug<TSlug>>> {
-  const payload = await loadPayload()
-  return (await payload.find(args)) as PaginatedDocs<DataFromCollectionSlug<TSlug>>
-}
-
 export async function cachedFind<TSlug extends CollectionSlug>(
   args: FindArgs<TSlug>,
 ): Promise<PaginatedDocs<DataFromCollectionSlug<TSlug>>> {
@@ -70,10 +63,17 @@ export async function cachedFind<TSlug extends CollectionSlug>(
     collectionTag(args.collection),
     ...(DEPENDENCIES[args.collection] ?? []).map(collectionTag),
   ]
-  return unstable_cache(() => find(args), ['find', JSON.stringify(args)], {
-    tags,
-    revalidate: false,
-  })()
+  return unstable_cache(
+    async () => {
+      const payload = await loadPayload()
+      return (await payload.find(args)) as PaginatedDocs<DataFromCollectionSlug<TSlug>>
+    },
+    ['find', JSON.stringify(args)],
+    {
+      tags,
+      revalidate: false,
+    },
+  )()
 }
 
 export async function cachedFindGlobal<TSlug extends GlobalSlug>(

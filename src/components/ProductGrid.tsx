@@ -1,17 +1,16 @@
-import { ProductCard } from '@/components/ProductCard'
-import { toProductCardProps } from '@/lib/productCard'
-import type { Product } from '@/payload-types'
+import { ProductCard, type ProductCardProps } from '@/components/ProductCard'
 
 interface Props {
-  products: Product[]
+  products: ProductCardProps[]
   compact?: boolean
+  eagerCount?: number
 }
 
-export function ProductGrid({ products, compact }: Props) {
+export function ProductGrid({ products, compact, eagerCount = 0 }: Props) {
   return (
     <div className="grid gap-x-6 gap-y-3.5 md:grid-cols-2 md:gap-y-7 lg:grid-cols-3">
-      {products.map((product) => (
-        <ProductCard key={product.id} {...toProductCardProps(product)} compact={compact} />
+      {products.map((product, index) => (
+        <ProductCard key={product.id} {...product} compact={compact} eager={index < eagerCount} />
       ))}
     </div>
   )

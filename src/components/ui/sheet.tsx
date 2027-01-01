@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 
 const Sheet = SheetPrimitive.Root
 const SheetTrigger = SheetPrimitive.Trigger
+const SheetClose = SheetPrimitive.Close
 
 /* Slides up from the bottom on phones and in from the right on wider screens */
 function SheetContent({
@@ -47,4 +48,4 @@ function SheetTitle({ className, ...props }: React.ComponentProps<typeof SheetPr
   return <SheetPrimitive.Title className={cn('pr-14', className)} {...props} />
 }
 
-export { Sheet, SheetTrigger, SheetContent, SheetTitle }
+export { Sheet, SheetTrigger, SheetClose, SheetContent, SheetTitle }

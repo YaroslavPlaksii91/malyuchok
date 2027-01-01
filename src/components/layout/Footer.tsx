@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { FacebookIcon, InstagramIcon, TikTokIcon } from '@/components/icons/SocialIcons'
-import { cachedFind } from '@/lib/payload-cache'
+import { fetchCategories } from '@/lib/categories'
 import { phoneHref } from '@/lib/phone'
 import { SITE_NAME } from '@/lib/site'
 import { fetchSettings } from '@/lib/site-settings'
@@ -27,10 +27,7 @@ function FooterNav({ title, links, className = 'flex' }: FooterNavProps) {
 }
 
 export async function Footer() {
-  const [settings, { docs: categories }] = await Promise.all([
-    fetchSettings(),
-    cachedFind({ collection: 'categories', sort: '_order', limit: 6, depth: 0 }),
-  ])
+  const [settings, categories] = await Promise.all([fetchSettings(), fetchCategories()])
   const socials = [
     { label: 'Facebook', href: settings?.facebook, icon: <FacebookIcon /> },
     { label: 'Instagram', href: settings?.instagram, icon: <InstagramIcon /> },
@@ -66,7 +63,9 @@ export async function Footer() {
 
           <FooterNav
             title="Каталог"
-            links={categories.map(({ name, slug }) => ({ href: `/category/${slug}`, label: name }))}
+            links={categories
+              .slice(0, 6)
+              .map(({ name, slug }) => ({ href: `/category/${slug}`, label: name }))}
             className="hidden md:flex"
           />
           <FooterNav

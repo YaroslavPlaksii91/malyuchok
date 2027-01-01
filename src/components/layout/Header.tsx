@@ -1,4 +1,4 @@
-import { cachedFind } from '@/lib/payload-cache'
+import { fetchCategories } from '@/lib/categories'
 import { phoneHref } from '@/lib/phone'
 import { fetchSettings } from '@/lib/site-settings'
 import { CartLink } from './CartLink'
@@ -8,14 +8,8 @@ import { MobileMenu } from './MobileMenu'
 import { NavLink } from './NavLink'
 
 export async function Header() {
-  const [settings, { docs }] = await Promise.all([
-    fetchSettings(),
-    cachedFind({ collection: 'categories', sort: '_order', limit: 50, depth: 1 }),
-  ])
+  const [settings, categories] = await Promise.all([fetchSettings(), fetchCategories()])
   const phone = settings?.phone
-  const categories = docs.flatMap(({ name, slug, image }) =>
-    slug ? [{ name, slug, image: (typeof image === 'object' && image?.url) || undefined }] : [],
-  )
 
   return (
     <header className="surface-night">

@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react'
 import { cachedFind } from '@/lib/payload-cache'
 import type { Media } from '@/payload-types'
 
-export const CATEGORY_BG_COLORS = [
+const CATEGORY_BG_COLORS = [
   'bg-muted',
   'bg-muted',
   'bg-muted',

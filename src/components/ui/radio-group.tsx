@@ -80,7 +80,7 @@ function Segmented({
         <RadioGroupPrimitive.Item
           key={value}
           value={value}
-          className="min-h-11 flex-1 rounded-full px-5.5 text-base font-extrabold whitespace-nowrap transition-colors hover:text-link data-checked:bg-night-raised data-checked:text-night-foreground"
+          className="min-h-11 flex-1 rounded-full px-5.5 text-base font-extrabold whitespace-nowrap transition-colors hover:text-link data-checked:bg-night-raised data-checked:text-night-foreground data-checked:hover:text-night-foreground"
         >
           {label}
         </RadioGroupPrimitive.Item>
