@@ -16,7 +16,13 @@ export default async function CartPage() {
     <>
       <PageHead title="Ваше замовлення" back={{ href: '/catalog', label: 'Продовжити покупки' }} />
       <PageSheet>
-        <Checkout shop={{ address: settings?.address, workingHours: settings?.workingHours }} />
+        <Checkout
+          shop={{
+            address: settings?.address,
+            workingHours: settings?.workingHours,
+            photo: settings?.shopPhoto,
+          }}
+        />
       </PageSheet>
     </>
   )

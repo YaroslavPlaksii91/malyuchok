@@ -42,6 +42,18 @@ export const SiteSettings: GlobalConfig = {
       label: 'Графік роботи',
     },
     {
+      name: 'shopPhoto',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'Фото магазину',
+      admin: {
+        description: {
+          en: 'Landscape photo, at least 1600 px wide. Shown on the home page, contacts and in checkout',
+          uk: 'Горизонтальне фото, від 1600 пікселів завширшки. Показується на головній, у контактах і в кошику біля самовивозу.',
+        },
+      },
+    },
+    {
       name: 'instagram',
       type: 'text',
       label: 'Instagram URL',

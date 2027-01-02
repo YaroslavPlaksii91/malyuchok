@@ -538,6 +538,10 @@ export interface SiteSetting {
   taxCode?: string | null;
   legalAddress?: string | null;
   workingHours?: string | null;
+  /**
+   * Landscape photo, at least 1600 px wide. Shown on the home page, contacts and in checkout
+   */
+  shopPhoto?: (number | null) | Media;
   instagram?: string | null;
   facebook?: string | null;
   tiktok?: string | null;
@@ -603,6 +607,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   taxCode?: T;
   legalAddress?: T;
   workingHours?: T;
+  shopPhoto?: T;
   instagram?: T;
   facebook?: T;
   tiktok?: T;

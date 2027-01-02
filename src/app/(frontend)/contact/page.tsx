@@ -1,12 +1,11 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import { Clock, Mail, MapPin, type LucideIcon } from 'lucide-react'
 import { CopyPhoneButton } from '@/components/CopyPhoneButton'
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs'
 import { PageSheet } from '@/components/layout/PageSheet'
+import { ShopPhoto } from '@/components/ShopPhoto'
 import { SocialLinks } from '@/components/SocialLinks'
 import { Button } from '@/components/ui/button'
-import shopPhoto from '@/images/shop.webp'
 import { mapUrl } from '@/lib/map'
 import { phoneHref } from '@/lib/phone'
 import { fetchSettings } from '@/lib/site-settings'
@@ -68,12 +67,11 @@ export default async function ContactPage() {
                 Телефонуйте, щоб запитати про товар, або приїздіть подивитися наживо.
               </p>
             </div>
-            <Image
-              src={shopPhoto}
-              alt="Візочки, автокрісла та ляльки в магазині «Малючок»"
+            <ShopPhoto
+              photo={settings?.shopPhoto}
               preload
               sizes="(min-width: 1280px) 600px, (min-width: 768px) 45vw, 100vw"
-              className="h-75 w-full rounded-3xl object-cover shadow-stage md:w-[45%] lg:h-110 lg:rounded-4xl xl:w-150"
+              className="h-75 w-full rounded-3xl shadow-stage md:w-[45%] lg:h-110 lg:rounded-4xl xl:w-150"
             />
           </div>
         </div>

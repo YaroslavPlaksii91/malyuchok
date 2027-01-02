@@ -115,7 +115,7 @@ export default async function HomePage() {
       </PageSection>
 
       <PageSection tone="linen" after="night" className="pb-30 md:pb-32">
-        <VisitShop />
+        <VisitShop photo={settings?.shopPhoto} />
       </PageSection>
     </div>
   )
